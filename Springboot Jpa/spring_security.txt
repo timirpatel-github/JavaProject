@@ -1,0 +1,147 @@
+JPA - JAVA PERSISTENCE API 
+is a means for an application to persist and receive information from a non volatile storage sytem. It provides
+mechanism for managing persistence and object relational mapping and functions since EJB 3.0.
+It is an object relation mapping ORM framework that allows us to map java (POJO) objects to tables in relation db.
+
+JDBC VS JPA
+JDBC allows us to write sql commands to read data from and update data to relation db.
+JPA , unlike JDBC, allows developers to construct DB driven java program utilizing Object oriented semantics. 
+ JPA is 4x slower than JDBC when it comes to large-batch processing. Mapping between database tables can be a bit challenging.
+
+sample of JDBC 
+Musician georgeHarrison = new Musician(0, "George Harrison");
+      String myDriver = "org.gjt.mm.mysql.Driver";
+      String myUrl = "jdbc:mysql://localhost/test";
+      Class.forName(myDriver);
+      Connection conn = DriverManager.getConnection(myUrl, "root", "");
+      String query = " insert into users (id, name) values (?, ?)";
+      PreparedStatement preparedStmt = conn.prepareStatement(query);
+      preparedStmt.setInt     (1, 0);
+      preparedStmt.setString (2, "George Harrison");
+      preparedStmt.setString (2, "Rubble");
+      preparedStmt.execute();
+      conn.close();musicianManager.save(georgeHarrison);
+sample of JPA  --in Maven pom.xml file.
+Listing 8. Include EclipseLink as a Maven dependency
+Listing 9. Maven dependency for a MySql connector
+Listing 10. Persistence.xml -- driver, username , password
+Musician georgeHarrison = new Musician(0, "George Harrison");
+if you want Spring's JPA support for your application.
+Listing 11. Adding Spring JPA support in Maven
+@Entity
+@Table(name="musician")
+public class Musician {
+  // ..class body
+}
+
+What is JPA class in Java?
+A JPA entity class is a POJO (Plain Old Java Object) class, i.e. an ordinary Java class that is marked (annotated) as having the ability to represent objects in the database. Conceptually this is similar to serializable classes, which are marked as having the ability to be serialized.
+
+How JPA is used in spring boot?
+JPA Repository is mainly used for managing the data in a Spring Boot Application. We all know that Spring is considered to be a very famous framework of Java. We mainly use this Spring Boot to create the Spring-based stand-alone and production-based applications with a very minimal amount of effort.
+
+What is better than JPA?
+Spring Data JPA is yet another layer of abstraction over the JPA. However, it is more flexible than JPA and offers simple repositories and syntax for all CRUD operations. We can remove all the boilerplate code from our JPA applications and use simpler interfaces and annotations.
+
+What is the difference between JPA and Spring data?
+While JPA is a Specification for ORM in Java, defining a set of standard APIs for persistence and Spring Data JPA provide simplified abstraction over JPA, providing additional features and repository abstractions
+
+EntityManager is the class that performs database interactions in JPA. It is initialized through a configuration file named persistence.xml or by using annotations.
+We’ll use persistence.xml in this example. The file is found in the META-INF folder in your CLASSPATH, which is typically packaged in your JAR or WAR file. The persistence.xml file contains the following: 
+
+The named "persistence unit," which specifies the persistence framework you're using, such as Hibernate or EclipseLink.
+A collection of properties specifying how to connect to your database, as well as any customizations in the persistence framework.
+A list of entity classes in your project.
+First, we create an EntityManager. There are a few ways to do this, including using the EntityManagerFactory retrieved from the Persistence class. In many scenarios, this class will be injected, with an IoC container like Spring or with Java CDI (Contexts and Dependency Injection). For simplicity in our standalone application, let’s define the EntityManager in one place, and then access it via the EntityManagerFactory, like so
+
+
+EntityManagerFactory entityManagerFactory = Persistence.createEntityManagerFactory("Books");
+EntityManager entityManager = entityManagerFactory.createEntityManager();
+In this case, we've created an EntityManager that is connected to the "Books" persistence unit. You’ll see the EntityManager in action shortly.
+
+The EntityManager class defines how our software will interact with the database through JPA entities. Here are some of the methods used by EntityManager:
+find() retrieves an entity by its primary key.
+createQuery() creates a Query instance that can be used to retrieve entities from the database.
+createNamedQuery() loads a Query that has been defined in a @NamedQuery annotation inside one of the persistence entities. (Named queries provide a clean mechanism for centralizing JPA queries in the definition of the persistence class on which the query will execute.)
+getTransaction() defines an EntityTransaction to use in your database interactions. Just like database transactions, you will typically begin the transaction, perform your operations, and then either commit or rollback your transaction. The getTransaction() method lets you access this behavior at the level of the EntityManager, rather than the database.
+merge() adds an entity to the persistence context, so that when the transaction is committed, the entity will be persisted to the database. When using merge(), objects are not managed.
+persist() adds an entity to the persistence context, so that when the transaction is committed, the entity will be persisted to the database. When using persist(), objects are managed.
+refresh() refreshes the state of the current entity from the database.
+flush() synchronizes the state of the persistence context with the database.
+
+
+STATEFUL AUTHENTICATION --in simple application
+ it will create one HTTP session at server side when client is successfully atuthenticated . One session id is
+ provided to client using response as cookie. Client machine for next request onwards submit cookie to server
+then server verifies and provides services , util logout session can have time out parameter for fix time or /indefinate
+ on click logout sesson will be termniated. 
+
+STATELESS Authentication (used in webservices --(server to server communication) ..buying on azma,, pay by cc 
+ horizontal scalling -- microservice ---
+ o-Auth.. third party resource.. log in with google, or fb.
+
+-it will not create any memory on server side, will create token for certain period of time.
+ when client put username /pw instead of memory , token(secretkey as encoded) is generated on server and 
+  send to client as response.
+ client will send back token +request and server will read token and verify token (if not expired) 
+ if token valid will response back to client 
+
+JWT CONTAINS/FORMAT ( HS256 -HASHMAP AUTHENTICATION CODE )
+HEADER : BASE64ENCODE specific information 
+PAYLOAD : data
+SIGNATURE: base64 encode(header) +encoded(payload) = WILL GENERATE TOKEN/KEY
+
+TOKEN GENERATION
+Jwts.builder().setId("a533".setSubject("x").setIssuer("").setExpiration(new Date(System.currentTimeMillis()
+ .signWith(SingatureAlgorithm.HS256, Base64.getEncoder().encode(key.getBytes())).compact();
+read token
+Claims c =  Jwts.parser().setSinginkey(Base64.getEncoder().encode(key.getBytes())
+.parseclaimsJws(token)
+.getBody();
+
+
+
+JWT
+PURPOSE -Token based authentication for transmitting claims
+CENTRALIZED SERVER -None
+USEDFOR - authentication and authorization
+APPLICATIONS - Single page apps, mobile apps
+RESLATIONSHIP -directly
+AUTHENTICATION -yes 
+AUTHORIZATION -yes
+OAuth
+PURPOSE -protocol for authentication and authorization in web and mobile
+CENTRALIZED SERVER - Authorization server
+USEDFOR -only for Authorization not for authentication 
+APPLICATIONS - apps that rely on external API or services, like social media goog,fb ,twitter
+RESLATIONSHIP - between third party apps and other resouce owner
+AUTHENTICATION -NO
+AUTHORIZATION - YES
+SAML
+PURPOSE - protocol for exchanging authentication and authorization data bewteen parties
+CENTRALIZED SERVER - identity provier
+USEDFOR -  Authorization and authentication 
+APPLICATIONS - enterprise
+RESLATIONSHIP - between identity providers and service providers
+AUTHENTICATION -YES
+AUTHORIZATION - YES 
+
+spring security basic. 
+
+
+user class and it s repository
+CustomUserDetails
+CustomUserDetailsService
+HomeController
+SpringSecurityDemo
+User
+UserRepository
+WebSecurityConfiguration
+
+then we create WebSecurityConfiguration , Inside we implemented DAO provier object using spring userdetailservice interface as CustomUserDetailsService
+and implemented loaduserbyuser ..all methods in customuserdetailservice ,we pointed to repository and then populated user object,
+user object need to convert to userdetails return type so implemented customeruserdetails(interface) ,
+ inside we have user
+obj from repository, created through constructor and provided all methods. 
+finally we override all config method in websecurityconfiguration. 
+

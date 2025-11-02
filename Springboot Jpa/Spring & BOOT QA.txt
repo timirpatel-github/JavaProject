@@ -1,0 +1,900 @@
+Spring, Spring Boot Annotations Cheat sheet
+As known there are a number of Annotations provided by Java’s Spring, Spring Boot Framework, and it would be quite difficult to remember all. 
+Hence I had comeup with below Spring, Spring Boot Annotations Cheat Sheet, to help the readers.
+Spring Core related Annotations:
+run method creates the container for spring app and application context behind the scene. 
+in spring starter/main class
+@SpringBootApplication public class StarterApp { public static void main(String[] args) { SpringApplication.run(StarterApp.class,args);} }
+
+If you have your custom config file then make sure you import with fully qualified path in Meta-Inf file then Autoconfigure class will pick up. 
+as well as for @ConditonalOnclass(name = "path.clasnnmae)
+
+@EnableAutoConfiguration - to build webserver and its dependency to create the container.
+@Bean — method annotated with @Bean creates and returns Bean. Spring Container calls such methods, automatically.
+@Configuration — Class annotated with @Configuration has methods annotated with @Bean(additional class supplied) or has data members annotated with @Value
+@AutoConfiguration is not same as @configuration .it requires the underlying config file that has defined and properly imported by component or componentscan.u need to add into MetaINF folder path.  
+@Scope — indicates Scope of a Bean such as Singleton, Prototype, Session, etc…
+@Lazy — indicates that Bean needs to be created on Demand only, i..e when there is explicit request
+@Autowired — indicates Bean needs to be automatically created by Spring Container.
+@Qualifier — used along with @Bean or @Autowired to avoid ambiguity during Bean creation by Spring Container
+@Primary — When there are multiple qualified Beans, priority is given to the Bean annotated with @Primary
+@Component — indicates a class as Component, so that it can be recognized by @ComponentScan, automatically. As known, all Component classes are automatically scanned and loaded by Spring Container.
+@ComponentScan — scans one or more packages/subpackages for Components --scanning custom/app beans created for our apps .
+@Service — Components in Service Layer need to be annotated with @Service
+@Repository — Components in Repository Layer need to be annotated with @Repository
+@SpringBootApplication — This annotation is used with main class of Spring Boot Application to Boot starup  it is composition of (@EnableAutoConfiguration,ComponentScan,@Configuration)
+@SpringBootConfiguration - it is alternateive to the @Configuration.
+@Value — Data members of a Configuration class are automatically loaded from Configuration file(such as application.properties)
+@ConfigurationProperties — Class annotated with @ConfigurationProperties automatically loads data members(with matching name)from Configuration file(such as application.properties)
+
+REST API related Annotations:
+@RestController — Class annotated with @RestController has REST end points.
+@RequestBody — used with method parameter of REST end point. This annotation automatically deserializes the body(of Http request) into a Model or Entity object.
+@PathVariable — used with method parameter of REST end point. It automatically retrieves a Path variable into the method parameter of REST end point.
+@RequestParam — used with method parameter of REST end point. It automatically retrieves a Query parameter into the method parameter of REST end point.
+
+REST End points are annotated with any of below annotation, to indicate specific HTTP method
+@RequestMapping @GetMapping @PostMapping @PutMapping @DeleteMapping , etc…
+@ControllerAdvice — to Handle REST API Exceptions
+@Valid — used with @RequestBody , to automatically validate the data members during deserialization. This annotation works along with Validation rules such as @NotNull, @Max, etc…
+
+Spring Boot Data JPA related annotations:
+@Entity — class which need to be mapped with underlying DB Table
+@Table — Used along with @Entity annotated, to specify custom name for DB Table(by default DB Table has same name as Entity Class name)
+@Column — Used with Data members of Entity class, to indicate a Column of DB Table.
+Data field Validation related — @NotNull, @Max, @Min, @Positive, @Negative, etc…
+Entity class relationships — @OnetoOne, @OnetoMany, @ManytoOne, @ManytoMany
+
+Security related Annotations:
+@CrossOrigin — Can be used with Class or method(s), indicating by which Origins(domain name or domain name patterns) the REST end points can be invoked.
+
+Below annotations used for method level Security
+@Secured
+@PreAuthorize
+@PermitAll
+
+Caching related Annotations:
+@EnableCaching — Used along with @SpringBootApplication, which enables the application to perform Cache related operations
+@Cacheable — Adds an entry to the Cache
+@CachePut — Updates an existing entry in the Cache
+@CacheEvict — Removes one or more entries from the Cache
+
+Transaction related Annotations:
+@Transactional — Used by class/interface or method, indicates the method(s) is executed under a Transaction
+
+Table of Contents
+Top Spring Boot Interview Questions and Answers for FreshersTop Spring Boot Interview Questions for Experienced DevelopersConclusion
+A Java-based, open-source framework to create web applications, Spring Boot has been dominating the web development landscape ever since the official release of Spring Boot 1.0.0 in April 2014. 
+Because of its ability to simplify the process of developing complex applications, the enterprise-grade Spring Boot framework is today among the most widely used Java-based technologies to build scalable and robust web applications.
+
+5 most exception occured in Spring. 
+
+NoSuchBeanDefinitionException.
+NoUniqueBeanDefinitionException. when one class extends from two interface, then spring gets confused which object to create. to solve @Qualifier, @Primary
+BeanCreateionException.--when circular dependency emp dept both are creae using constructor.  to solve use @Lazy on dept
+BeanInstantiationException. if we have abstact class try to annotate with @service 
+ApplicationContextException. if we do not annotate @SpringBootApllication on main class..means it will not create servelet container object. 
+
+5 spring annotation.   streaotype (@component, @Repository, @controller, @service).
+Non Streotype 
+@NoRepositoryBean, @beforeeach , , @Transactional. 
+
+when we have datajpa and extens to jpaRepository .. on topof interace do we need @Repository annotation or not ..ans is No, we do not. 
+springboot will detect automatically. spring will give implementation not us. 
+
+The default JPA provider fors spring boot is Hibernate. For JPA project we need three repository needs to extend. 
+spring Data will create datasource from the given infromation pom.xml or properties file (NO MANUAL CONFIG REQUIRED)
+JPARepository class will give ..findAll() findAllByID(), flush(); save delete etc all methods. 
+with help of @EnableConfiguration create EntityManager and Factory for persistence. 
+and transactions. in Short All the JPA method implementation will be given by Hibernate if we are using SPRING DATA JPA.
+JDBC/JPA-HIBERNATE/MONDODB/CASANDARA/DYNAMODB are providers. Spring DaTa sits on their top and spring application on the top of SpringData
+for Spring Data we use 1.Repository  2. CrudRepositor 3. PagingAndSortingRepository
+for Spring Data-JPA we use JPARepository.
+
+Q. for all SpringData repository they annotate with @NoRepositoryBean why?
+When we this annotation added spring will not instantiate that interace. because by default it inheites from parent. 
+so we have 
+@NoRepositoryBean
+public interface prodDAO extnes JPARepository<product,Integer> {}  //In this case parent will not be initialize, only the child will be instantiated by spring.
+public interface prodchildDAO extends ProductDAO {}
+so to summerize, in run time if we do want to initialize or create object of the interface then use this annotation.
+
+Q what is Java Config file and what is used for. ?and it s limitation in spring. 
+it gives us information about java classes and meta data .Advantage of using it brings atutomatically create/define beans like DI through constructor.it will not create directly but do invokation 
+through proxy out of bean. once it create proxy class how to validate/check . 
+Default scope of Bean is Singleton. anyoone can invoke many times then it will violate singleton so that is the reason it creates proxy.
+@Configuration  @ComponentScan("com") @EnableTransactionManagement
+public class EmployeeConfig{ 
+@Bean public Datasource datasource() {return new DriverMangerDataSource("jdbc:mysql://localhost:3306/product","root","x");
+@Bean public JdbcTemplate jdbcTemplate() { return new JdbcTemplate(datasource()); }
+@Bean TransactionManager transactionManager(Datasource datasource) { return new DataSourceTransactionManager(datasource); }
+
+creating bean with two ways, what s differenct ..both will be create by spring and maintain lifecycle. 
+@Component. uncoditionaly create. 
+@Bean. we can use condition with it. @conditionalOnMissingBean(), @ConditionalOnMissingClass, @ConditionalOnClass, @ConditionalOnMissingClass.
+
+like
+@Conditional...
+@Bean
+Public myclass myobj(){ return new myclass();}
+
+Q. What is a BeanFactory/preProcessor and PostProcessor? it is mainly used for runtime adding or changing values of properties before creation.
+BeanFactoryPOST Processor comes before spring initialize Bean.. has method called PostProcessor. and last Bean Post Processor. 
+IN BEAN DETECTION			beanFactoryPostProcessor		BeanPostProcessor
+xml config -> Load xml bean Definitions     |                              |
+Annotation Config -> uses @ComponentScan    | => Bean Creation             |  creation of Object
+Java Config. ->Read @Bean Method signature  | /Bean Instantiation and DI   |
+
+we can create customBeanFactoryPostProcessor class and define our properties value before creating object
+CustomBeanFactoryPostProcesser.java
+import org,springrramework. deans ractory•contig-Deanuerinition;
+import org-springframework.beans.factory.config.BeanFactoryPostProcessor; import org.springframework.beans.factory.config.ConfigurableListableBeanFactory;
+public class CustomBeanFactoryPostProcesser implements BeanFactoryPostProcessort {
+public void postProcessBeanFactory(ConfigurableListableBeanFactory beanFactory) throws...{
+string[] beanDefs = beanFactory.getBeanDefinitionNames();
+for(string beanDef: beanDefs){
+BeanDefination bd = beanFactory.getBeanDefinition(beanDef);
+System.out.println(bd);
+if(bd.getBeanClassName().endsWith("ourclass")){ bd.setScope("prototype"); bd.setLazyInit(true); }
+
+Q. Explain Transaction propogetation.
+if you annote a class @Transaction it will bring all methods as transaction if annot only 1 method then it will only 1 method be qualified for tran.
+it will create proxy(spring ascpect AOP) class FakeTransactionInterceptorProxy{ will start tran , call save productservice method, commit or rollback }
+it will only rollback if there is runtime exception , if it is compile tiem we have to handle to rollback.
+In service class. 
+@service public class ProductService {
+@autowired ProductDAO po;
+@Transaction (propagation = propagation.REQUIRED) public void saveproduct() { po.saveProduct(new Product(100,"idphe"));
+@Repository public class ProductDAO{ @Transactional(propagation = propagation.REQUIRES_NEW)  public void saveProduct(product product) { ..} //EVEN THOUGH it carry from service..it will create new separate tran/one here
+
+propagation: reusing an active transaction caryy forwarding an active transaction to other level or method or class objects.
+By Default is REQUIRED. 
+if both service and repository annoted with REQUIRED. it will use existing tran as the service has create. if service is not annoted with transaction then Repository will creat new tran 
+REQUIRES_NEW --will create new tran. 
+MANDATORY. CALLER METHOD SHOULD HAVE ANNOTATED WITH TRANSACTION OTHERWISE WILL THROW EXCEPTION.
+NOT_SUPPORTED--> If service is created with transaction and Repo has notsupported then it will create exception.
+NEVER -> if notsupported change to NEVER ,if we dont want to throw exceptin. this will suspend the active transcation of service and will execue the method non transactionally. 
+
+Q. Explain update vs merge in JPA.
+first we load the object of row that we want update and making object dirty. then compare and patch or flush to db. 
+In merge.. we load object, detach and close the state. and create new session with attachment of old detached object 
+
+Q. application.properties vs application.yaml. if I have both exist in class path..will spring start ? 
+yes spring will start.. yaml setting loaded first, then properties file .. properties file has weigtage. 
+if we have student.name = x in properties and student.name = y in yml using @value ("${student.name}") private string name;.. //it will print x bcos is int proerty file.
+
+
+Q.How DispatcherServlet in springBoot gets auto-configured?
+In spring application we add spring-boot-starter-wb dependency in pom.xml file. this dependecy fall in to the class path of (spring-web/spring-webmvc. )
+so when we create springboot application. 3 annotation we user
+@configuration , @EnableAutoConfiguration, @ComponentScan .. all come together under @springBootApplication.  BOOTAUTOCONFIGRE\in META-INF\spring.factories. has all dispatcherservler, internal view. jpa Repository.
+for dispatcherservlet.intialize the bean when Dispatcher will be on classpath.
+
+what will happen if we springbootstarte is not there. then Applicationcontext will be created but Dispatcherservelet won't
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+1. What is Spring Boot and what are its Benefits?
+Spring Boot represents a fusion of the lightweight Spring application framework, configuration annotations, and embedded HTTP server.
+Made available with an auto-configuration feature, and support for Spring Initializer, Groovy, and Java, Spring Boot reduces Integration Test, Development, and Unit Test time.
+It aids the development of fast, responsive, and secure web applications, providing users with a complete configuration and programming model for Java enterprise applications.
+Spring Boot, utilizing the core features of the Spring application framework, offers a faster development technique for RESTful or REST architecture-based web services. 
+
+2. What makes Spring Boot superior to JAX-RS?
+By leveraging Spring Boot features, users can experience significant advantages over JAX-RS, including:
+Fast deployment,High scalability,,Container compatibility,Minimal configuration,Lower production time,,Increased productivity ,Reduced development time,Easy monitoring and management of applications
+
+3. What Spring Boot features help develop Microservices Applications?
+Primarily used for developing microservices-based applications, Spring Boot offers the following key features for configuring, developing, and deploying microservices architecture.
+Integrates a tool called the Actuator, which enables users to manage and monitor applications
+Provides support for embedded servers, such as Jetty and Tomcat.Users can simply run war files, without deploying it
+Includes an Auto-Configuration functionality, allowing users to configure Spring applications automatically
+Supports HTTP client Feign
+
+4. Why Spring Boot is preferred over any other framework?
+The Spring cloud that comes with Spring Boot, includes vast libraries, which is one of the major reasons why most developers prefer the Java-based Spring Boot. In addition, Spring Boot offers 
+superior compatibility with Spring frameworks, and it also provides excellent support for docker containerization, heightening performance, and useability. 
+Some of the most compelling reasons for using Spring Boot include: 
+
+Provides the best means to configure Java beans
+Offers robust batch processing 
+Helps users effectively manage Representational State Transfer (REST) endpoints
+Integrates an auto-configuration tool, eliminating the need for manual configuration 
+Enables  annotation-based configurations
+Ease of dependency management
+Includes embedded servlet containers
+
+5. What are the key dependencies of Spring Boot?
+Mentioned below are important Spring Boot dependencies that need to be added to a Gradle-based or Maven-based application, to ensure application compatibility with Spring Boot features.
+spring-boot-starter-parent,spring-boot-maven-plugin,spring-boot-starter-test,spring-boot-starter-security,spring-boot-starter-actuator,Spring-boot-starter-web
+
+6. What annotations are used to create an Interceptor?
+A prominent functionality of Spring Boot, Interceptor uses the annotated class @Component, and it implements the interface HandlerInterceptor.
+
+The interface contains 3 main methods, which are:
+
+The preHandle() Method − preHandle() is used for intercepting the request prior to the implementation of the handler.
+ If preHandle() returns a “true” boolean value, 
+developers can continue with handler execution. If preHandle() returns a “false” boolean value, developers should stop the handler execution. 
+preHandle() implementation looks like:
+ @Override
+    public boolean preHandle(HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse, Object o) throws Exception {
+        logger.info(" Pre handle ");
+        if(httpServletRequest.getMethod().equals("GET"))
+            return true;
+        else
+            return false;   }
+
+The postHandle() Method − postHandle() is used for intercepting a request following the implementation of the handler. 
+It allows the manipulation of the ModelAndView Object before users render it.postHandle() implementation looks like:
+@Override
+    public void postHandle(HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse, Object o, ModelAndView modelAndView) throws Exception {
+        logger.info(" Post handle ");
+        if(modelAndView.getModelMap().containsKey("status")){
+            String status = (String) modelAndView.getModelMap().get("status");
+            if(status.equals("SUCCESS!")){
+                status = "Authentication " + status;
+                modelAndView.getModelMap().put("status",status);
+            }        }    }
+
+The afterCompletion() Method − A HandlerInterceptor callback approach, the afterCompletion() method is used when the entire request gets completed.
+afterCompletion() looks like:
+@Override
+    public void afterCompletion(HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse, Object o, Exception e) throws Exception {
+        logger.info(" After Completion ");    }}
+
+7. What is a Swagger in Spring Boot?
+Swagger is used for clearly detailing and documenting RESTful APIs in a machine-readable and human-readable format, which is easily comprehensible for testers and developers,
+ as well as individuals having little knowledge of source code.
+Enabling hassle-free application discovery, development, and integration, Swagger allows API consumers to interact with remote services with minimum implementation logic.
+
+8. What are Profiles in Spring Boot?
+Profiles in the Spring framework enables users to map components and beans to specific profiles, such as the Development (dev) profile, Production (prod) profile, or the Test profile. 
+In Spring Boot, the annotation @Profile is used to map components and beans to a certain profile. 
+Developers can also set up profiles using the SpringApplication, for instance, SpringApplication.setAdditionalProfiles("dev");
+
+9. What differentiates Spring Data JPA and Hibernate?
+A Java Persistence API (JPA) implementation,
+ Hibernate facilitates Object-Relational Mapping (ORM), allowing users to store, retrieve, map, and update application data to and from Java objects and relational databases.
+ Hibernate maps the data types in Java to SQL (Structured Query Language) data types, and the classes in java to the database tables, relieving developers from scripting data persistence SQL programs. 
+
+A Spring Data sub-project, Spring Data JPA, on the other hand, gives abstraction over the DAL (Data Access Layer) applying JPA and Object–Relational Mapping implementations, such as Hibernate.
+ Spring Data JPA facilitates the smooth implementation of JPA repositories, and it intends to improve the overall implementation of DAL to a great extent. 
+
+10. How are the @RestController and @Controller Annotation different?
+The traditional Spring @Controller annotation specifies that an annotated class represents a controller. It’s basically a @Component specialization, and it is autodetected via the classpath scanning. 
+The @Controller annotation is used along with the annotated handler methodologies based on @RequestMapping annotations.
+
+Developers use the @RestController annotation to develop RESTful web services, utilizing the Spring Model–View–Controller (MVC).  
+The Spring @RestController maps the request data to specified request handler methods. Once the handler method generates the response body, 
+the @RestController modifies it to XML or JSON response.
+
+
+
+1) Explain the term ‘Spring Boot’.
+It is a Spring module that offers Rapid Application Development to Spring framework. Spring module is used to create an application based on Spring framework which requires to configure few Spring files
+
+2) Mention some advantages of Spring Boot
+Here are some major advantages of using spring-boot:
+Helps you to create a stand-alone application, which can be started using java.jar.
+It offers pinpointed‘started’ POMs to Maven configuration.
+Allows you to Embed Undertow, Tomcat, or Jetty directly.
+Helps you to configure spring whenever possible automatically.
+
+3) How to create a Spring Boot application using Spring Initializer?
+It is a web tool provided by Spring on its official website. However, you can also create Spring Boot project by entering project details.
+
+4) Name the features of using Spring Boot:Features of using Spring Boot are:
+Starter dependency,Auto-configuration,Spring initializer
+
+5) Explain different phases of RAD model.This is a frequently asked job interview. Various phases of RAD mode are:
+
+Business Modeling: Based on the flow of information and distribution between various business channels, the product is designed.
+Data Modeling: The information collected from business modeling is refined into a set of data objects that are significant for the business.
+Application Generation: Automated tools are used for the construction of the software, to convert process and data models into prototypes.
+
+6) What is RAD model?
+RAD or Rapid Application Development process is an adoption of the waterfall model; it targets developing software in a short period. RAD follow the iterative
+SDLC RAD model has the following phases:
+Business Modeling,Data Modeling,Process Modeling,Application Generation,Testing and Turnover
+
+7) What are the commands to run and stop Spring Boot executable jar file?
+You need to open cmd or shell window command and use
+
+java -jar => $ java -jar myproject-0.0.1-SNAPSHOT.jar
+
+
+8) How can you change JDK version in Spring Boot?
+To change the JDK version in Spring Boot, you can overwrite it by adding a java. version property tag as given:1.8
+
+9) What is the process that you need to follow to run Spring Boot application on the custom port?
+In order to run a Spring Boot application, you require to put server.port properties in application.properties. For example, server.port=8050
+
+10) What is Spring Boot starter? How is it useful?
+Spring Boot has many starters. They are a set of convenient dependency descriptors. Starter allows you to include these descriptors in your pom.xml.
+For example, If you want to work with Spring MVC, you can include “spring–boot–starter–web” as a dependency in pom.xml.
+
+11) Can you use Spring Boot with applications which are not using Spring?
+No, it is not possible as Spring Boot is limited to Spring application only.
+
+12) What is the name of the configuration file which you can use in Spring Boot?
+The configuration file used in Spring Boot projects is called application.properties. It is an important file which allows you to override your default configurations.
+
+13) What is DevTools in Spring Boot?
+Spring Boot DevTools helps you to increase the productivity of the developer. So, you don’t require to redeploy your application every time you make the changes. It allows the developer to reload changes
+ without the need of restarting of the server.
+
+14) What are the important features of Spring Boot?
+Important features of Spring Boot are:
+Web Development,Spring Application,Application occasions and listeners,Admin highlights,YAML Support,Type-safe Configuration,Externalized Configuration
+Properties Files,Logging and Security
+
+15) What are the essential components of Spring Boot
+The important components of Spring Boot are:
+Spring Boot Starter,Spring Boot autoconfiguration,Spring Boot Actuator,Spring Boot CLI
+
+16) How are properties defined? Where?
+You can define properties in the application.properties file exists in the classpath.
+
+Example: configure default DataSource bean
+
+database.host=localhost
+
+17) What is spring-boot-starter-parent?
+It is a special starter which makes Gradle or Maven dependency-management easy by adding jars to your classpath.
+18) How to enable HTTP/2 supports in Spring Boot?
+User can enable HTTP/2 support by using
+server.http2.enabled configuration property.
+
+19) What is a Spring Boot Actuator?
+Spring Boot Actuator allows you to monitor and manage your application when you want to push it for the production. It helps you to control your application by using HTTP endpoints.
+
+20) What is the command to run Spring Boot application to custom port?
+In application.properties, add following property.server.port = 8181
+
+21) How can you access a value defined in the application? What is properties file in Spring Boot?
+Use the @Value annotation to access the properties which is defined in the application – properties file.  @Value("${custom.value}") private String customVal;
+
+22) What is the primary difference between Spring and Spring Boot?
+Spring is a web application development framework based on Java. 
+On the other hand Spring Boot is an extension of the spring framework which eliminated the boilerplate configuration required for setup a Spring application.
+
+23) Explain Spring Boot Admin
+Spring Boot admin is a community project which helps you to manage and monitor your Spring Boot applications.
+
+24) How can you connect Spring Boot to the database using JPA?
+Spring Boot supports spring-boot-data-JPA start, which helps you to connect spring application with a relational database.
+
+25) Explain @RestController annotation in Spring Boot?
+The @RestController annotation helps you to add @ResponseBody and @Controller annotations to the class.
+You can also import org.springframework.web.bind.annotation package in your file.
+
+26) Define the term Spring Initializer
+Spring initializer is a web application which can create an initial project structure for you.
+
+27) Explain Spring CLI
+Spring CLI is used for writing in Groovy Spring Boot application, which helps you to concise code.
+
+28) Where can you define properties in Spring Boot application?
+You can define properties of Spring Boot into a file called application.properties. It helps you to create this file manually, or you can use Spring Initializer to create this file.
+
+29) What are embedded containers support by Spring,Spring Boot support the main three embedded containers:
+1) Tomcat
+2) Jetty
+3) Undertow.By default, it uses Tomcat as an embedded container.
+
+30) Explain thymeleaf in Spring Boot
+Thymelaf is a server-side Java template engine for a web application. It helps you to bring elegant natural templates to your web application.
+
+31) What are the Spring Boot properties?
+Spring Boot offers various properties which can be specified inside our project’s application.properties file. It helps you to set values like a server-port number, database connection configuration, etc.
+
+32)  What is the main difference between JPA and Hibernate?
+The main difference between both of them is that JPA is a specification/Interface, whereas Hibernate is only JPA implementations.
+
+33) What is a shutdown in the actuator?
+A shutdown is an endpoint that helps application to be shut down properly. This feature is not enabled by default.
+However, you can use it by setting command: management.endpoint.shutdown.enabled=true in your application.properties file.
+
+34) Is it possible to replace or override the Embedded Tomcat server in Spring Boot?
+Yes, it is possible to replace the Embedded Tomcat with any other servers by using the starter dependencies. For that, you can use spring-boot-starter-jetty or as a dependency for according you to your need.
+
+35) Can you disable the default web server in the Spring Boot application?
+Yes, we can disable the default web server by using application.properties to configure the web application type.
+
+36) How do you Add, Filter to an application?
+There are three methods to add filter to Spring Boot application:
+By implementing Filter interface.,Using FilterRegistrationBean.Using MVC controller.
+
+37) What are Spring Boot Starter Projects?
+Starters in Spring Boot are a set of convenient descriptors that are included in Spring Boot applications. 
+It comes with a variety of Spring-related technology which makes the entire process of the application development much easier.
+
+38) What is @pathVariable?
+@PathVariable annotation helps you to extract information from the URI directly.
+
+39) What is Swagger2?
+Swagger is used to describing the structure of APIs. Swagger 2 is an open-source service provided in Spring Boot which makes it easier for the machines to find out the structure of APIs like RESTful Web services.
+
+40) What are different environments for enterprise application development?
+Dev,QA,Stage,Production
+
+41) What are the major differences between RequestMapping and GetMapping?
+RequestMapping can be used with GET, POST, PUT, and many other request methods using the method attribute on the annotation. 
+Whereas GetMapping is only an extension of RequestMapping, which helps you to improve clarity on requests.
+
+42) How can you define properties in Spring Boot?
+You can define properties in Spring Boot with the help of the application.properties file which exists in a classpath of the application as follows.
+
+43) How to create a Spring Boot project using Maven?Use any of the following methods to create a project.
+Spring Initializr,Spring Boot CLI,Spring Starter Project Wizard
+
+44) What is the use of profiles in Spring Boot?
+Profiles are used to separate various parts of your spring application configuration and make it only available in certain environments.
+
+45) How to change tomcat HTTP port?
+To change the tomcat HTTP port, you have to change default HTTP property in application.properties file.
+
+46) What is LiveReload in Spring Boot?
+LiveReload is a spring-boot-devtools module that includes LiveReload server to trigger a browser refresh when a resource is changed. LiveReload server extensions are available freeware for Firefox, Chrome, and Safari.
+
+47) What are the major benefits of spring Externalized Configuration?
+Externalized Configuration helps to work with the same code in different environments. Developers can use YAML files, properties files, command-line arguments, and environment variables to externalize configuration.
+
+48) What do you mean by hot-swapping in Spring Boot?
+It is a way to reload the changes without restarting Tomcat, or Jetty server. Eclipse and Many other IDEs support bytecode hot swapping. If you make any changes that don’t affect the method signature, it should reload without side effect.
+
+49) Explain Auto-Configuration in Spring Boot.
+Auto-configuration is used to configure Spring application automatically based on dependencies of classpath parameter. It makes development faster and easier.
+
+50) What is the meaning of Aspect-Oriented Programming (AOP)?
+Aspect-Oriented Programming supplements Object-Oriented Programming that aims to increase modularity. AOP breaks program logic into various parts, which are called concerns.
+
+51) How to enable logging in Spring Boot?
+In order to enable debug logging, you can specify –debug while starting the application from the command prompt.
+
+52) Explain overriding default properties in Spring Boot application.
+Spring Boot has lots of properties that can be easily overridden by specifying them in application.properties.
+
+53) Explain Docker in Spring Boot.
+It is a tool designed to create, deploy, and run a project by using containers.
+
+54) Define ELK stack.
+The ELK Stack is made of three open-source products: 1) Elasticsearch, 2) Logstash, and 3) Kibana.
+
+Elasticsearch: It is a NoSQL database which is based on the open-source search engine called Lucene.
+Logstash: It is a data processing pipeline tool which accepts inputs from sources, performs different transformations, and exports the data to targets.
+Kibana: Kibana helps users to visualize data with graphs and chart in Elasticsearch.
+
+55)  How to handle exception in Spring Boot.
+Spring Boot provides a very useful way to handle exceptions using @ControllerAdvice annotation.
+
+56) Explain caching.
+Caching is a memory are that temporary stores frequently accessed data that is otherwise expensive to get or compute.
+
+57) What is Cross-Site Request Forgery attack?
+Cross-Site Request Forgery attack or one-click attack is an attack that forces other users to execute malicious commands on the application. CSRF attack specifically targets state-changing requests.
+
+58) Define apache freemarker.
+Freemarker is a Java-based template used to generate plain text, emails, HTML file, etc.
+
+59) What is mean by spring batch?
+Spring Boot Batch provides code reusability which is important when working with large numbers of records, including transaction management, logging, skipping, job processing statistics, and job restarts.
+
+60) Explain Apache Kafka.
+Apache Kafka is an open-source messaging platform. LinkedIn develops it. Apache Kafka enables the user to build distributed applications and handle real-time data feeds. Kafka is suitable for both offline and online messaging.
+
+61) Explain CORS in Spring Boot?
+CORS stands for Cross-Origin Resource Sharing is a  mechanism implemented by browsers and helps users to authorize cross-domain requests. This mechanism serves as an alternative to less secure and less powerful hacks of the kinds of IFrame or JSONP.
+
+62) Explain different types of dependency injection.
+There are two types of dependency injection in Spring Boot. They are as follows:
+
+Constructor based dependency injection: It is a technique in which one class object supplies the dependency of another object.
+Setter-based dependency injection: It is a dependency injection in which the framework injects the primitive and string-based values using setter method.
+
+63) What are the advantages of micro service?Following are the major advantages of micro service:
+It makes development fast and easy.
+Compatible with all container.
+Reduce production time.
+It’s a lightweight model that supports a major business application.
+
+64) What is the default package in Spring Boot?
+A class without any package declaration is considered as a default package.
+
+65) Explain the difference between an embedded container and a WAR.The main difference between these two is:
+Embedded containers help you to run Spring Boot application as a JAR from the command prompt without setting up any web server, 
+while to run a WAR you need first to set up Tomcat.
+
+66) Explain Spring MVC.
+It is a traditional web application framework which helps you to build a web application. This framework is similar to the framework of Struts.
+
+67) What is the use of <set> tag?
+This tag is used to write to inject java set using XML.
+
+68)  What do you mean by aspect?
+It is a set of APIs which provides cross-cutting requirements.
+
+69) What is join point in Spring Boot?
+It is a program execution point like the handling of an exception or the execution of a method. In AOP, a join point is referred to as a method execution.
+
+70) How can you set active profile in Spring Boot?
+Follow the following methods to set an active profile in Spring Boot.
+Pass this profile as an argument when you launch the Spring Boot application.
+Set active the active profile in application.properties file.
+
+71) Is excluding package without using the basePackages filter is possible? How?
+Yes. It is possible to exclude package without using the basePackages filter by simply using the exclude attribute while using the @SpringBootApplication annotation.
+
+72) List out benefits of using the JavaConfig method.Following are the benefits of JavaConfig method.
+User can take benefit of object-oriented configuration.
+Spring Boot configuration improves the efficiency of web-based application by eliminating complex XML configuration.
+
+73) Explain steps to deploy an application on virtual machine.
+Below are the steps to deploy application on virtual machine.
+Install Java.
+Install the Application Server.
+Deploy the application war file.
+
+74) List out some of the Spring Boot Starters.
+Different Spring Boot Starters are as follows:
+
+Security,Parent,web,Thymeleaf,Freemarker
+
+
+
+1. What is Spring Boot? Why should you use it?
+Spring Boot is another Java framework from Sring umbrella which aims to simplify the use of Spring Framework for Java development. It removes most of the pain associated with dealing with Spring e.g. a lot of configuration and dependencies and a lot of manual setups.
+
+Why should you use it? Well, Spring Boot not only provides a lot of convenience by auto-configuration a lot of things for you but also improves the productivity because it lets you focus only on writing your business logic.
+
+For example, you don't need to setup a Tomcat server to run your web application. You can just write code and run it as Java application because it comes with an embedded Tomcat server. You can also create a JAR file or WAR file for deployment based on your convenience.
+
+In short, there are many reasons to use Spring Boot. In fact, it's now the standard way to develop Java application with Spring framework.
+
+2. What are some important features of using Spring Boot?
+This is a good subjective question and used by the interviewer to gauge the experience of a candidate with Spring Boot. Anyway, following are some of the important features of Spring Boot framework:
+
+1. Starter dependency
+This feature aggregates common dependencies together. For example, if you want to develop Spring MVC based RESTful services then instead of including Spring MVC JAR and Jackson JAR file into classpath you can just specify spring-boot-web-starter and it will automatically download both those JAR files. Spring Boot comes with many such starter dependencies to improve productivity.
+
+2. Auto-Configuration
+This is another awesome features of Spring Boot which can configure many things for you. For example, If you are developing Spring web application and Thymeleaf.jar is present on the classpath then it can automatically configure Thymeleaf template resolver, view resolver, and other settings. A good knowledge of auto-configuration is required to become an experienced Spring Boot developers.
+
+3. Spring Initializer
+A web application which can create initial project structure for you. This simplifies initial project setup part.
+
+4. Spring Actuator
+This feature provides a lot of insights of a running Spring boot application. For example, you can use Actuator to find out which beans are created in Spring's application context and which request path are mapped to controllers.
+
+5. Spring CLI
+This is another awesome feature of Spring Boot which really takes Spring development into next level. It allows you to use Groovy for writing Spring boot application which means a lot more concise code.
+
+If you are interested in learning more about these essential Spring Boot features then Dan Vega's Learn Spring Boot - Rapid Spring Application Development is a great place to start with.
+
+3. What is auto-configuration in Spring boot? how does it help? Why Spring Boot is called opinionated?
+There are a lot of questions in this one question itself, but let's first tackle auto-configuration. As explained in the previous example, it automatically configures a lot of things based upon what is present in the classpath.
+
+For example, it can configure JdbcTemplate if its present and a DataSource bean are available in the classpath. It can even do some basic web security stuff if Spring security is present in the classpath.
+
+Anyway, the point is auto-configuration does a lot of work for you with respect to configuring beans, controllers, view resolvers etc, hence it helps a lot in creating a Java application.
+
+Now, the big questions come, why it's considered opinionated? Well because it makes a judgment on its own. Sometimes it imports things which you don't want, but don't worry, Spring Boot also provides ways to override auto-configuration settings.
+
+It's also disabled by default and you need to use either @SpringBootApplication or @EnableAutoConfiguration annotations on the Main class to enable the auto-configuration feature. See Spring Boot Essentials for learning more about them.
+
+4. What is starter dependency in Spring Boot? how does it help?
+This question is generally asked as a follow-up of the previous question as it's quite similar to auto-configuration and many developers get confused between both of them. As the name suggests, starter dependency deal with dependency management.
+After examining several Spring-based projects Spring guys notice that there is always some set of libraries which are used together e.g. Spring MVC with Jackson for creating RESTful web services. Since declaring a dependency in Maven's pom.xml is the pain, they combined many libraries into one based upon functionality and created this starter package.
+
+This not only frees you from declaring many dependencies but also fees you from compatibility and version mismatch issue. Spring Boot starter automatically pulls compatible version of other libraries so that you can use them without worrying about any compatibility issue.
+
+
+5. What is the difference between @SpringBootApplication and @EnableAutoConfiguration annotation?
+Even though both are essential Spring Boot application and used in the Main class or Bootstrap class there is a subtle difference between them. The @EnableAutoConfiguration is used to enable auto-configuration but @SpringBootApplication does a lot more than that.
+
+It also combines @Configuration and @ComponentScan annotations to enable Java-based configuration and component scanning in your project.
+The @SpringBootApplication is in fact combination of @Configuration, @ComponentScan and @EnableAutoConfiguration annotations. You can also check Spring Boot MasterClass to learn more about this annotation and it's used.
+
+6. What is Spring Initializer? why should you use it?
+One of the difficult things to start with a framework is initial setup, particularly if you are starting from scratch and you don't have a reference setup or project. Spring Initializer addresses this problem in Spring Boot.
+It's nothing but a web application which helps you to create initial Spring boot project structure and provides Maven or Gradle build file to build your code.
+
+7. What is Spring Actuator? What are its advantages?
+ Spring Actuator is another cool Spring Boot feature which allows seeing inside a running application.Yes, you read it correctly. It allows you to see inside an application. Since Spring Boot is all about auto-configuration it makes debugging difficult and at some point in time, you want to know which beans are created in Spring's Application Context and how Controllers are mapped. Spring Actuator provides all that information.
+It provides several endpoints e.g. a REST endpoint to retrieve this kind of information over the web. It also provides a lot of insight and metrics about application health e.g. CPU and memory usage, number of threads etc.
+It also comes with a remote shell which you can use to securely go inside Spring Boot application and run some command to expose the same set of data. You can even use JMX to control this behavior at runtime.Btw, it's important to secure your Spring Actuator endpoints because it exposes a lot of confidential information and a potentially dangerous one-two. For example, by using /showdown endpoint you can kill a Spring Boot application.
+
+ 8. What is Spring Boot CLI? What are its benefits?
+Spring Boot CLI is a command line interface which allows you to create Spring-based Java application using Groovy. Since it's used Groovy, it allows you to create Spring Boot application from the command line without ceremony e.g. you don't need to define getter and setter method, or access modifiers, return statements etc.
+
+It's also very powerful and can auto-include a lot of library in Groovy's default package if you happen to use it.
+For example, if you use JdbcTempalte, it can automatically load that for you. If you are interested in learning Spring Boot CLI, I recommend reading 
+
+9. Where do you define properties in Spring Boot application?
+You can define both application and Spring boot related properties into a file called application.properties. You can create this file manually or you can use Spring Initializer to create this file, albeit empty.
+You don't need to do any special configuration to instruct Spring Boot load this file. If it exists in classpath then Spring Boot automatically loads it and configure itself and application code according.
+
+10. Can you change the port of Embedded Tomcat server in Spring boot? If Yes, How?
+Yes, we can change the port of Embedded Tomcat Server in Spring Boot by adding a property called server.port in the application.properties file.
+
+11. What is the difference between an embedded container and a WAR?
+The main difference between an embedded container and a WAR file is that you can Spring Boot application as a JAR from the command prompt without setting up a web server. But to run a WAR file, you need to first set up a web server like Tomcat which has Servlet container and then you need to deploy WAR there.
+
+12. What embedded containers does Spring Boot support?
+Spring Boot support three embedded containers: Tomcat, Jetty, and Undertow. By default, it uses Tomcat as embedded containers but you can change it to Jetty or Undertow.
+
+13. What are some common Spring Boot annotations?
+Some of the most common Spring Boot annotations are @EnableAutoConfiguration, @SpringBootApplication, @SpringBootConfiguration, and @SpringBootTest.
+
+The @EnableAutoConfiguration is used to enable auto-configuration on Spring Boot application, while @SpringBootApplication is used on the Main class to allow it to run a JAR file. @SpringBootTest is used to run unit test on Spring Boot environment.
+
+14. Can you name some common Spring Boot Starter POMs?
+Some of the most common Spring Boot Start dependencies or POMs are spring-boot-starter, spring-boot-starter-web, spring-boot-starter-test. You can use spring-boot-starter-web to enable Spring MVC in Spring Boot application.
+
+15. Can you control logging with Spring Boot? How?
+Yes, we can control logging with Spring Boot by specifying log levels on application.properties file. Spring Boot loads this file when it exists in the classpath and it can be used to configure both Spring Boot and application code.
+Spring Boot uses Commons Logging for all internal logging and you can change log levels by adding following lines in the application.properties file:
+logging.level.org.springframework=DEBUG
+logging.level.com.demo=INFO
+
+
+
+
+youtube by code Decode. spring Boot interview Questions. 
+
+container,, car   two way 
+1. Application context. ApplicationContext context = new ClassPathxmlApplicationContext("applicationcontext.xml")
+2. Bean Factory BeanFactory context = new xmlBeanFactory(new ClassPathResource("ApplicationContext.xml")
+it doesn not allow annotation based DI, it is lazy loaded
+3 ways to do configuration metadata to container. 
+1. xml(applicationcontext.xml) based --high performance and more readabilty. but  redunduncy high ..check every change in 
+<bean id = "car" class "packagename.car"> 
+through setter <property name = "engine" ref = "engine"/>
+or Constructor.<constructor-arg ref="engine"/>
+<brean id= "engine" class = "packagename.Engine">
+2. Annotation based --component scans happens for each declaration.. reduces time , no redudncy is low too
+3. Java configuration --beans
+
+HOw to disable a specific auto configuration class? By using Exclude
+@EnableAutoConfiguration(exclude={DataSourceAutoConfiguration.class}) in main class file as annotation.
+
+what does @springBootApplication anotation do 
+uses @Configuration, @ComponentScan, @EnableAutoConfiguration inject dependenci as package 
+
+how application.properties file property use in java class. 
+use @Value("${server.port}") private string serverport;
+
+explain @RestController
+it is restful controller and combine @Controller and @ResponseBody annotations. It converts to Json or xml.
+used with @GetMapping
+difference between @RestController and @Controller.
+@Controller Map of the model object to view and makes human readable like Web application (html+css+JS)
+@RestController simply returns the object and data in directly form of json or xml ..like RestAPI
+
+@RequestMapping used for GET,POST,PUT and other, 
+@GETMapping is only an extension of RequestMapping which helps you to improve requests (only for get requests).
+
+what is use of Profiles.. fore Environment management, dev/test/prod..in dev h2 db and in prod oracle
+
+1. What are the advantages of using Spring Boot?
+The advantages of Spring Boot are listed below:
+what - is a spring Module. is a framework using spring with extra support of auto-configuration and embedded app server
+Why - provides rapid development
+how - because it reduces boiler plate low level setting ,configuration and dependencies.
+
+Buisess Modeling>Data Modeling>process Modeling> Application Generation/code> Testing and Turnover/handover
+Easy to understand and develop spring applications.
+Spring Boot is nothing but an existing framework with the addition of an embedded HTTP server and annotation configuration which makes it easier to understand and faster the process of development.
+Increases productivity and reduces development time.
+Minimum configuration.
+We don’t need to write any XML configuration, only a few annotations are required to do the configuration.
+
+2. What are the Spring Boot key components?
+Below are the four key components of spring-boot:
+Spring Boot auto-configuration.Spring Boot CLI.Spring Boot starter POMs.Spring Boot Actuators.
+
+3. Why Spring Boot over Spring?
+Below are some key points which spring boot offers but spring doesn’t:
+
+Starter POM.Version Management.Auto Configuration.Component Scanning.Embedded server.
+InMemory DB.Actuators ,Spring Boot simplifies the spring feature for the user:
+
+4. What is the starter dependency of the Spring boot module?
+Spring boot provides numbers of starter dependency, here are the most commonly used -
+Data JPA starter.Test Starter.Security starter.Web starter.Mail starter.Thymeleaf starter.
+
+5. How does Spring Boot works?
+Spring Boot automatically configures your application based on the dependencies you have added to the project by using annotation. The entry point of the spring boot application 
+is the class that contains @SpringBootApplication annotation and the main method.
+Spring Boot automatically scans all the components included in the project by using @ComponentScan annotation.
+
+6. What does the @SpringBootApplication annotation do internally?
+The @SpringBootApplication annotation is equivalent to using @Configuration, @EnableAutoConfiguration, and @ComponentScan with their default attributes. Spring Boot enables the developer
+ to use a single annotation instead of using multiple. But, as we know, Spring provided loosely coupled features that we can use for each annotation as per our project needs.
+
+7. What is the purpose of using @ComponentScan in the class files?
+Spring Boot application scans all the beans and package declarations when the application initializes. You need to add the @ComponentScan annotation for your class file to scan your components added to your project.
+
+8. How does a spring boot application get started?
+Just like any other Java program, a Spring Boot application must have a main method. This method serves as an entry point, which invokes the SpringApplication#run method to bootstrap the application.
+
+@SpringBootApplication 
+public class MyApplication { 
+          public static void main(String[] args) {    
+                 SpringApplication.run(MyApplication.class);      // other statements     
+       }
+}
+9. What are starter dependencies?
+Spring boot starter is a maven template that contains a collection of all the relevant transitive dependencies that are needed to start a particular functionality.
+Like we need to import spring-boot-starter-web dependency for creating a web application.
+<dependency>
+<groupId> org.springframework.boot</groupId>
+<artifactId> spring-boot-starter-web </artifactId>
+</dependency>
+
+10. What is Spring Initializer?
+Spring Initializer is a web application that helps you to create an initial spring boot project structure and provides a maven or gradle file to build your code. It solves the problem of setting up a framework when you are starting a project from scratch.
+
+11. What is Spring Boot CLI and what are its benefits?
+Spring Boot CLI is a command-line interface that allows you to create a spring-based java application using Groovy.
+Example: You don’t need to create getter and setter method or access modifier, return statement. If you use the JDBC template, it automatically loads for you.
+
+12. What are the most common Spring Boot CLI commands?
+-run, -test, -grap, -jar, -war, -install, -uninstall, --init, -shell, -help.
+
+----------------------Advanced Spring Boot Questions
+1. What Are the Basic Annotations that Spring Boot Offers?
+The primary annotations that Spring Boot offers reside in its org.springframework.boot.autoconfigure and its sub-packages. Here are a couple of basic ones:
+
+@EnableAutoConfiguration – to make Spring Boot look for auto-configuration beans on its classpath and automatically apply them.
+@SpringBootApplication – used to denote the main class of a Boot Application. This annotation combines @Configuration, @EnableAutoConfiguration, and @ComponentScan annotations with their default attributes.
+
+2. What is Spring Boot dependency management?
+Spring Boot dependency management is used to manage dependencies and configuration automatically without you specifying the version for any of that dependencies.
+
+3. Can we create a non-web application in Spring Boot?
+Yes, we can create a non-web application by removing the web dependencies from the classpath along with changing the way Spring Boot creates the application context.
+
+4. Is it possible to change the port of the embedded Tomcat server in Spring Boot?
+Yes, it is possible. By using the server.port in the application.properties.
+
+5. What is the default port of tomcat in spring boot?
+The default port of the tomcat server-id 8080. It can be changed by adding sever.port properties in the application.property file.
+
+6. Can we override or replace the Embedded tomcat server in Spring Boot?
+Yes, we can replace the Embedded Tomcat server with any server by using the Starter dependency in the pom.xml file. Like you can use spring-boot-starter-jetty as a dependency for using a jetty server in your project.
+
+7. Can we disable the default web server in the Spring boot application?
+Yes, we can use application.properties to configure the web application type i.e spring.main.web-application-type=none.
+
+8. How to disable a specific auto-configuration class?
+You can use exclude attribute of @EnableAutoConfiguration if you want auto-configuration not to apply to any specific class.
+//use of exclude
+@EnableAutoConfiguration(exclude={className})
+
+9. Explain @RestController annotation in Spring boot?
+It is a combination of @Controller and @ResponseBody, used for creating a restful controller. It converts the response to JSON or XML. It ensures that data returned by each method will be 
+written straight into the response body instead of returning a template.
+
+10. What is the difference between @RestController and @Controller in Spring Boot?
+@Controller Map of the model object to view or template and make it human readable(html+css+js) page but @RestController simply returns the object and object data is directly written in HTTP response as JSON or XML.
+
+11. Describe the flow of HTTPS requests through the Spring Boot application?
+On a high-level spring boot application follow the MVC pattern which is depicted in the below flow diagram.
+12. What is the difference between RequestMapping and GetMapping?
+RequestMapping can be used with GET, POST, PUT, and many other request methods using the method attribute on the annotation. 
+Whereas getMapping is only an extension of RequestMapping which helps you to improve on clarity on request.
+
+13. What is the use of Profiles in spring boot?
+While developing the application we deal with multiple environments such as dev, QA, Prod, and each environment requires a different configuration. For eg., we might be using an embedded H2 database
+ for dev but for prod, we might have proprietary Oracle or DB2. Even if DBMS is the same across the environment, the URLs will be different.
+To make this easy and clean, Spring has the provision of Profiles to keep the separate configuration of environments.
+
+14. What is Spring Actuator? What are its advantages?
+An actuator is an additional feature of Spring that helps you to monitor and manage your application when you push it to production. These actuators include auditing, 
+health, CPU usage, HTTP hits, and metric gathering, and many more that are automatically applied to your application.
+
+15. How to enable Actuator in Spring boot application?
+To enable the spring actuator feature, we need to add the dependency of “spring-boot-starter-actuator” in pom.xml.
+<dependency>
+<groupId> org.springframework.boot</groupId>
+<artifactId> spring-boot-starter-actuator </artifactId>
+</dependency>
+
+16. What are the actuator-provided endpoints used for monitoring the Spring boot application?
+Actuators provide below pre-defined endpoints to monitor our application -
+Health.Info.Beans..Mappings.Configprops.Httptrace.Heapdump.Threaddump.Shutdown.
+
+17. How to get the list of all the beans in your Spring boot application?
+Spring Boot actuator “/Beans” is used to get the list of all the spring beans in your application.
+
+18. How to check the environment properties in your Spring boot application?
+Spring Boot actuator “/env” returns the list of all the environment properties of running the spring boot application.
+
+19. How to enable debugging log in the spring boot application?
+Debugging logs can be enabled in three ways -
+We can start the application with --debug switch.
+We can set the logging.level.root=debug property in application.property file.
+We can set the logging level of the root logger to debug in the supplied logging configuration file.
+
+20. Where do we define properties in the Spring Boot application?
+You can define both application and Spring boot-related properties into a file called application.properties. You can create this file manually or use Spring Initializer to create this file.
+ You don’t need to do any special configuration to instruct Spring Boot to load this file, If it exists in classpath then spring boot automatically loads it and 
+configure itself and the application code accordingly.
+
+21. What is dependency Injection?
+The process of injecting dependent bean objects into target bean objects is called dependency injection.
+Setter Injection: The IOC container will inject the dependent bean object into the target bean object by calling the setter method.
+Constructor Injection: The IOC container will inject the dependent bean object into the target bean object by calling the target bean constructor.
+Field Injection: The IOC container will inject the dependent bean object into the target bean object by Reflection API.
+
+22. What is an IOC container?
+IoC Container is a framework for implementing automatic dependency injection. It manages object creation and its life-time and also injects dependencies into the class.
+ 
+-----------------------
+1. Which skills do you need to use Java Spring Boot?
+Java, object-oriented programming, and Java Spring Boot skills are essential for using this framework – but are your applicants able to explain why they’re so crucial? How have they honed these skills? Can they show that their skills are at the required level?
+
+2. Which soft skills do you think are needed to use Java Spring Boot?
+Applicants should be aware of the many soft skills Java Spring Boot developers need, including critical-thinking, problem-solving, and teamwork skills.
+
+
+
+1. Which method would you use to enable the debugging log?
+Applicants may explain that there are three methods developers can use to enable the debugging log in Java Spring Boot. They may: 
+
+Set the root logger’s logging level to debug in the configuration file’s supplied logging
+Set the property to logging.level.root=debug in the application.property file
+Use –debug switch when they start the application
+
+2. Which method would you use to retrieve a list of all beans in a Spring Boot application?
+Do your applicants understand that retrieving a list of all beans in a Spring Boot application is as simple as using the “/Beans” actuator? Applicants may distinguish this actuator 
+from the @ComponentScan annotation, which, instead of retrieving the list of beans, scans them.
+
+3. Which method would you use to enable the actuator in a Spring Boot application?
+Can your applicants explain that to enable the actuator in a Spring Boot application, they must use a certain dependency in pom.xml? Applicants should know that the required dependency
+ is spring-boot-starter-actuator, which developers can use in the following code:
+org.projectXYZ.boot
+<>artifactID>spring-boot-starter-actuator
+
+4. Which method would you use to define the properties of a Spring Boot application?
+Applicants should know that they can define the properties of a Spring Boot application by creating an application.properties file. Can they explain that they could manually create the file or create it with Spring Initializer?
+
+Your candidates should also know that they don’t need to follow a particular special configuration when instructing Java Spring Boot to load the file.
+
+5. How would you set active profiles in Java Spring Boot?
+Can your developers explain that to set active profiles, there are two options to choose from?
+Candidates should know that these two options are:
+-Dspring.profiles.active=prod
+Spring.profiles.active=prod
+Your applicants should know that developers must use the first syntax in arguments and the second syntax in the application.properties file.
+
+
+
+
+
+
+
+
+
+
+

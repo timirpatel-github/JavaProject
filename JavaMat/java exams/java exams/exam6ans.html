@@ -1,0 +1,930 @@
+<html xmlns:textBook="http://www.danchisholm.net/textBook">
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Answers: Certified Java Programmer Mock Exam</title>
+<meta content="noindex" name="robots">
+<style>
+<!--
+#question {font-size: 125%;}
+pre  {font: Arial}
+#strong1 {font-weight: bold}
+#bold {font-weight: bold}
+#codeFragment {font-family: "Courier"}
+#keyWord {font-family: "Courier"}
+#identifier {font-family: "Courier"}
+#type {font-family: "Courier"}
+#literal {font-family: "Courier"}
+#reservedWord {font-family: "Courier"}
+#keyTerm {font-style: italic}
+#codeFragmentBlock {font-family: "Courier"}
+#commandLine {font-family: "Courier"}
+#codeBlock {font-family: "Courier"}
+#statement {font-family: "Courier"}
+#expression {font-family: "Courier"}
+#superScript {font-size: 65%}
+#subScript {font-size: 65%}
+#output {font-size: 65%}
+-->
+</style>
+</head>
+<body>
+<table width="100%" border="0" cellpadding="2" cellspacing="0">
+<tbody align="left">
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td title="Get your questions answered here"><b>Ask a Question</b></td>
+</tr>
+<tr>
+<td><a href="mailto:scjpexam2000@yahoo.com">Send an email to me.</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td title="Get your questions answered here"><b>Java Question and Answer Forums</b></td>
+</tr>
+<tr>
+<td align="left"><a title="Get your questions answered here" target="_blank" href="http://saloon.javaranch.com/">JavaRanch Big Moose Saloon</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Get your questions answered here" target="_blank" href="http://www.jchq.net/discus/">Marcus Green's Discussion Forum</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Get your questions answered here" target="_blank" href="http://developer.java.sun.com/developer/community/">java.sun.com Forums, Chat and User Groups</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td title="Useful reference material."><b>Other Resources</b></td>
+</tr>
+<tr>
+<td align="left"><a title="Look up the answer yourself here" target="_blank" href="http://java.sun.com/docs/books/jls/second_edition/html/j.title.doc.html">Java Language Specification</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Look up the answer yourself here" target="_blank" href="http://java.sun.com/docs/books/vmspec/2nd-edition/html/VMSpecTOC.doc.html">Java Virtual Machine Specification</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Look up JavaDocs here" target="_blank" href="http://java.sun.com/j2se/1.4/docs/api/">Java 2 Platform, Standard Edition, v 1.4.0 API Specification</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td><b>Tutorials</b></td>
+</tr>
+<tr>
+<td align="left"><a title="Sun's Java Language Tutorial" target="_blank" href="http://java.sun.com/docs/books/tutorial/java/index.html">Learning the Java Language</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Sun's Java Language Tutorial with an Operator Precedence Chart" target="_blank" href="http://java.sun.com/docs/books/tutorial/java/nutsandbolts/expressions.html">Operator Precedence Chart, Expressions, Statements, Blocks</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Assertions Tutorial" target="_blank" href="http://java.sun.com/j2se/1.4/docs/guide/lang/assert.html">Programming with Assertions</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+</tbody>
+</table>
+<table border="1" width="100%">
+<caption>Answers: Certified Java Programmer Mock Exam</caption>
+<thead>
+<tr>
+<th>No.</th><th colspan="2">Answer</th><th>Remark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">1</td><td align="center">c&nbsp;
+d&nbsp;
+e&nbsp;
+</td><td><span id="answertext">3&nbsp;
+</span><span id="answertext">4&nbsp;
+</span><span id="answertext">5&nbsp;
+</span></td><td><span id="remark">
+If a class
+<span id="type">C</span> 
+is declared as a member of an enclosing class
+then 
+<span id="type">C</span>
+may be declared using no access modifier or
+any of the three access
+modifiers, 
+<span id="keyWord">private</span>,
+<span id="keyWord">protected</span>
+or
+<span id="keyWord">public</span>.
+However, if class
+<span id="type">C</span>
+is not a local class, anonymous class or 
+a member of an enclosing class or interface; then
+<span id="type">C</span>
+may be declared with the 
+<span id="keyWord">public</span>
+modifier or with package access (i.e. no modifier).
+The other two access modifiers,
+<span id="keyWord">private</span>  
+and 
+<span id="keyWord">protected</span>,
+are not applicable to any class that is not a member class.
+The class declaration, 
+<span id="codeFragment">Class Basics4 {}</span>,
+generates a compile-time error, because 
+all of the letters of the reserved word 
+<span id="keyWord">class</span>
+must be lower case.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">2</td><td align="center">a&nbsp;
+</td><td><span id="answertext">1&nbsp;
+</span></td><td><span id="remark">
+The escape sequences are as follows: 
+'\b' (backspace),
+'\f' (formfeed),
+'\n' (newline),
+'\r' (carriage return),
+'\t' (horizontal tab),
+'\\' (backslash),
+'\"' (double quote),
+'\'' (single quote).
+Yes, you must memorize the escape sequences!
+Just remember
+"<span id="bold">b</span>ig
+<span id="bold">f</span>arms
+<span id="bold">n</span>eed
+<span id="bold">r</span>ed
+<span id="bold">t</span>ractors".
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">3</td><td align="center">h&nbsp;
+</td><td><span id="answertext">Prints: true,true,true&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="type">Boolean</span>
+class contains two 
+<span id="codeFragment">public static final Boolean</span>
+instances:
+<textBook:name>Boolean.FALSE</textBook:name>
+wraps the primitive
+<span id="type">boolean</span>
+value 
+<span id="literal">false</span>; 
+<textBook:name>Boolean.TRUE</textBook:name>
+wraps the primitive 
+<span id="type">boolean</span>
+value
+<span id="literal">true</span>.
+Depending on the value of the argument, the 
+<textBook:name>Boolean.valueOf</textBook:name>
+method returns a reference to either 
+<textBook:name>Boolean.FALSE</textBook:name>
+or 
+<textBook:name>Boolean.TRUE</textBook:name>.
+Reference variables 
+<span id="identifier">b1</span>
+and 
+<span id="identifier">b2</span> 
+are both initialized with a reference value returned by the
+method invocation expression
+<span id="expression">Boolean.valueOf(true)</span>; so
+the equality expression
+<span id="expression">b1==b2</span> 
+is 
+<span id="literal">true</span>.
+Please note that the 
+<textBook:name>valueOf</textBook:name>
+method that accepts an argument of type primitive
+<span id="type">boolean</span>
+was introduced in the 1.4 version of Java.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">4</td><td align="center">b&nbsp;
+d&nbsp;
+f&nbsp;
+</td><td><span id="answertext">new Float("A")&nbsp;
+</span><span id="answertext">new Float("1L")&nbsp;
+</span><span id="answertext">new Float("0x10")&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="type">Float</span>
+constructor is overloaded: one version accepts a primitive
+of type 
+<span id="type">float</span>; 
+one accepts a primitive of type 
+<span id="type">double</span>;
+one accepts a
+<span id="type">String</span>
+representation of a floating-point literal.
+
+
+The primitive 
+<span id="type">char</span>
+literal
+<span id="literal">'A'</span>
+is converted to a 
+<span id="type">float</span>, 
+and is accepted by the constructor that declares a parameter of type
+<span id="type">float</span>.
+
+The 
+<span id="type">String</span>
+literals 
+<span id="literal">"NaN"</span>
+and 
+<span id="literal">"Infinity"</span>
+are accepted by the 
+<span id="type">Float</span>
+constructor.  A sign (+ or -) is optional.
+The API specification states that any other
+<span id="type">String</span>
+must represent a floating-point value; however, 
+a little experimentation proves that a
+<span id="type">String</span>
+is acceptable if it
+can be parsed as a decimal integer value.
+The leading 0 of an octal value is ignored, and the
+<span id="type">String</span>
+is parsed as a decimal value.
+A 
+<span id="type">String</span>
+representation of a hexadecimal value is not acceptable. 
+
+The 
+<span id="type">String</span>
+"A"
+does not represent a floating-point literal value; therefore, a 
+<span id="type">NumberFormatException</span>
+is thrown.
+
+Arguments of type 
+<span id="type">String</span>
+can not contain an integer type suffix, L or l.
+A floating-point suffix, F, f, D or d, is acceptable, but
+the suffix has no impact on the result.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">5</td><td align="center">c&nbsp;
+d&nbsp;
+e&nbsp;
+</td><td><span id="answertext">new Short("+1")&nbsp;
+</span><span id="answertext">new Short("1.0")&nbsp;
+</span><span id="answertext">new Short("0x1")&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="type">Short</span>
+class has only two constructors: one accepts a primitive
+<span id="type">short</span>;
+the other accepts a 
+<span id="type">String</span>.  
+
+A 
+<span id="type">String</span> 
+argument must represent an integral primitive type.  A leading 
+minus sign can be added to indicate a negative value.
+A leading plus sign generates a 
+run-time error.
+
+The constructor is not able to determine the radix of the
+<span id="type">String</span> 
+value by examing a prefix such as
+0 or 0x.
+The 0 prefix used to identify octal values is accepted, but the
+<span id="type">String</span>
+is parsed as a decimal value.
+The prefix 0x generates a 
+run-time error.
+A run-time error is generated if the 
+<span id="type">String</span> 
+argument is not formatted as a decimal integer. 
+A floating-point format results in a
+run-time error.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">6</td><td align="center">b&nbsp;
+</td><td><span id="answertext"><span id="type">Map</span>&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="type">List</span>
+and 
+<span id="type">Set</span>
+interfaces do not support key/value
+pairs. A list generally allows duplicate entries. A
+<span id="type">Set</span> 
+rejects duplicate entries.  
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">7</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Prints: true,false&nbsp;
+</span></td><td><span id="remark">
+<span id="type">HashSet</span> 
+implements the 
+<span id="type">Set</span> 
+interface, but not the 
+<span id="type">SortedSet</span>
+interface.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">8</td><td align="center">a&nbsp;
+</td><td><span id="answertext">false&nbsp;
+</span></td><td><span id="remark">
+If two objects are equal according to the 
+<span id="identifier">equals</span> 
+method,
+then the hashcodes must also be equal.  If two objects
+are not equal according to the 
+<span id="identifier">equals</span>
+method, then the
+hashcodes may or may not be equal.  It is preferable
+that unequal objects have different hashcodes, but that
+is not always possible.  Since the hash code value is
+a 32 bit primitive 
+<span id="type">int</span>,
+it is not possible to produce
+a unique hash code for each value of a primitive 
+<span id="type">long</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">9</td><td align="center">a&nbsp;
+</td><td><span id="answertext">1&nbsp;
+</span></td><td><span id="remark">
+A compile-time error occurs at the line marked 1, because
+the array reference declaration can not be used to 
+declare the number of components contained in the array.
+Instead, the dimension expression should be contained
+in an array creation expression such as 
+<span id="codeFragment">new int[5]</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">10</td><td align="center">c&nbsp;
+</td><td><span id="answertext">The no-argument superclass constructor must not have a <span id="keyWord">throws</span> clause that includes a checked exception.&nbsp;
+</span></td><td><span id="remark">
+The default constructor takes no arguments, and it
+invokes the superclass constructor with no arguments.
+If the superclass does not have an accessible no-argument constructor,
+then a compile-time error
+is generated.
+The default constructor does not
+have a 
+<span id="keyWord">throws</span>
+clause.  Consequently, a compile-time error
+is generated if the no-parameter constructor of the superclass has a 
+<span id="keyWord">throws</span>
+clause.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">11</td><td align="center">a&nbsp;
+d&nbsp;
+e&nbsp;
+</td><td><span id="answertext">A value can not be assigned to a <span id="keyWord">final</span> field more than once.&nbsp;
+</span><span id="answertext">A compile-time error is thrown if a blank <span id="keyWord">final</span> instance variable is not assigned a value before the end of each constructor.&nbsp;
+</span><span id="answertext">A field can not be declared both <span id="keyWord">final</span> and <span id="keyWord">volatile</span>.&nbsp;
+</span></td><td><span id="remark">
+Static and non-<span id="keyWord">static</span>
+field variables may be declared 
+<span id="keyWord">final</span>.
+All 
+<span id="keyWord">final</span>
+fields must be definitely assigned a value
+once and only once.
+If the declaration of a 
+<span id="keyWord">final</span>
+variable does not include an
+initializer then the variable is called a blank 
+<span id="keyWord">final</span>.
+All blank, 
+<span id="keyWord">final</span>,
+<span id="keyWord">static</span>
+variables must be assigned in a 
+<span id="keyWord">static</span>
+initializer. All blank
+<span id="keyWord">final</span> 
+non-<span id="keyWord">static</span> 
+variables must be assigned by the end of the 
+instance construction process.
+A field is sometimes shared between threads.
+The 
+<span id="keyWord">volatile</span>
+modifier is used to force threads to reconcile
+their own working copy of a field with the master copy in main
+memory. If a field is declared 
+<span id="keyWord">final</span>
+then its value does
+not change and there is no need for threads to 
+reconcile their own working copies of the variable with
+the master copy in main memory.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">12</td><td align="center">e&nbsp;
+</td><td><span id="answertext">None of the above.&nbsp;
+</span></td><td><span id="remark">
+An 
+<span id="keyWord">abstract</span>
+method of a subclass can override by an 
+<span id="keyWord">abstract</span>
+method of a superclass. 
+The overriding 
+<span id="keyWord">abstract</span>
+method declaration can be a good place to add comments.
+An 
+<span id="keyWord">abstract</span>
+method of a subclass can override a concrete
+implementation of a method of a superclass.
+An 
+<span id="keyWord">abstract</span>
+method declaration can have a  
+<span id="keyWord">throws</span>
+clause. The body of an 
+<span id="keyWord">abstract</span>
+method is a semicolon.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">13</td><td align="center">d&nbsp;
+</td><td><span id="answertext">Compile-time error at 2.&nbsp;
+</span></td><td><span id="remark">
+
+There is a 
+compile-time error
+at 2, because a narrowing primitive conversion from type 
+<span id="type">float</span>
+to type 
+<span id="type">int</span>
+requires an explicit cast.
+
+
+There is no 
+compile-time error
+at 1, because widening primitive conversions from types 
+<span id="type">byte</span>,
+<span id="type">char</span>,
+or
+<span id="type">short</span>
+to type
+<span id="type">int</span>
+do not require an explicit cast.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">14</td><td align="center">a&nbsp;
+b&nbsp;
+c&nbsp;
+d&nbsp;
+e&nbsp;
+f&nbsp;
+</td><td><span id="answertext">abstract&nbsp;
+</span><span id="answertext">final&nbsp;
+</span><span id="answertext">public&nbsp;
+</span><span id="answertext">protected&nbsp;
+</span><span id="answertext">private&nbsp;
+</span><span id="answertext">static&nbsp;
+</span></td><td><span id="remark">
+A nested class that has a name and is not a local
+class is a member class.  
+A member class can be static or non-static. 
+A non-static member class is also known as an inner class.
+All of the class modifiers may be applied to a member class.
+The modifiers, synchronized and transient, are not class modifiers.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">15</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Prints: 0,1,1,0,0,1&nbsp;
+</span></td><td><span id="remark">
+The nested 
+<span id="keyWord">catch</span>
+block is able to catch a 
+<span id="type">Level2Exception</span>
+or any subclass of it causing 
+<span id="identifier">b</span>
+to be incremented.
+Both of the 
+<span id="keyWord">finally</span> 
+blocks are then executed.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">16</td><td align="center">a&nbsp;
+d&nbsp;
+e&nbsp;
+f&nbsp;
+</td><td><span id="answertext">abstract&nbsp;
+</span><span id="answertext">private&nbsp;
+</span><span id="answertext">protected&nbsp;
+</span><span id="answertext">public&nbsp;
+</span></td><td><span id="remark">
+All interfaces are implicitly abstract.  The
+explicit application of the modifier,
+<span id="keyWord">abstract</span>,
+to an interface is redundant and is strongly discouraged.
+The declaration of an interface within the body of an enclosing
+class or interface is called a
+<span id="keyTerm">member type declaration</span>.
+The 
+<span id="keyWord">private</span>,
+<span id="keyWord">protected</span>
+and 
+<span id="keyWord">static</span>
+modifiers are applicable to a member type declaration
+that appears in the body of a directly enclosing class.
+In contrast, the modifiers,
+<span id="keyWord">private</span> 
+and
+<span id="keyWord">protected</span>,
+are not applicable to a member type declaration appearing within the
+body of a directly enclosing interface.
+The modifier,
+<span id="keyWord">final</span>,
+is never applicable to an interface.
+The keyword,
+<span id="keyWord">extends</span>,
+is not a modifier. 
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">17</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Prints: 7f,ffff,7fff&nbsp;
+</span></td><td><span id="remark">
+A 
+<span id="type">byte</span>
+is an 8 bit signed value.  A 
+<span id="type">char</span>
+is a 16 bit unsigned
+value.  A 
+<span id="type">short</span>
+is a 16 bit signed value.
+The left most bit of a signed value is the 
+sign bit.  The sign bit is zero for positive numbers
+and one for negative numbers. 
+The maximum 
+<span id="type">byte</span>
+value in hexadecimal format is 
+<span id="literal">7f</span>
+and in decimal format is 
+<span id="literal">127</span>. 
+The minimum 
+<span id="type">byte</span>
+value in 
+hexadecimal format is 
+<span id="literal">80</span>
+and in decimal format is 
+<span id="literal">-128</span>.
+The 
+<span id="type">byte</span>
+value of decimal 
+<span id="literal">-1</span>
+is 
+<span id="literal">ff</span>
+in hexadecimal.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">18</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Prints: 4&nbsp;
+</span></td><td><span id="remark">
+
+The array initializer,
+<span id="codeFragment">{{1,2},{3,4,5},{6,7,8,9},{}}</span>,
+creates an array containing four components, and
+each is a reference to a subarray of type
+<span id="type">int[]</span>.
+
+
+The size of the array referenced by variable
+<span id="identifier">a1</span>,
+is 4, because 
+<span id="identifier">a1</span>
+contains four components.
+The size of the first subarray is 2, the
+second is 3, the third is 4 and the fourth is zero.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">19</td><td align="center">f&nbsp;
+</td><td><span id="answertext">Compile-time error&nbsp;
+</span></td><td><span id="remark">
+
+The case constant expression, 1000, produces a 
+compile-time error,
+because it exceeds the range of the
+<span id="keyWord">switch</span> 
+expression type,
+<span id="type">byte</span>.
+
+  
+The type of a 
+<span id="keyWord">switch</span>
+expression can be 
+<span id="type">byte</span>,
+<span id="type">short</span>,
+<span id="type">int</span>
+or
+<span id="type">char</span>.
+A constant expression is associated with each 
+<span id="keyWord">case</span>
+label.  Each 
+<span id="keyWord">case</span>
+constant expression must be assignable to the
+type of the
+<span id="keyWord">switch</span> 
+expression.  
+In this case, the 
+<span id="keyWord">switch</span> 
+expression,
+<span id="identifier">b</span>,
+is of type
+<span id="type">byte</span>;
+so the maximum positive value of each case constant expression is 
+limited to the maximum 
+<span id="type">byte</span>
+value, 127.
+ 
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">20</td><td align="center">b&nbsp;
+c&nbsp;
+</td><td><span id="answertext">The compiler will generate an error if an assert statement is "unreachable" as defined by the Java Language Specification.&nbsp;
+</span><span id="answertext">A catch clause should not be used to catch an <span id="type">AssertionError</span>.&nbsp;
+</span></td><td><span id="remark">
+Section 14.20 of the
+Java Language Specification defines "unreachable"
+statements.  If an assert statement is "unreachable"
+as defined by the JLS, then a 
+compile-time error is generated.
+In contrast, a programmer may believe that some points
+in the code will not be reached as a result of design
+assumptions.  For example, a programmer may believe that
+the default case of a switch statement will never be
+reached.  An assertion can be placed in the default
+case to verify the behavior of the switch statement.
+While the exception handling mechanisms of Java have been
+designed to allow for recovery from Exceptions, the
+assertion mechanisms have been designed to discourage
+recovery attempts.
+An assertion is used to verify that the program
+has not strayed beyond the bounds of expected behavior.
+For example, suppose that you go to bed one night, and your
+pet dog is sleeping on the floor next to your bed. 
+Before going to sleep, you make the assertion that your 
+dog will still be there in the morning.
+When you wake up, you find that a different dog is sleeping
+in place of your pet.  How do you recover from the failure of
+your assertion?  Since you probably did not expect your dog
+to be mysteriously replaced during the night, it is unlikely that
+you have already developed an effective recovery routine.
+However, if you had planned for a dog swapping exception, then
+the recovery should be handled by the exception handling mechanism
+rather than the assertion mechanism.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">21</td><td align="center">c&nbsp;
+</td><td><span id="answertext">9&nbsp;
+</span></td><td><span id="remark">
+With each pass through the loop, 
+<span id="identifier">q1</span>
+references a
+new object, and the old object becomes
+eligible for garbage collection.
+When the processing of line 2 begins, the last object
+referenced by 
+<span id="identifier">q1</span>
+is not eligible for garbage collection.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">22</td><td align="center">a&nbsp;
+</td><td><span id="answertext">Prints: 0,0,0,0,0,null&nbsp;
+</span></td><td><span id="remark">
+The default value of type  
+<span id="type">char</span>
+is the 
+<span id="literal">null</span>
+character.
+When it is cast to an 
+<span id="type">int</span>
+the value is interpreted as zero.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">23</td><td align="center">a&nbsp;
+</td><td><span id="answertext">Prints: -4&nbsp;
+</span></td><td><span id="remark">
+If the left-hand operand of the shift operator is of type
+<span id="type">byte</span>,
+<span id="type">short</span>,
+or
+<span id="type">char</span>
+then the left operand is promoted to a 32 bit
+<span id="type">int</span>
+and all four bytes are shifted.
+When a variable of type 
+<span id="type">int</span>
+with a value of 127 is shifted two bits
+to the left, the result is 508.
+The compound assignment operator includes an implicit
+cast to the type of the left-hand operand.
+The expression,
+<span id="codeFragment">E1 op= E2</span>,
+is equivalent to
+<span id="codeFragment">E1=(T)((E1) op (E2))</span>,
+where T is the type
+of the left hand operand.  Therefore, when 508 is
+cast to an eight bit byte, the three most significant bytes (24 bits)
+are discarded leaving only the least significant byte (8 bits).
+The result is the binary value, 11111100, which is the two's complement
+representation of negative four.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">24</td><td align="center">d&nbsp;
+</td><td><span id="answertext">None of the above&nbsp;
+</span></td><td><span id="remark">
+
+The compound assignment operators include an implicit cast
+to the type of the left hand operand. 
+
+
+The expression at line 3,
+<span id="codeFragment">b += l</span>,
+does not require an explicit cast to convert the right
+hand operand from type
+<span id="type">long</span>
+to type
+<span id="type">byte</span>.
+
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">25</td><td align="center">d&nbsp;
+</td><td><span id="answertext">4&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="type">Object</span>
+referenced by 
+<span id="identifier">obj</span>
+is of type 
+<span id="type">Sub[]</span>,
+and the reference,
+<span id="identifier">base</span>,
+is of type 
+<span id="type">Base[]</span>.
+The assignment expression,
+<span id="codeFragment">base = obj</span>
+requires an explicit cast to type
+<span id="type">Base[]</span>
+as follows:
+<span id="codeFragment">base = (Base[])obj</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">26</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Compile-time error&nbsp;
+</span></td><td><span id="remark">
+An anonymous class can extend 
+<span id="type">Object</span>
+and implement an interface, or the anonymous class
+can extend a named class including 
+<span id="type">Object</span>.
+An anonymous class declaration can not have an 
+<span id="keyWord">implements</span>
+clause. 
+In this case, the declaration of the
+anonymous class referenced by 
+<span id="identifier">a1</span>
+generates a
+compile-time error
+as a result of the attempt to extend class 
+<span id="type">A</span>
+and implement interface
+<span id="type">B</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">27</td><td align="center">e&nbsp;
+</td><td><span id="answertext">continue, finalize, goto, package, synchronized&nbsp;
+</span></td><td><span id="remark">
+The word 
+<span id="keyWord">finalize</span>
+is the name of a method of the 
+<span id="type">Object</span> 
+class: It is not a keyword. The words
+<span id="keyWord">continue</span>,
+<span id="keyWord">goto</span>,
+<span id="keyWord">package</span>
+and
+<span id="keyWord">synchronized</span>
+are all Java keywords.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">28</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Prints: BFCTAT&nbsp;
+</span></td><td><span id="remark">
+The right operand of the conditional 
+<span id="keyTerm">or</span>
+operator is evaluated only if the left hand operand is 
+<span id="literal">false</span>. 
+In this case, the left operand of the first conditional 
+<span id="keyTerm">or</span>
+operator is 
+<span id="literal">false</span>
+so the right hand operand is evaluated.
+No further evaluation of the expression is necessary
+so the right hand operand of the second conditional 
+<span id="keyTerm">or</span>
+operator is not evaluated.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">29</td><td align="center">b&nbsp;
+</td><td><span id="answertext">Prints: 2, 2, -3, -4, 12,&nbsp;
+</span></td><td><span id="remark">
+
+The original expression is as follows:
+<span id="codeFragment">m(m(++i) - m(i++) + m(-i) * m(~i))</span>.
+The method,
+<span id="identifier">m</span>,
+prints and then returns the value of the parameter,
+so the original expression is equivalent to the following:
+<span id="codeFragment">++i - i++ + -i * ~i</span>.
+We can use a simplification process that evaluates the
+expression as follows.
+Step one. Work through the expression from left to right
+to evaluate the unary expressions:
+<span id="codeFragment">2 - 2 + -3 * -4</span>.
+Step two. Add the parentheses to indicate operator precedence:
+<span id="codeFragment">2 - 2 + (-3 * -4)</span>.
+Step three. Evaluate the inner-most parentheses:
+<span id="codeFragment">2 - 2 + 12</span>.
+Step four. Evalute the simplified expression to produce the result,
+<span id="codeFragment">12</span>.
+
+
+The bitwise complement operator,
+<span id="keyWord">~</span>,
+inverts each bit of the operand.
+To avoid working in binary the same result can be
+obtained by changing the sign of the operand and
+then subtracting 1. 
+The following identity is always true
+<span id="codeFragment">~x == -x - 1</span>.
+
+&nbsp;
+</span></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<center>
+<font size="-1"><em>
+    Copyright &copy; 2002-2003, Dan Chisholm<br>
+    All rights reserved.
+  </em></font>
+</center>
+</body>
+</html>
+<!-- text below generated by server. PLEASE REMOVE --><!-- Counter/Statistics data collection code --><script language="JavaScript" src="http://hostingprod.com/js_source/geov2.js"></script><script language="javascript">geovisit();</script><noscript><img src="http://visit.webhosting.yahoo.com/visit.gif?us1085419839" alt="setstats" border="0" width="1" height="1"></noscript>
+<IMG SRC="http://geo.yahoo.com/serv?s=76001404&t=1085419839" ALT=1 WIDTH=1 HEIGHT=1>

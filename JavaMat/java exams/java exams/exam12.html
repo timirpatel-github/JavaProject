@@ -1,0 +1,1179 @@
+<html xmlns:textBook="http://www.danchisholm.net/textBook">
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Certified Java Programmer Mock Exam</title>
+<meta content="noindex" name="robots">
+<style media="screen" type="text/css">
+<!--
+#question {font-size: 125%;}
+pre  {font: Arial}
+#strong1 {font-weight: bold}
+#bold {font-weight: bold}
+#codeFragment {font-family: "Courier"}
+#keyWord {font-family: "Courier"}
+#identifier {font-family: "Courier"}
+#type {font-family: "Courier"}
+#literal {font-family: "Courier"}
+#reservedWord {font-family: "Courier"}
+#keyTerm {font-style: italic}
+#codeFragmentBlock {font-family: "Courier"}
+#commandLine {font-family: "Courier"}
+#codeBlock {font-family: "Courier"}
+#statement {font-family: "Courier"}
+#expression {font-family: "Courier"}
+#superScript {font-size: 65%}
+#subScript {font-size: 65%}
+#output {font-family: "Courier"}
+-->
+</style>
+</head>
+<body>
+<h1 align="center">
+Certified Java Programmer Mock Exam
+</h1>
+<hr>
+<h2>Question 1</h2>
+<p id="question">
+Which of these words belong to the
+set of Java keywords?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>declare</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>global</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>const</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>preserve</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>continue</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>Float</td>
+</tr>
+<tr valign="top">
+<td>g.&nbsp;</td><td>extends</td>
+</tr>
+<tr valign="top">
+<td>h.&nbsp;</td><td>select</td>
+</tr>
+<tr valign="top">
+<td>i.&nbsp;</td><td>break</td>
+</tr>
+<tr valign="top">
+<td>j.&nbsp;</td><td>dim</td>
+</tr>
+<tr valign="top">
+<td>k.&nbsp;</td><td>instanceOf</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 2</h2>
+<pre>
+class MCZ15 {
+  public static void main (String[] args) {
+    float a = 1.1e1f;  // 1
+    float b = 1e-1F;   // 2
+    float c = .1e1f;   // 3
+    double d = .1d;    // 4
+    double e = 1D;     // 5
+}}
+</pre>
+<p id="question">
+A compile-time error is generated at which line?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>1</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>2</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>3</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>4</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>5</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 3</h2>
+<pre>
+class JSC105 {
+  private static int x;
+  protected static int y;
+  public static int z;
+  public static void main (String[] args) {
+    System.out.println(x+y+z);
+}}
+</pre>
+<p id="question">
+What is the result of attempting to compile and run the program?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>Prints nothing.</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>Prints an undefined value.</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>Prints: null</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>Prints: 0</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>Run-time error</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>Compile-time error</td>
+</tr>
+<tr valign="top">
+<td>g.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 4</h2>
+<pre>
+class Z {
+  void m1() {
+    abstract class A {}      // 1
+    final class B {}         // 2
+    private class C {}       // 3
+    protected class D {}     // 4
+    public class E {}        // 5
+  }
+}
+</pre>
+<p id="question">
+Which class declarations result in  
+compile-time errors?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>1</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>2</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>3</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>4</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>5</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 5</h2>
+<pre>
+class JMM107 {
+  public static void main(String[] args) {
+    boolean b = true;
+    if (b = false) {System.out.print("A");
+    } else if (b) {System.out.print("B");
+    } else {System.out.print("C");}
+}}
+</pre>
+<p id="question">
+What is the result of attempting to compile and run the program?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>Prints: A</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>Prints: B</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>Prints: C</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>Run-time error</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>Compile-time error</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 6</h2>
+<pre>
+class ColorException extends Exception {}
+class WhiteException extends ColorException {}
+class White {
+  void m1() throws ColorException {throw new WhiteException();}
+  void m2() throws WhiteException {}
+  public static void main (String[] args) {
+    White white = new White();
+    int a,b,d,f; a = b = d = f = 0;
+    try {white.m1(); a++;} catch (ColorException e) {b++;}
+    try {white.m2(); d++;} catch (WhiteException e) {f++;}
+    System.out.print(a+","+b+","+d+","+f);
+}}
+</pre>
+<p id="question">
+What is the result of attempting to compile and run the program?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>Prints: 0,1,0,0</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>Prints: 1,1,0,0</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>Prints: 0,1,1,0</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>Prints: 1,1,1,0</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>Prints: 1,1,1,1</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>Compile-time error</td>
+</tr>
+<tr valign="top">
+<td>g.&nbsp;</td><td>Run-time error</td>
+</tr>
+<tr valign="top">
+<td>h.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 7</h2>
+<p id="question">
+Which of the following are modifiers that can be applied
+to a field declaration within an interface?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>abstract</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>const</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>final</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>private</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>protected</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>public</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 8</h2>
+<pre>
+class JJF6 {
+  char c1 = 0xffff;  // 1
+  char c2 = 0xfffff; // 2
+  byte b1 = 0xffff;  // 3
+  byte b2 = 0x7f;    // 4
+  byte b3 = 0xff;    // 5
+  byte b4 = -0x80;   // 6
+}
+</pre>
+<p id="question">
+Compile-time errors are generated at which lines?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>1</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>2</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>3</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>4</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>5</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>6</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 9</h2>
+<pre>
+class EBH013 {
+  public static void main (String[] args) {
+    byte x = 3, y = 5;
+    System.out.print((~x == -x - 1)+","+(~y == -y - 1));
+}}
+</pre>
+<p id="question">
+What is the result of attempting to compile and run the
+program?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>Prints: false,false</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>Prints: false,true</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>Prints: true,false</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>Prints: true,true</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>Run-time error</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>Compile-time error</td>
+</tr>
+<tr valign="top">
+<td>g.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 10</h2>
+<pre>
+class GFC500 {private String name;}
+class GFC501 {
+  private String name;
+  private void setName(String name) {this.name = name;}
+  private String getName() {return name;}
+}
+class GFC502 {
+  private String name;
+  public void setName(String name) {this.name = name;}
+  public String getName() {return name;}
+}
+</pre>
+<p id="question">
+Which class is not tightly encapsulated?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>GFC501</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>GFC502</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>GFC503</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 11</h2>
+<pre>
+class MWC107 {
+  public static void main(String[] s) {
+    String s1 = "A", s2 = " B ", s3 = "C";
+    s2.trim(); s3.concat("D");
+    System.out.print(s1 + s2 + s3);
+}}
+</pre>
+<p id="question">
+What is the result of attempting to compile and run the program?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>Prints: <span id="output">ABC</span></td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>Prints: <span id="output">A B C</span></td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>Prints: <span id="output">ABCD</span></td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>Prints: <span id="output">ABDC</span></td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>Prints: <span id="output">A B CD</span></td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>Prints: <span id="output">A B DC</span></td>
+</tr>
+<tr valign="top">
+<td>g.&nbsp;</td><td>Compile-time error</td>
+</tr>
+<tr valign="top">
+<td>h.&nbsp;</td><td>Run-time error</td>
+</tr>
+<tr valign="top">
+<td>i.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 12</h2>
+<pre>
+class SRC110 {
+  public static void main (String[] args) {
+    byte x1 = 0; byte x2 = 1;
+    byte a1 = Math.min(x1,x2);  // 1
+    int c1 = Math.min(0,1);     // 2
+    long d1 = Math.min(0L,+1L); // 3
+    System.out.print(a1+","+c1+","+d1);
+}}
+</pre>
+<p id="question">
+What is the result of attempting to compile and run the program?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>Prints: 0,0,0</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>Compile-time error at 1</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>Compile-time error at 2</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>Compile-time error at 3</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>Run-time error</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 13</h2>
+<pre>
+class B {
+  public static void main (String[] args) {
+    byte b1 = 11;
+    System.out.print(new Integer(b1).equals(new Integer(b1)) + ",");
+    System.out.print(new Integer(b1).equals(new Short(b1)) + ",");
+    System.out.print(new Integer(b1).equals(new Byte(b1)));
+}}
+</pre>
+<p id="question">
+What is the result of attempting to compile and run the program?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>Prints: false,false,false</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>Prints: false,false,true</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>Prints: false,true,false</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>Prints: false,true,true</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>Prints: true,false,false</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>Prints: true,false,true</td>
+</tr>
+<tr valign="top">
+<td>g.&nbsp;</td><td>Prints: true,true,false</td>
+</tr>
+<tr valign="top">
+<td>h.&nbsp;</td><td>Prints: true,true,true</td>
+</tr>
+<tr valign="top">
+<td>i.&nbsp;</td><td>Compile-time error</td>
+</tr>
+<tr valign="top">
+<td>j.&nbsp;</td><td>Run-time error</td>
+</tr>
+<tr valign="top">
+<td>k.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 14</h2>
+<p id="question">
+Which of the method invocation expressions would produce
+a run-time error?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>Long.parseLong("-1")</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>Long.parseLong("+1")</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>Long.parseLong("01")</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>Long.parseLong("1L")</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>Long.parseLong("1.0")</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 15</h2>
+<p id="question">
+Which methods of the 
+<span id="type">java.lang.Double</span>
+class declare a parameter of type 
+<span id="type">String</span>?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>doubleValue</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>floatValue</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>intValue</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>longValue</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>parseDouble</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>valueOf</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 16</h2>
+
+<table border="0" width="100%" cellspacing="4">
+<tbody>
+<colgroup>
+<col width="1%">
+<col width="1%">
+<col width="98%">
+</colgroup>
+
+<tr>
+<td>&nbsp;</td><td>&bull;</td><td>Stores key/value pairs.</td>
+</tr>
+
+<tr>
+<td>&nbsp;</td><td>&bull;</td><td>Allows null elements, keys, and values.</td>
+</tr>
+
+<tr>
+<td>&nbsp;</td><td>&bull;</td><td>Duplicate entries replace old entries.</td>
+</tr>
+
+<tr>
+<td>&nbsp;</td><td>&bull;</td><td>Entries are not sorted.</td>
+</tr>
+
+</tbody>
+</table>
+
+<p id="question">
+Which of these classes provides the specified features?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td><span id="type">LinkedList</span></td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td><span id="type">TreeMap</span></td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td><span id="type">TreeSet</span></td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td><span id="type">HashMap</span></td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td><span id="type">HashSet</span></td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td><span id="type">Hashtable</span></td>
+</tr>
+<tr valign="top">
+<td>g.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 17</h2>
+<pre>
+import java.util.*;
+class GFC107 {
+  public static void main (String args[]) {
+    Object a = new HashSet(), b = new HashMap();
+    Object c = new Hashtable();
+    System.out.print((a instanceof Cloneable)+",");
+    System.out.print((b instanceof Cloneable)+",");
+    System.out.print(c instanceof Cloneable);
+}}
+</pre>
+<p id="question">
+What is the result of attempting to compile and run the program?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>Prints: false,false,false</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>Prints: false,false,true</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>Prints: false,true,false</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>Prints: false,true,true</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>Prints: true,false,false</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>Prints: true,false,true</td>
+</tr>
+<tr valign="top">
+<td>g.&nbsp;</td><td>Prints: true,true,false</td>
+</tr>
+<tr valign="top">
+<td>h.&nbsp;</td><td>Prints: true,true,true</td>
+</tr>
+<tr valign="top">
+<td>i.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 18</h2>
+<pre>
+class A {
+  int i1, i2;
+  public void setI1(int i) {i1 = i;}
+  public int getI1() {return i1;}
+  public void setI2(int i) {i2 = i;}
+  public int getI2() {return i2;}
+  public A(int ii1, int ii2) {i1 = ii1; i2 = ii2;}
+  public boolean equals(Object obj) {
+    if (obj instanceof A) {
+      return (i1 == ((A)obj).getI1());
+    }
+    return false;
+  }
+  public int hashCode() {
+    // Insert statement here.
+}}
+</pre>
+<p id="question">
+Which of the following statements could be inserted at the specified 
+location without violating the hash code contract?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td><span id="codeFragment">return 31;</span></td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td><span id="codeFragment">return getI1();</span></td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td><span id="codeFragment">return getI2();</span></td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td><span id="codeFragment">return 31 * getI1() + getI2();</span></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 19</h2>
+<pre>
+class MWC207 {
+  public static void main(String[] args) {
+    int[][] a1 = {{1;2};{3;4;5};{6;7;8;9}};
+    System.out.print(a1[0][1]+","+a1[1][2]+","+a1[2][3]);
+}}
+</pre>
+<p id="question">
+What is the result of attempting to compile and run the program?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>Prints: 14</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>Prints: 16</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>Prints: 1,5,9</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>Prints: 2,4,8</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>Prints: 2,5,9</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>Compile-time error</td>
+</tr>
+<tr valign="top">
+<td>g.&nbsp;</td><td>Run-time error</td>
+</tr>
+<tr valign="top">
+<td>h.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 20</h2>
+<pre>
+class Z {
+  void m1() {
+    static class F {}        // 1
+    synchronized class G {}  // 2
+    transient class H {}     // 3
+    volatile class I {}      // 4
+    abstract class A {}      // 5
+    final class B {}         // 6
+  }
+}
+</pre>
+<p id="question">
+Compile-time errors are generated at which lines?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>1</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>2</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>3</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>4</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>5</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>6</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 21</h2>
+<pre>
+
+class D {
+  private boolean b1, b2;
+  public void setB1(boolean b) {b1 = b;}
+  public void setB2(boolean b) {b2 = b;}
+  public void m1 () {
+    if (!b2 &amp; !b1) {System.out.print("A");
+    } else if (!b2 &amp; b1) {System.out.print("B");
+    } else if (b2 &amp; !b1) {System.out.print("C");
+    } else {assert false;}
+  }
+  public static void main (String[] args) {
+    D d = new D();
+    d.setB1(true); d.setB2(true);
+    d.m1();
+}}
+</pre>
+<p id="question">
+Which statements are true?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>With assertions enabled it prints an <span id="type">AssertionError</span> message.</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>With assertions enabled it prints nothing.</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>With assertions disabled it prints an <span id="type">AssertionError</span> message.</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>With assertions disabled it prints nothing.</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>An assertion should not be placed at any location that the programmer believes will never be reached under normal operating conditions.</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>The assert statement is being used to check a control-flow invariant to verify that the control flow never reaches a point in the program.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 22</h2>
+<pre>
+class I {
+  private String name;
+  public String toString() {return name;}
+  public I(String s) {name = s;}
+}
+class J {
+  private static void m1(I[] a1) {a1 = null;}
+  public static void main (String[] args) {
+    I[] a1 = new I[3];   // 1
+    a1[0] = new I("A");  // 2
+    a1[1] = new I("B");  // 3
+    a1[2] = new I("C");  // 4
+    m1(a1);
+    for (int i = 0; i &lt; a1.length; i++) {
+      System.out.print(a1[i]);
+}}}
+</pre>
+<p id="question">
+After method 
+<span id="identifier">m1</span>
+returns, the object created on which 
+line is eligible for garbage collection?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>1</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>2</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>3</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>4</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>Compile-time error</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>Run-time error</td>
+</tr>
+<tr valign="top">
+<td>g.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 23</h2>
+<pre>
+class GFC211 {}
+class GFC212 extends GFC211 {}
+class GFC213 extends GFC212 {
+  static void m(GFC211 x, GFC211 y) {System.out.print("GFC211,GFC211");}
+  static void m(GFC211 x, GFC212 y) {System.out.print("GFC211,GFC212");}
+  static void m(GFC212 x, GFC211 y) {System.out.print("GFC212,GFC211");}
+  static void m(GFC212 x, GFC212 y) {System.out.print("GFC212,GFC212");}
+  static void m(GFC211 x, GFC213 y) {System.out.print("GFC211,GFC213");}
+  public static void main(String[] args) {
+    GFC213 gfc213 = new GFC213();
+    m(gfc213, gfc213);
+}}
+</pre>
+<p id="question">
+What is the result of attempting to compile and run the program?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>Prints: GFC211,GFC211</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>Prints: GFC211,GFC212</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>Prints: GFC212,GFC211</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>Prints: GFC212,GFC212</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>Prints: GFC211,GFC213</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>Compile-time error</td>
+</tr>
+<tr valign="top">
+<td>g.&nbsp;</td><td>Run-time error</td>
+</tr>
+<tr valign="top">
+<td>h.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 24</h2>
+<pre>
+
+abstract class D {
+  String s1 = "D"; String getS1() {return s1;}
+}
+class E extends D {
+  String s1 = "E"; String getS1() {return s1;}
+}
+class F {
+  public static void main (String[] s) {
+    D x = new E();
+    System.out.print(x.s1 + x.getS1());
+}}
+</pre>
+<p id="question">
+What is the result of attempting to compile and run the program?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>Prints: DD</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>Prints: DE</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>Prints: ED</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>Prints: EE</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>Run-time error</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>Compile-time error</td>
+</tr>
+<tr valign="top">
+<td>g.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 25</h2>
+<pre>
+class Outer {
+  static class StaticNested {
+    static final int a = 25; // 1
+    static final int b;      // 2
+    static int c;            // 3
+    int d;                   // 4
+    static {b = 42;}         // 5
+  }
+  class NonStaticInner {
+    static final int e = 25; // 6
+    static final int f;      // 7
+    static int g;            // 8
+    int h;                   // 9
+    static {f = 42;}         // 10
+}}
+</pre>
+<p id="question">
+Compile-time errors are generated at which lines?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>1</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>2</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>3</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>4</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>5</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>6</td>
+</tr>
+<tr valign="top">
+<td>g.&nbsp;</td><td>7</td>
+</tr>
+<tr valign="top">
+<td>h.&nbsp;</td><td>8</td>
+</tr>
+<tr valign="top">
+<td>i.&nbsp;</td><td>9</td>
+</tr>
+<tr valign="top">
+<td>j.&nbsp;</td><td>10</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 26</h2>
+<pre>
+class A {void m1(A a) {System.out.print("A");}}
+class B extends A {void m1(B b) {System.out.print("B");}}
+class C extends B {void m1(C c) {System.out.print("C");}}
+class D {
+  public static void main(String[] args) {
+    A a1 = new A(); B b1 = new B();
+    C c1 = new C(); C c2 = new A();
+    c2.m1(a1); c2.m1(b1); c2.m1(c1);
+  }
+}
+
+</pre>
+<p id="question">
+What is the result of attempting to compile and run the program?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>Prints: AAA</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>Prints: ABC</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>Prints: CCC</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>Compile-time error</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>Run-time error</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 27</h2>
+<p id="question">
+Which kind of variable would you
+prefer to synchronize on?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>A member variable of a primitive type</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>A member variable that is an object reference</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>A method local variable that is a reference to an instance that is created within the method</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 28</h2>
+<pre>
+class EBH108 {
+  public static void main(String s[]) {
+    int i=0;
+    int j = ++i + ((++i * ++i) % ++i) + ++i;
+    System.out.print(j%5);
+}}
+</pre>
+<p id="question">
+What is the result of attempting to compile and run the above
+program?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>Prints: 1</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>Prints: 2</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>Prints: 3</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>Prints: 4</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>Prints: 5</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>Run-time error</td>
+</tr>
+<tr valign="top">
+<td>g.&nbsp;</td><td>Compile-time error</td>
+</tr>
+<tr valign="top">
+<td>h.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<header></header>
+<hr>
+<center>
+<font size="-1"><em>
+    Copyright &copy; 2002-2003, Dan Chisholm<br>
+    All rights reserved.
+  </em></font>
+</center>
+</body>
+</html>
+<!-- text below generated by server. PLEASE REMOVE --><!-- Counter/Statistics data collection code --><script language="JavaScript" src="http://hostingprod.com/js_source/geov2.js"></script><script language="javascript">geovisit();</script><noscript><img src="http://visit.webhosting.yahoo.com/visit.gif?us1085419902" alt="setstats" border="0" width="1" height="1"></noscript>
+<IMG SRC="http://geo.yahoo.com/serv?s=76001404&t=1085419902" ALT=1 WIDTH=1 HEIGHT=1>

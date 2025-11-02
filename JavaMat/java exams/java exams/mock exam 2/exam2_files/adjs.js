@@ -1,0 +1,11 @@
+document.write('<a href=\'http://www.jchq.net/ads/adclick.php?bannerID=52\' on');
+document.write('MouseOver="self.status=\'Dan Chisholms Java Programmer Mock E');
+document.write('xams\';return true;" onMouseOut="self.status=\'\';return true;"');
+document.write('><img src=\'http://www.jchq.net/ads/adview.php?bannerID=52\' w');
+document.write('idth=\'113\' height=\'150\' alt=\'Dan Chisholms Java Programmer M');
+document.write('ock Exams\' title=\'Dan Chisholms Java Programmer Mock Exams\' ');
+document.write('border=\'0\'></a><br><a href=\'http://www.jchq.net/ads/adclick.');
+document.write('php?bannerID=52\' onMouseOver="self.status=\'Dan Chisholms Jav');
+document.write('a Programmer Mock Exams\';return true;" onMouseOut="self.stat');
+document.write('us=\'\';return true;">Single Topic Exams and Comprehensive Exa');
+document.write('ms with Unique Questions and Great Answer Explanations.</a>');

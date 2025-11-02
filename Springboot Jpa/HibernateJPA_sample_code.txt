@@ -1,0 +1,267 @@
+create orm class called Alien
+@Entity   // this statement define this class as entity 
+public class Alien{ //add getter and setter
+ @Id // define primary key
+ private int Id;
+ private String Name;
+ private String Job;
+public int getId() { return id;}
+public void setId(int id) {this.id = id}
+public String getName() {return name;}
+public void setName(String name) {this.name = name;}
+public String getJob() { return job;}
+public void setJob(string job) {this.job = job;}
+@Override
+public String toString() { return " Alien [id=" + id+" ,name=" + name +" , job=" + job + "]"; }
+}
+
+import javax.persistence.EntityManager;
+import javax.persistence.EntityManagerFactory;
+
+public class App{
+public static void main (String[] args){
+ Alien a = new Alien();
+ a.setId(9); a.setName("Maria"); a.SetJob("Hardware");
+// bring hibernate dependency in pom.xml file and import statments 
+// make persistence.xml for connection file to db. 
+ EntityManagerFactory emf = Persistence.createEntityManagerFactory("pu"); //tag in xml
+ EntityManager em = emf.createEnittyManager();
+ em.getTransaction().begin();
+ em.persist(a); em.getTransaction().commit();
+ System.out.println(a); // print 9/Maria/Hardware
+ }
+}
+
+-----for 1 to many ---youtube SpringBoot : Spring Data JPA - One To Many & Join Query | Example | Java Techie
+create each class under Entity foler 
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@ToString
+@Entity
+public class Customer { // custumers can buy many products
+@Id
+@GeneratedValue
+prinvate int id;
+private String name;
+private streing email;
+private string gender;
+@OneToMany(targetEntity = Product.class, cascade = CascadeType.ALL)
+@JoinColumn(name = "cp_fk", referencedColumnName = "id")
+private List<Product> products;
+}
+
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@ToString
+@Entity
+public class Product{
+ @Id
+ private int pid;
+private String Productname;
+private int qty;
+private int price;
+}
+
+--- create Repository folder
+CustomerRepository file
+import com.project.jpa.entity.Product;
+import org.springframerwork.data.jpa.repositotry.JpaRepository;
+public interface CustomerReository extends JpaRepository<Customer,Integer> {
+
+@Query("SELECT new com.javatechi.jpa.dto.OrderResponse(c.name, p.productName )from CUSTOMER c JOIN c.products p") //getting customer and product name as result
+public List<OrderResponse> getJoinInformation();
+}
+
+
+Prodcut Repository file
+import com.project.jpa.entity.Product;
+import org.springframerwork.data.jpa.repositotry.JpaRepository;
+public interface ProductReository extends JpaRepository<Product,Integer> {}
+
+In Resources\application.properties
+spring.datasource.driver-class-name = com.mysql.cj.jdbc.Driver
+spring.datasource.url = jdbc:mysql://localhost:3305/dbname
+spring.datasource.username = root
+spring.datasource.password = password
+spring.jpa.show-sql = true
+spring.jpa.hibernate.ddl-auto = update
+spring.jpa.properties.hibernate.dialect = org.hibernate.dialect.MySQL5Dialect
+server.port=9090
+
+create dto folder and create OrderRequest.java file
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@ToString
+public class OrderRequest {
+ private Customer customer;
+}
+
+create new dto for new orderResponse for name and productname 
+@JsonIgnoreProperties(ignoreUnknown = true) // will avaoid sending to api 
+@JsonInclude(JsonInclude.Include.NON_DEFAULT) // will only pass non defaulted value field.. so price wont show up in postman.
+public class OrderResponse {
+ private String name; Private String ProductName;
+
+  // adding constructor for 2 parameter input
+  public OrderResponse(String name, String productName) {
+  this.name = name;
+ this.productName = productName; }  // so after adding constructor it will run even though you pass with 2 parameter.
+  private int price;
+}
+
+public interface CustomerRepository extends JpaRepository<Customer,Integer> {
+@Query("SELECT new com.javatech.jpa.dto.OrderResponse(c.name,
+
+In Controller folder create file OrderController / import package
+ 
+package com.javatechi.jpa.controller;
+
+import com.javatechi.jpa.repository.CustomerRepository;
+import com.javatechi.jpa.repository.ProductRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class OrderController {
+@Autowired
+private CustomerRepository customerRepository;
+@Autowired
+private ProductRepository productRepository;
+
+@PostMapping("/placeOrder")
+public Customer placeOrder(@RequestBody OrderRequest request){
+ return customerRepository.save(request.getCustomer());
+}
+@GetMapping("/findAllOrders")
+public List<Customer> findallorders() {
+ return customerRepository.findAll();
+}
+@GetMapping("/getOrderInfo")
+public List<OrderResponse> getJoinInformation() {
+ return customerRepository.getJoinInformation();
+}
+}
+
+IN main. 
+public class testapi {
+public static void main(String[] args) {
+ springApplication.run(testapi.class, args);
+}
+}
+
+
+if we add one more field in order response query, it wont work. because we only have 2 parameter constturctor
+so add two parameter constructor in ORderResposnse class
+
+----------------------many to many sample
+@Entity
+class Student {
+
+    @Id
+    Long id;
+
+    @ManyToMany
+    Set<Course> likedCourses;
+
+    // additional properties
+    // standard constructors, getters, and setters
+}
+
+@Entity
+class Course {
+    @Id
+    Long id;
+
+    @ManyToMany
+    Set<Student> likes;
+
+    // additional properties
+    // standard constructors, getters, and setters
+}
+We can do this with the @JoinTable annotation in the Student class. We provide the name of the join table (course_like) as well as the foreign keys with the @JoinColumn annotations. The joinColumn attribute will connect to the owner side of the relationship, and the inverseJoinColumn to the other side:
+@ManyToMany
+@JoinTable(
+  name = "course_like", 
+  joinColumns = @JoinColumn(name = "student_id"), 
+  inverseJoinColumns = @JoinColumn(name = "course_id"))
+Set<Course> likedCourses;
+
+On the target side, we only have to provide the name of the field, which maps the relationship.
+Therefore, we set the mappedBy attribute of the @ManyToMany annotation in the Course class:
+@ManyToMany(mappedBy = "likedCourses")
+Set<Student> likes;
+
+alternatively Creating a Composite Key in JPA
+@Embeddable
+class CourseRatingKey implements Serializable {
+
+    @Column(name = "student_id")
+    Long studentId;
+
+    @Column(name = "course_id")
+    Long courseId;
+
+    // standard constructors, getters, and setters
+    // hashcode and equals implementation
+}
+
+@Entity
+class CourseRating {
+
+    @EmbeddedId
+    CourseRatingKey id;
+
+    @ManyToOne
+    @MapsId("studentId")
+    @JoinColumn(name = "student_id")
+    Student student;
+
+    @ManyToOne
+    @MapsId("courseId")
+    @JoinColumn(name = "course_id")
+    Course course;
+
+    int rating;
+    
+    // standard constructors, getters, and setters
+}
+
+class Student {
+
+    // ...
+
+    @OneToMany(mappedBy = "student")
+    Set<CourseRating> ratings;
+
+    // ...
+}
+
+class Course {
+
+    // ...
+
+    @OneToMany(mappedBy = "course")
+    Set<CourseRating> ratings;
+
+    // ...
+}
+
+3. Using the @Modifying Annotation
+The @Modifying annotation is used to enhance the @Query annotation so that we can execute not only SELECT queries, but also INSERT, UPDATE, DELETE, and even DDL queries.
+
+@Modifying
+@Query("update User u set u.active = false where u.lastLoginDate < :date")
+void deactivateUsersNotLoggedInSince(@Param("date") LocalDate date);
+
+@Modifying
+@Query("delete User u where u.active = false")
+int deleteDeactivatedUsers();
+
+@Modifying
+@Query(value = "alter table USERS.USERS add column deleted int(1) not null default 0", nativeQuery = true)
+void addDeletedColumn();
+

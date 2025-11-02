@@ -1,0 +1,181 @@
+Spring Boot 3.0 Security | Authentication and Authorization | [New Changes] | javaTechie
+-- In config folder / securityconfig.java
+@Configuration
+@EnableWebSecurity
+@EnableMethodSecurity
+public class SecurityConfig {
+    @Bean
+    //authentication
+    public UserDetailsService userDetailsService() {
+// public UserDetailsService userDetailsService(PasswordEncoder encoder) {
+//        UserDetails admin = User.withUsername("Basant")
+//                .password(encoder.encode("Pwd1"))
+//                .roles("ADMIN")
+//                .build();
+//        UserDetails user = User.withUsername("John")
+//                .password(encoder.encode("Pwd2"))
+//                .roles("USER","ADMIN","HR")
+//                .build();
+//        return new InMemoryUserDetailsManager(admin, user);
+        return new UserInfoUserDetailsService();
+    }
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        return http.csrf().disable()
+                .authorizeHttpRequests()
+                .requestMatchers("/products/welcome","/Users/new").permitAll()  // for these two end points dont apply seurity.
+                .and()
+                .authorizeHttpRequests().requestMatchers("/products/**")
+                .authenticated().and().formLogin().and().build();
+    }
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+    @Bean  // Exception : no authenticationprovider found for org.springfreamework.auuthentication.usernamepwauthenticateToken
+    // only authentication provider will talk to userservice so we need this method to create bean of authentication provider
+    public AuthenticationProvider authenticationProvider(){
+        DaoAuthenticationProvider authenticationProvider=new DaoAuthenticationProvider();
+        authenticationProvider.setUserDetailsService(userDetailsService());
+        authenticationProvider.setPasswordEncoder(passwordEncoder());
+        return authenticationProvider;
+    }
+}
+  
+@RestController
+@RequestMapping("/products")
+public class ProductController {
+    @Autowired
+    private ProductService service;
+    @GetMapping("/welcome")
+    public String welcome() {
+        return "Welcome this endpoint is not secure";
+    }
+    @GetMapping("/all")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    public List<Product> getAllTheProducts() {
+        return service.getProducts();
+    }
+    @GetMapping("/{id}")
+    @PreAuthorize("hasAuthority('ROLE_USER')")
+    public Product getProductById(@PathVariable int id) {
+        return service.getProduct(id);
+    }
+}
+STEPS TAKEN........
+ADMIN CAN ACCESS ALL END POINT BUT NOT USER .. 
+user can only access getProductByID end point . 
+so in Productcontroller using annotation. 
+@priAuthorize("hasAuthority('ROLE_USER')").... by just ADDING ANNOTATION will not achieve authorization/work filter.. we nee to tell spring security 
+goto SecurityConfig.. use/add annotation . @EnableMethodSecurity
+replace hardcore username + pw .. we need to get from db.  add mysql url/un/pw into application.properties.
+create entity /java class.. USERINFO {id, name, email, password} (add jpadependency +mysql driver to pom.xml) 
+@Entity
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class UserInfo {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
+    private String name;
+    private String email;
+    private String password;
+    private String roles;
+}
+create Package named repository, inside create UserInfoRepository.
+-- repository folder / UserInfoRepository.java
+public interface UserInfoRepository extends JpaRepository<UserInfo, Integer> {
+    Optional<UserInfo> findByName(String username);
+}
+create a class or serviceclass to get userinfo. that we get from repository. 
+-- config/ folder UserInfoUserDetailsService.java
+@Component
+public class UserInfoUserDetailsService implements UserDetailsService {
+    @Autowired
+    private UserInfoRepository repository;
+    @Override
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        Optional<UserInfo> userInfo = repository.findByName(username);
+        return userInfo.map(UserInfoUserDetails::new)
+                .orElseThrow(() -> new UsernameNotFoundException("user not found " + username));
+    }
+}
+so this method return userinfo object , so we need userinfo object to userinfouserdetails. 
+so we need to create one. 
+ -- In config folder /UserInfoUserDetails.java
+public class UserInfoUserDetails implements UserDetails {
+    private String name;
+    private String password;
+    private List<GrantedAuthority> authorities;
+    public UserInfoUserDetails(UserInfo userInfo) {
+        name=userInfo.getName();
+        password=userInfo.getPassword();
+        authorities= Arrays.stream(userInfo.getRoles().split(","))
+                .map(SimpleGrantedAuthority::new)
+                .collect(Collectors.toList());
+    }
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return authorities;
+    }
+    @Override
+    public String getPassword() {
+        return password;
+    }
+    @Override
+    public String getUsername() {
+        return name;
+    }
+    @Override
+    public boolean isAccountNonExpired() {
+        return true;
+    }
+    @Override
+    public boolean isAccountNonLocked() {
+        return true;
+    }
+    @Override
+    public boolean isCredentialsNonExpired() {
+        return true;
+    }
+    @Override
+    public boolean isEnabled() {
+        return true;
+    }
+}
+-- In config folder /UserInfoUserDetails.java
+own detail of user. go to service and db and then convert usderinfo detail and perform authentication. 
+so now we need user. in db. 
+create service and  write a method to create new user service.  
+@Service
+public class UserService {
+  @Autowired
+    private UserInfoRepository repository;
+    @Autowired
+    private PasswordEncoder passwordEncoder; //we must encode before store
+  public String addUser(UserInfo userInfo) {
+        userInfo.setPassword(passwordEncoder.encode(userInfo.getPassword()));
+        repository.save(userInfo);
+        return "user added to system ";
+    }
+}
+-- controller/ usercontroller.
+@RestController
+@RequestMapping("/users")
+public class UserController {
+    @Autowired
+    private UserService service;
+    @PostMapping("/new")
+    public String addNewUser(@RequestBody UserInfo userInfo){
+        return service.addUser(userInfo);
+    }
+}
+-----application.properties file 
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+spring.datasource.url = jdbc:mysql://localhost:3306/javatechie
+spring.datasource.username = root
+spring.datasource.password = Password
+spring.jpa.hibernate.ddl-auto = update
+spring.jpa.properties.hibernate.dialect = org.hibernate.dialect.MySQL5Dialect
+spring.jpa.hibernate.naming.physical-strategy=org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl

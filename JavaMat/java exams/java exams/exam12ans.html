@@ -1,0 +1,805 @@
+<html xmlns:textBook="http://www.danchisholm.net/textBook">
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Answers: Certified Java Programmer Mock Exam</title>
+<meta content="noindex" name="robots">
+<style>
+<!--
+#question {font-size: 125%;}
+pre  {font: Arial}
+#strong1 {font-weight: bold}
+#bold {font-weight: bold}
+#codeFragment {font-family: "Courier"}
+#keyWord {font-family: "Courier"}
+#identifier {font-family: "Courier"}
+#type {font-family: "Courier"}
+#literal {font-family: "Courier"}
+#reservedWord {font-family: "Courier"}
+#keyTerm {font-style: italic}
+#codeFragmentBlock {font-family: "Courier"}
+#commandLine {font-family: "Courier"}
+#codeBlock {font-family: "Courier"}
+#statement {font-family: "Courier"}
+#expression {font-family: "Courier"}
+#superScript {font-size: 65%}
+#subScript {font-size: 65%}
+#output {font-family: "Courier"}
+-->
+</style>
+</head>
+<body>
+<table width="100%" border="0" cellpadding="2" cellspacing="0">
+<tbody align="left">
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td title="Get your questions answered here"><b>Ask a Question</b></td>
+</tr>
+<tr>
+<td><a href="mailto:scjpexam2000@yahoo.com">Send an email to me.</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td title="Get your questions answered here"><b>Java Question and Answer Forums</b></td>
+</tr>
+<tr>
+<td align="left"><a title="Get your questions answered here" target="_blank" href="http://saloon.javaranch.com/">JavaRanch Big Moose Saloon</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Get your questions answered here" target="_blank" href="http://www.jchq.net/discus/">Marcus Green's Discussion Forum</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Get your questions answered here" target="_blank" href="http://developer.java.sun.com/developer/community/">java.sun.com Forums, Chat and User Groups</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td title="Useful reference material."><b>Other Resources</b></td>
+</tr>
+<tr>
+<td align="left"><a title="Look up the answer yourself here" target="_blank" href="http://java.sun.com/docs/books/jls/second_edition/html/j.title.doc.html">Java Language Specification</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Look up the answer yourself here" target="_blank" href="http://java.sun.com/docs/books/vmspec/2nd-edition/html/VMSpecTOC.doc.html">Java Virtual Machine Specification</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Look up JavaDocs here" target="_blank" href="http://java.sun.com/j2se/1.4/docs/api/">Java 2 Platform, Standard Edition, v 1.4.0 API Specification</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td><b>Tutorials</b></td>
+</tr>
+<tr>
+<td align="left"><a title="Sun's Java Language Tutorial" target="_blank" href="http://java.sun.com/docs/books/tutorial/java/index.html">Learning the Java Language</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Sun's Java Language Tutorial with an Operator Precedence Chart" target="_blank" href="http://java.sun.com/docs/books/tutorial/java/nutsandbolts/expressions.html">Operator Precedence Chart, Expressions, Statements, Blocks</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Assertions Tutorial" target="_blank" href="http://java.sun.com/j2se/1.4/docs/guide/lang/assert.html">Programming with Assertions</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+</tbody>
+</table>
+<table border="1" width="100%">
+<caption>Answers: Certified Java Programmer Mock Exam</caption>
+<thead>
+<tr>
+<th>No.</th><th colspan="2">Answer</th><th>Remark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">1</td><td align="center">c&nbsp;
+e&nbsp;
+g&nbsp;
+i&nbsp;
+</td><td><span id="answertext">const&nbsp;
+</span><span id="answertext">continue&nbsp;
+</span><span id="answertext">extends&nbsp;
+</span><span id="answertext">break&nbsp;
+</span></td><td><span id="remark">
+All of the letters of all Java keywords are lower case. 
+The word
+<span id="keyWord">instanceof</span>
+is a Java keyword, but 
+<span id="keyWord">instanceOf</span>
+is not. 
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">2</td><td align="center">f&nbsp;
+</td><td><span id="answertext">None of the above&nbsp;
+</span></td><td><span id="remark">
+Floating-point literals are covered in section 3.10.2 of the JLS.
+A floating-point literal can begin with either a digit or a decimal
+point. Optionally, it can have a fractional part, an exponent part
+and a floating point suffix--f, F, d, or D.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">3</td><td align="center">d&nbsp;
+</td><td><span id="answertext">Prints: 0&nbsp;
+</span></td><td><span id="remark">
+Member variables are initialized automatically.  Type 
+<span id="type">int</span> 
+variables are initialized to zero.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">4</td><td align="center">c&nbsp;
+d&nbsp;
+e&nbsp;
+</td><td><span id="answertext">3&nbsp;
+</span><span id="answertext">4&nbsp;
+</span><span id="answertext">5&nbsp;
+</span></td><td><span id="remark">
+The abstract and final modifiers can be applied to a method
+local class declaration.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">5</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Prints: C&nbsp;
+</span></td><td><span id="remark">
+The boolean type variable, 
+<span id="identifier">b</span>,
+is initialized to 
+<span id="literal">true</span>.
+The boolean expression of the first
+<span id="keyWord">if</span>
+statement,
+<span id="codeFragment">b = false</span>,
+is a simple assignment expression that sets 
+<span id="identifier">b</span> 
+to 
+<span id="literal">false</span>.
+Always look carefully at the boolean expression of an
+<span id="keyWord">if</span>
+statement to verify that the expected equality operator 
+(<span id="keyWord">==</span>)
+has not been replaced by the simple assignment operator
+(<span id="keyWord">=</span>).
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">6</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Prints: 0,1,1,0&nbsp;
+</span></td><td><span id="remark">
+The first 
+<span id="keyWord">try</span>
+block contains two statements.
+The first invokes method
+<span id="identifier">m1</span>,
+and the subsequent statement contains a post increment
+expression with the variable, 
+<span id="identifier">a</span>,
+as the operand.
+Method
+<span id="identifier">m1</span> 
+throws a 
+<span id="type">WhiteException</span>
+exception, so variable 
+<span id="identifier">a</span>
+is not incremented as control passes to the 
+<span id="keyWord">catch</span>
+block where
+<span id="identifier">b</span>
+is incremented.
+The 
+<span id="keyWord">throws</span>
+clause of 
+<span id="identifier">m1</span>
+declares a 
+<span id="type">ColorException</span>,
+so the body may throw a 
+<span id="type">ColorException</span>
+or any subclass of
+<span id="type">ColorException</span>. 
+The second 
+<span id="keyWord">try</span>
+block also contains two statements.
+The first invokes method
+<span id="identifier">m2</span>,
+and the subsequent statement contains a post increment
+expression with the variable, 
+<span id="identifier">d</span>,
+as the operand.
+Method
+<span id="identifier">m2</span>
+does not throw an exception, so 
+<span id="identifier">d</span>
+is incremented, and the 
+<span id="keyWord">try</span>
+block completes normally.
+Although the 
+<span id="keyWord">throws</span>
+clause of 
+<span id="identifier">m2</span>
+declares a
+<span id="type">WhiteException</span>,
+there is no requirement to throw any exception.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">7</td><td align="center">c&nbsp;
+f&nbsp;
+</td><td><span id="answertext">final&nbsp;
+</span><span id="answertext">public&nbsp;
+</span></td><td><span id="remark">
+The modifier,
+<span id="keyWord">abstract</span>,
+is not applicable to a variable.
+All field declarations within an interface are implicitly 
+<span id="keyWord">public</span>,
+<span id="keyWord">static</span> 
+and
+<span id="keyWord">final</span>. 
+Use of those modifiers is redundant but legal.
+Although 
+<span id="keyWord">const</span>
+is a Java keyword, it is not
+currently used by the Java programming language.
+An interface member can never be 
+<span id="keyWord">private</span>
+or 
+<span id="keyWord">protected</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">8</td><td align="center">b&nbsp;
+c&nbsp;
+e&nbsp;
+</td><td><span id="answertext">2&nbsp;
+</span><span id="answertext">3&nbsp;
+</span><span id="answertext">5&nbsp;
+</span></td><td><span id="remark">
+The maximum 
+<span id="type">char</span>
+value is 
+<span id="literal">0xffff</span>.
+The maximum 
+<span id="type">byte</span>
+value is 
+<span id="literal">127</span> = 
+<span id="literal">0x7f</span>.
+The hex value 
+<span id="literal">0xff</span>
+is of type
+<span id="type">int</span>,
+and the decimal value is
+<span id="literal">255</span>.
+The maximum positive value of type
+<span id="type">byte</span>
+is 
+<span id="literal">127</span>.
+The value
+<span id="literal">255</span>
+is beyond the range of type
+<span id="type">byte</span>;
+so 
+<span id="literal">255</span>
+can not be assigned to type 
+<span id="type">byte</span>
+without an explicit cast.
+The assignment expression
+<span id="expression">b3 = (byte)0xff</span>
+would assign the value 
+<span id="literal">-1</span>
+to variable 
+<span id="identifier">b3</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">9</td><td align="center">d&nbsp;
+</td><td><span id="answertext">Prints: true,true&nbsp;
+</span></td><td><span id="remark">
+The bitwise complement operator produces the same result as
+changing the sign and subtracting one.  Please note that
+the operand must be an integral type.  The bitwise
+complement operator can not be applied to a floating-point
+value.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">10</td><td align="center">d&nbsp;
+</td><td><span id="answertext">None of the above&nbsp;
+</span></td><td><span id="remark">
+All three classes are tightly encapsulated,
+because the data members are private.
+A tightly encapsulated class can have
+public accessor and mutator methods,
+but it is not required to have those methods.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">11</td><td align="center">b&nbsp;
+</td><td><span id="answertext">Prints: <span id="output">A B C</span>&nbsp;
+</span></td><td><span id="remark">
+Strings are immutable. 
+No method will change the contents of a 
+<span id="type">String</span> 
+instance.  Some 
+<span id="type">String</span>
+methods such as
+<span id="identifier">concat</span>,
+<span id="identifier">replace</span>, 
+<span id="identifier">substring</span>
+and 
+<span id="identifier">trim</span> 
+will return a new 
+<span id="type">String</span>
+instance with the desired modifications.
+In this case, the 
+<span id="type">String</span> 
+instances returned by the methods
+<span id="identifier">trim</span> 
+and 
+<span id="identifier">concat</span>
+are ignored.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">12</td><td align="center">b&nbsp;
+</td><td><span id="answertext">Compile-time error at 1&nbsp;
+</span></td><td><span id="remark">
+
+At line 1, the invocation of the
+<textBook:name>Math.min</textBook:name>
+method produces a return value of type 
+<span id="type">int</span>.
+The variable
+<span id="identifier">a1</span> 
+is of type
+<span id="type">byte</span>;
+so the assignment expression results in a
+compile-time error.
+
+
+The 
+<span id="type">Math</span>
+class declares four versions of the
+<span id="identifier">min</span>
+method; each declares a pair of parameters of the same type.
+The parameter pair can be of type
+<span id="type">int</span>,
+<span id="type">long</span>,
+<span id="type">float</span>
+or 
+<span id="type">double</span>. 
+The return type is the same as the
+argument types.
+At run-time, the arguments might not match the declared 
+parameter types;
+so one argument or both might require an implicit 
+conversion to an acceptable type.
+If both arguments are of type
+<span id="type">byte</span>, 
+<span id="type">short</span>
+or 
+<span id="type">char</span>,
+then both will be promoted to type
+<span id="type">int</span>.
+If only one argument is of type
+<span id="type">byte</span>, 
+<span id="type">short</span>
+or 
+<span id="type">char</span>,
+then it will be promoted to the type
+of the other argument.
+If both arguments are of type
+<span id="type">int</span>,
+<span id="type">long</span>,
+<span id="type">float</span>
+or 
+<span id="type">double</span>
+but the types differ, then a 
+primitive widening conversion will
+be applied to one of the two
+arguments.
+
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">13</td><td align="center">e&nbsp;
+</td><td><span id="answertext">Prints: true,false,false&nbsp;
+</span></td><td><span id="remark">
+<textBook:name>Integer.equals</textBook:name> 
+overrides 
+<textBook:name>Object.equals</textBook:name>. 
+The 
+<textBook:name>Integer.equals</textBook:name>
+method compares the data values contained in the
+<span id="type">Integer</span>
+instances.  If the argument is of type 
+<span id="type">Integer</span> 
+and if the value contained in the argument is the same
+as the value contained in the instance on which the method
+is invoked, then the result is 
+<span id="literal">true</span>. 
+If the argument
+is not of type 
+<span id="type">Integer</span> 
+then the result is
+<span id="literal">false</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">14</td><td align="center">b&nbsp;
+d&nbsp;
+e&nbsp;
+</td><td><span id="answertext">Long.parseLong("+1")&nbsp;
+</span><span id="answertext">Long.parseLong("1L")&nbsp;
+</span><span id="answertext">Long.parseLong("1.0")&nbsp;
+</span></td><td><span id="remark">
+<textBook:name>Long.parseLong</textBook:name>
+is overloaded: one version accepts a 
+<span id="type">String</span>
+argument that represents an integral value; the other
+accepts both a 
+<span id="type">String</span>
+argument and an argument of type 
+<span id="type">int</span>.
+The
+<span id="type">int</span> 
+argument represents the radix (i.e. base) of the 
+decimal integral value represented by the
+<span id="type">String</span>
+argument. The 
+<textBook:name>Long.parseLong</textBook:name>
+method is not able to determine the type of the
+<span id="type">String</span>
+value by examing a suffix such as
+L.
+Any such suffix results in a
+run-time error.
+The 
+<textBook:name>Long.parseLong</textBook:name>
+method is not able to determine the radix of the
+<span id="type">String</span> 
+value by examing a prefix such as
+0 or 0x.
+The 0 prefix used to identify octal values is accepted, but the
+<span id="type">String</span>
+is parsed as a decimal value.
+The prefix 0x generates a 
+run-time error.
+A leading minus sign (-) can be added to indicate a negative value.
+A leading plus sign (+) results in a 
+run-time error.
+The 
+<textBook:name>Long.parseLong</textBook:name>
+method generates a run-time error if the 
+<span id="type">String</span> 
+argument is not formatted as a decimal integer. 
+A floating-point format results in a
+run-time error.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">15</td><td align="center">e&nbsp;
+f&nbsp;
+</td><td><span id="answertext">parseDouble&nbsp;
+</span><span id="answertext">valueOf&nbsp;
+</span></td><td><span id="remark">&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">16</td><td align="center">d&nbsp;
+</td><td><span id="answertext"><span id="type">HashMap</span>&nbsp;
+</span></td><td><span id="remark">
+The requirement to store key/value pairs is directly
+satisfied by a concrete implementation of the <span id="type">Map</span>
+interface. The <span id="type">List</span> and <span id="type">Set</span> interfaces recognize
+objects, but do not recognize keys and values. The
+requirement to allow null elements is not satisfied
+by a <span id="type">Hashtable</span>. <span id="type">TreeMap</span> and <span id="type">TreeSet</span> store elements
+in a sorted order based on the key.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">17</td><td align="center">h&nbsp;
+</td><td><span id="answertext">Prints: true,true,true&nbsp;
+</span></td><td><span id="remark">
+All three implement
+<span id="type">Cloneable</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">18</td><td align="center">a&nbsp;
+b&nbsp;
+</td><td><span id="answertext"><span id="codeFragment">return 31;</span>&nbsp;
+</span><span id="answertext"><span id="codeFragment">return getI1();</span>&nbsp;
+</span></td><td><span id="remark">
+A 
+<span id="identifier">hashCode</span>
+method that returns the constant value 31
+is consistent with the hash code contract.
+Even so, a 
+<span id="identifier">hashCode</span>
+method that returns the same value 
+regardless of the internal state of the object is 
+not very good, because it will cause hashtables
+to place every instance of the class in the same
+bucket.
+If the 
+<span id="identifier">equals</span>
+method determines that two instances are equal,
+then the two instances must produce the same hash code.
+For that reason, the hash code must not be calculated using fields that
+are not used to determine equality.
+In this case, the 
+<span id="identifier">equals</span>
+method determines equality based on the value of
+<span id="identifier">i1</span>.
+The value of 
+<span id="identifier">i2</span>
+is not used to determine equality; therefore,
+<span id="identifier">i2</span> 
+can not be used to calculate the hash code. 
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">19</td><td align="center">f&nbsp;
+</td><td><span id="answertext">Compile-time error&nbsp;
+</span></td><td><span id="remark">
+The array initializer,
+<span id="codeFragment">{{1;2};{3;4;5};{6;7;8;9}}</span>
+generates a compile-time error,
+because the commas have been replaced by semicolons.
+The array initializer should have been specified as follows:
+<span id="codeFragment">{{1,2},{3,4,5},{6,7,8,9}}</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">20</td><td align="center">a&nbsp;
+b&nbsp;
+c&nbsp;
+d&nbsp;
+</td><td><span id="answertext">1&nbsp;
+</span><span id="answertext">2&nbsp;
+</span><span id="answertext">3&nbsp;
+</span><span id="answertext">4&nbsp;
+</span></td><td><span id="remark">
+The modifiers, abstract and final, can be applied to a method
+local class declaration.
+The synchronized modifier can not be applied to a
+class, because it is a method modifier.
+The modifiers, transient and volatile, can not be
+applied to any class, because they are field
+modifiers.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">21</td><td align="center">a&nbsp;
+d&nbsp;
+f&nbsp;
+</td><td><span id="answertext">With assertions enabled it prints an <span id="type">AssertionError</span> message.&nbsp;
+</span><span id="answertext">With assertions disabled it prints nothing.&nbsp;
+</span><span id="answertext">The assert statement is being used to check a control-flow invariant to verify that the control flow never reaches a point in the program.&nbsp;
+</span></td><td><span id="remark">
+The assert statement indicates that the programmer believes
+that b1 and b2 will never be true simultaneously, and 
+the assert statement should not be reached under normal
+operating conditions.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">22</td><td align="center">g&nbsp;
+</td><td><span id="answertext">None of the above&nbsp;
+</span></td><td><span id="remark">
+After method 
+<span id="identifier">m1</span>
+returns, none of the objects are
+eligible for garbage collection.
+
+Method 
+<span id="identifier">m1</span>
+sets the parameter variable 
+<span id="identifier">a1</span>
+to 
+<span id="literal">null</span>, 
+but that does
+not change the reference 
+<span id="identifier">a1</span>
+in the 
+<textBook:name>J.main</textBook:name>
+method.  Since array 
+<span id="identifier">a1</span>
+continues to reference
+all three objects,  none of the three are eligible for
+garbage collection.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">23</td><td align="center">f&nbsp;
+</td><td><span id="answertext">Compile-time error&nbsp;
+</span></td><td><span id="remark">
+
+The method invocation expression,
+<span id="codeFragment">m(gfc213, gfc213)</span>,
+is ambiguous; because, no applicable method is more specific
+than all of the others.
+
+
+Method
+<span id="codeFragment">m(GFC212 x, GFC212 y)</span>
+is more specific than
+<span id="codeFragment">m(GFC212 x, GFC211 y)</span>,
+because any invocation of
+<span id="codeFragment">m(GFC212 x, GFC212 y)</span>
+could also be handled by
+<span id="codeFragment">m(GFC212 x, GFC211 y)</span>
+without causing a compile-time type error.
+However, some invocations of 
+<span id="codeFragment">m(GFC212 x, GFC212 y)</span>
+can not be handled by
+<span id="codeFragment">m(GFC211 x, GFC213 y)</span>,
+so 
+<span id="codeFragment">m(GFC212 x, GFC212 y)</span>
+is not more specific than 
+<span id="codeFragment">m(GFC211 x, GFC213 y)</span>.
+Furthermore, not all invocations of 
+<span id="codeFragment">m(GFC211 x, GFC213 y)</span>
+could be handled by 
+<span id="codeFragment">m(GFC212 x, GFC212 y)</span>.
+
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">24</td><td align="center">b&nbsp;
+</td><td><span id="answertext">Prints: DE&nbsp;
+</span></td><td><span id="remark">
+At run-time, the actual field that is accessed depends 
+on the compile-time type of the reference--not the
+run-time type of the object.
+The compile-time type of the reference
+<span id="identifier">x</span>
+in the name
+<span id="codeFragment">x.s1</span>
+is
+<span id="type">D</span>; 
+so the selected field is the one
+declared in class
+<span id="type">D</span>.
+
+A non-static method is selected based on the
+run-time type of the object--not the compile-time type of the reference.
+
+The same reference variable
+<span id="identifier">x</span>
+is used in the method invocation expression
+<span id="codeFragment">x.getS1()</span>,
+and the compile-time type is still
+<span id="type">D</span>.
+At run-time, the actual type of the object is 
+<span id="type">E</span>;
+so the selected method is the one declared in class
+<span id="type">E</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">25</td><td align="center">g&nbsp;
+h&nbsp;
+j&nbsp;
+</td><td><span id="answertext">7&nbsp;
+</span><span id="answertext">8&nbsp;
+</span><span id="answertext">10&nbsp;
+</span></td><td><span id="remark">
+A non-static nested class is called an inner class.
+An inner class can not declare a static field unless it
+is a 
+compile-time constant.
+Even though f is final, it
+does not have a value at compile time; so it
+causes a compilation error.  Member variable
+g also causes a compile-time error, because it is static.  
+The static initializer of NonStaticInner causes a 
+compile-time error, because inner classes
+(i.e. non-static nested classes)
+can not declare static initializers.  
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">26</td><td align="center">d&nbsp;
+</td><td><span id="answertext">Compile-time error&nbsp;
+</span></td><td><span id="remark">
+The declaration of 
+<span id="identifier">c2</span>
+causes a
+compile-time error,
+because a reference of a subclass type can not refer
+to an instance of the superclass class.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">27</td><td align="center">b&nbsp;
+</td><td><span id="answertext">A member variable that is an object reference&nbsp;
+</span></td><td><span id="remark">
+Primitives don't have locks; therefore, they can not be used to
+synchronize threads.
+A method local variable that is a reference to an instance
+that is created within the method should not be used to synchronize
+threads, because 
+each thread has its own instance of the object and lock.
+Synchronization on an instance that is created locally
+makes about as much sense as placing on your doorstep a box full of keys
+to the door.  Each person that comes to your
+door would have their own copy of the key; so the lock would
+provide no security.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">28</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Prints: 3&nbsp;
+</span></td><td><span id="remark">
+
+The expression can be simplified as follows:
+<span id="codeFragment">j = 1 + ((2 * 3) % 4) + 5 = 8</span>.
+
+
+The original expression is as follows:
+<span id="codeFragment">j = ++i + ((++i * ++i) % ++i) + ++i;</span>.
+Step one.  Evaluate the unary expressions from left to right:
+<span id="codeFragment">j = 1 + ((2 * 3) % 4) + 5</span>.
+Step two. Evaluate the inner-most parentheses:
+<span id="codeFragment">j = 1 + (6 % 4) + 5</span>.
+Step three: Evaluate the inner-most parentheses.
+<span id="codeFragment">j = 1 + 2 + 5</span>.
+Step four: Work through the expression from left to right.
+<span id="codeFragment">j = 8</span>.
+The argument of the print expression is:
+<span id="codeFragment">j%5</span>.
+The result is: 
+<span id="codeFragment">8 % 5 = 3</span>.
+
+&nbsp;
+</span></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<center>
+<font size="-1"><em>
+    Copyright &copy; 2002-2003, Dan Chisholm<br>
+    All rights reserved.
+  </em></font>
+</center>
+</body>
+</html>
+<!-- text below generated by server. PLEASE REMOVE --><!-- Counter/Statistics data collection code --><script language="JavaScript" src="http://hostingprod.com/js_source/geov2.js"></script><script language="javascript">geovisit();</script><noscript><img src="http://visit.webhosting.yahoo.com/visit.gif?us1085419907" alt="setstats" border="0" width="1" height="1"></noscript>
+<IMG SRC="http://geo.yahoo.com/serv?s=76001404&t=1085419907" ALT=1 WIDTH=1 HEIGHT=1>

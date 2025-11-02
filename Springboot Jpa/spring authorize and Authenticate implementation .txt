@@ -1,0 +1,84 @@
+please fill the word Blank to the following method of springboot security?
+@Configuration
+@EnableWebSecurity
+public class RConfig extends WebSecurityConfigurerAdapter {
+
+    @Override
+    void configure(HttpSecurity http throws Exception {
+ http
+  .authorizeRequests()
+  .antMatchers(HttpMethod.DELETE, "/api/products/**").hasRole("ADMIN")
+  .anyRequest().authenticated()
+  .and()
+  .httpBasic();
+    }
+}
+In this example, the configure method is used to configure the HTTP security settings for the application. The authorizeRequests method is used to specify the authorization rules for different requests.
+The antMatchers method is used to specify the URL pattern and HTTP method for the request. In this case, it is set to match DELETE requests to any URL that starts with /api/products/. The hasRole method is used to restrict access to these requests to users with the "ADMIN" role.
+The anyRequest method is used to specify the authorization rule for all other requests. In this case, it is set to require authentication for all other requests.
+Finally, the httpBasic method is used to enable basic authentication for the application. This means that users will be prompted to enter their username and password when they access the application.
+With this configuration, only users with the "ADMIN" role will be able to delete products using the /api/products/{id} endpoint. Other users will be prompted to enter their credentials before they can access the application.
+
+@configuration
+@EnableWeb
+public class R extends WebSecurityConfigurerAdapter
+    @Override
+    protected void configure(Http http) throws Exception
+        http
+        .authorize()
+        antMatchers("/").hasRole("ADMIN")
+		.anyRequestauthenticated()                
+		.and.formLogin();
+    }
+}
+ 
+ In this example, the configure method is used to configure the HTTP security settings for the application. The authorizeRequests method is used to specify the authorization rules for different requests.
+
+The antMatchers method is used to specify the URL pattern for the request. In this case, it is set to match requests to the /dashboard URL. The hasRole method is used to restrict access to this request to users with the "ADMIN" role.
+
+The anyRequest method is used to specify the authorization rule for all other requests. In this case, it is set to require authentication for all other requests.
+
+Finally, the formLogin method is used to enable form-based authentication for the application. This means that users will be prompted to enter their username and password when they access the /dashboard URL.
+
+With this configuration, only users with the "ADMIN" role will be able to access the /dashboard URL. Other users will be prompted to enter their credentials before they can access the dashboard.
+
+test link 
+https://hire.glider.ai/assignment/86C4Fqp47PLjCKfPd/262592/GABMdwWkJBJyXWBk7
+
+
+https://hire.glider.ai/candidate/feedback/86C4Fqp47PLjCKfPd/GABMdwWkJBJyXWBk7/e5KbzsPwK9MtKMZ8g/type/63369e2a5a00757e2d86d05d/default
+
+import java.util.*; 
+
+// Correct the syntax in the line below to specify a Generic class T 
+class GenClass<T> 
+{
+    
+    // Declare an object "obj" of type T
+    T obj;
+    
+    // Correct the syntax of the constructor in the line below
+    public  GenClass(T obj) {  
+        this.obj = obj;  
+        
+    }  
+    
+    public void showType() {
+                System.out.println("Type: " +obj.getClass().getName());
+    }
+}
+   
+class Main
+{
+    public static void main (String[] args)
+    {
+        // Create an instance of GenClass named "newObj" of String type 
+        // and assign any value to it
+        GenClass<String> newObj = new GenClass(String.class);
+		 GenClass<String> newObj = new GenClass<>("Hello, World!"); newObj.showType(); 
+       // newObj.concat = "x";
+        newObj.showType();
+    }
+}
+
+expected: Type:Java.lang.String

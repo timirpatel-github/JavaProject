@@ -1,0 +1,727 @@
+<html><head><!-- #BeginTemplate "/Templates/certification.dwt" -->
+<!-- #BeginEditable "doctitle" --> 
+
+<title>Java Certification Exam Questions - Objectives List</title><!-- #EndEditable --> 
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta http-equiv="Kaan" content="Andre, Kim, Homepage, Kitchen, Study">
+<meta name="Author" content="Andre Kaan">
+<meta name="Description" content="java certification, java, exams, exam, certification, programmer, java programmer certification, certification question and answers, examples, certified, sl270, sl271, jdk, java questions exam">
+<meta name="KeyWords" content="java certification, java, exams, exam, certification, programmer, java programmer certification, certification question and answers, examples, certified, sl270, sl271, jdk, java questions exam, java, code, examples, jdbc, notes, java packages, JDK, JSDK">
+<style>
+<!--
+
+/* Context menu Script- © Dynamic Drive (www.dynamicdrive.com) Last updated: 01/08/22
+For full source code and Terms Of Use, visit http://www.dynamicdrive.com */
+
+.skin0{
+position:absolute;
+width:170px;
+border:2px blue;
+background-color:white;
+font-family:Arial;
+line-height:18px;
+cursor:default;
+font-size:11px;
+z-index:100;
+visibility:hidden;
+}
+
+.menuitems{
+padding-left:1px;
+padding-right:1px;
+; color: #000000; text-decoration: none; ; border-color: black black #3333FF; border-bottom-width: thin}
+-->
+</style>
+<script language="JavaScript1.2" src="object_files/mainMenu.js"></script>
+<link rel="stylesheet" href="object_files/style.css"></head>
+<body bgcolor="#ffffff">
+<div id="ContentLayer" style="border: 1px none rgb(0,0,0); position: absolute; width: 486px; height: 219px; z-index: 1; left: 128px; top: 143px; background-color: rgb(255,204,0);"> 
+  <!-- #BeginEditable "Body" --> 
+              <ol>
+                <li>Write constructor bodies using <code>this()</code> and <code>super()</code> 
+                  to access overloaded or overriden constructors in the current 
+                  or a parents class. <br>
+                  <pre>    import java.awt.*;
+    public class Test() extends Frame {
+        public Test(String a) {
+          this(a,0);
+        }
+
+        public Test( String a, int b) {
+          super(a);
+          this.b = b;
+        }
+    }
+</pre>
+                </li>
+              </ol>
+              <ul>
+                <li>Employ variables, constructors and methodes for a class, using 
+                  documentation written standard "Javadoc" format and documentation 
+                  inherited from a superclass. <br>
+                  <pre>    class Super extends Object {
+      private float f = 10f;
+      protected double g = 0.0;
+      public Super() {
+        me;
+      }
+      private me() {
+        g=8.0;
+      }
+    }
+
+    class Sub extends Super {
+      public Sub() {
+        super();
+      }      
+      public static void main( String [] args) {
+        Super s = new Sub();
+        print("g=" + s.g );
+      }
+    }
+</pre>
+                </li>
+              </ul>
+              <ul>
+                <li>Distiguish between overloaded and overriden methods. Identify 
+                  legal return types for an overloaded method. Identify legal 
+                  return for overriden method.<br>
+                  <code>overloading=methods with the same name but a different 
+                  argument list are overloaded.</code><br>
+                  <code>overridden=methods with the same name and with the same 
+                  argument list as the super class.</code> <br>
+                  <pre>    // overloading
+    class Car {
+      public Car( Color c) {
+      }
+    }
+    class SportsCar extends Car{
+      public SportsCar( Color c) {
+      }
+      public SportsCar( int r, int g, int b) { //overloading the default constructor
+      }
+    }
+</pre>
+                </li>
+              </ul>
+              <ul>
+                <li>Demonstrate the use of fields of the class <code>java.awt.Event</code> 
+                  and identify the affected component, mouse position, and nature 
+                  and time of the Event. 
+                  <pre>    public void action( Event e) {
+      System.out.println("target= " + e.target); // the affected component
+      System.out.println("[x,y]=" + e.x +"," + e.y); // mouse position
+      System.out.println("time&amp;nature=" + e.when ); // timestamp
+    }
+</pre>
+                </li>
+                <li>Describe variables of type "array of X" given a type "X". 
+                  Identify the legal positions for the "{}" part of an array declaration. 
+                  Construct literal char values using quoted formats. Construct 
+                  literal char values using the unicode escape format of Java. 
+                  <pre>    public class Test {
+
+      static final char CODE = '\u0a30';
+
+      public static void main( String [] args) {
+        int []x[] = new int [10][9];
+        float [] g = { 0.5f, 7.1f, 3.1459f };
+        char ch = 'c';
+      }
+    }  
+</pre>
+                </li>
+                <li>Identify all Java keywords from a list of keywords and non-keywords. 
+                  <pre>    false are: interrupt, const, constant, unsigned, repeat, until
+    true are: synchronized, transient, volatile, throws, throw, this, super, try, catch
+</pre>
+                </li>
+                <li>Define the range of primitive data type byte, short, int, 
+                  long and char. 
+                  
+      <pre>    byte    8 bits    (-128)-127
+    short   16 bits   (-32768)-32767
+    int     32 bits   ()
+    long    64 bits   ()
+</pre>
+                </li>
+                <li>Demonstrate the use of methods of the <code>java.lang.Math</code> 
+                  class in an assignment expression. 
+                  <pre>    class Test {
+      public static void main( String [] atg ) {
+        double x = -1.675;
+        System.out.println("abs=" + Math.abs( x ) ); // prints 1.675
+        System.out.println("ceil=" + Math.ceil( x ) ); // prints -1.0
+        System.out.println("floor=" + Math.floor(x) ); // prints -2.0
+        System.out.println("max=" + Math.max( x ,0 ) ); // prints 0
+        System.out.println("min=" + Math.min( x, 0 ) ); // prints -1.675
+        System.out.println("random= " + Math.random() ); // any thing between 0.0-1.0
+        // ..etc
+      }
+    }
+    // NOTE: also asin, acos, atan, and atan2 are valid methods.
+</pre>
+                </li>
+                <li>Determine the value of a member variable of any type when 
+                  no explicit assignment has been made to it 
+                  <pre></pre>
+                </li>
+                <li>Determine the value of an element of an array of any base 
+                  type, when the array has been constructed but no explicit assignment 
+                  has been mad to the element. (Knowledge of requirement for definite 
+                  initialization before use of method automatic variables required) 
+                  <pre>    class Test {
+      static int x[] = new int [10];
+      int y[] = new int [10];
+    }
+    // x is initialized, and y!
+
+    class Test2 {
+      static int x[];
+      int y[];
+    }
+    // compiles fine but gives NullPointerException, x is not initialized, and y not!
+</pre>
+                </li>
+                <li>Determine the result, in terms of a bit pattern, of applying 
+                  the &gt;&gt; and the &gt;&gt;&gt; operator to an integer of specified as a 
+                  bit pattern. 
+                  <pre>    class Test {
+      public static void main( String [] args ) {
+        int x = -31;
+        int y = x &gt;&gt; 1;  // will give -16
+        int z = x &gt;&gt;&gt; 1; // will give 2147483632
+        System.out.println( "x= " + x + ", y= " + y + ", z= " + z );
+        x = -1;   // NOTE: THIS IS A SPECIAL ONE!!
+        y = x &gt;&gt; 1;  // will give -1 
+        z = x &gt;&gt;&gt; 1; // will give 2147483647
+        System.out.println( "x= " + x + ", y= " + y + ", z= " + z );
+      }
+    }
+</pre>
+                </li>
+                <li>Determine at runtime if an object is an instance of a specified 
+                  class or some subclass of that class using the <code>instanceof</code> 
+                  operator. 
+                  <pre> 
+    public class Car {
+
+    }
+
+    class SportsCar extends Car {
+      public static void main( String [] args ) {
+        Car c = new SportsCar();
+        Car d = new Car();
+        SportsCar e = new SportsCar();
+        System.out.print("c=sportscar="); 
+        if ( c instanceof SportsCar) { System.out.println("true"); } else { System.out.println("false");  }
+        System.out.print("c=car=");  
+        if ( c instanceof Car) { System.out.println("true"); } else { System.out.println("false");  }
+        System.out.print("d=sportscar=");  
+        if ( d instanceof SportsCar) { System.out.println("true"); } else { System.out.println("false");  }
+        System.out.print("d=scar=");  
+        if ( d instanceof Car) { System.out.println("true"); } else { System.out.println("false");  }
+        System.out.print("e=sportscar=");  
+        if ( e instanceof SportsCar) { System.out.println("true"); } else { System.out.println("false");  }
+        System.out.print("e=scar=");  
+        if ( e instanceof Car) { System.out.println("true"); } else { System.out.println("false");  }
+      }
+    }
+</pre>
+                  Will proof that a: <b>c</b> and <b>e</b> are a both SportsCar 
+                  and a Car but that <b>d</b> is a Car but not a SportsCar. </li>
+                <li>Recognize the implications of the immutability rule of the 
+                  String class Know the link of the unchangeble rule of the String 
+                  class. 
+                  <pre>    Dunno!!
+</pre>
+                </li>
+                <li>Determine the result of the + operator applied to a combination 
+                  of variables or constants of any type. 
+                  <pre>    class TestAgain {
+      final int y = 53;
+      public static void main( String [] args ) {
+        int x = 1;
+        double d = 1.652;
+        String s = "Andre";
+        System.out.println( d + x + "=" + s );      // will do ( d+x ).toString() and will print 2.652
+        System.out.println( "" + d + x + "=" + s ); // is different because d.toString() and x.toString() will print 1.6521
+        System.out.println( x + s + "=" + d );
+        System.out.println( s + x + "=" + d );
+      }
+    }        
+</pre>
+                </li>
+                <li>Determine tje result of applying the <code>==</code> comparison 
+                  operator to any two objects of any type. Determine the result 
+                  of applying the <code>equals()</code> method to any combination 
+                  of classes <code>java.lang.String, java.lang.Boolean, and java.lang.Object</code> 
+                  <pre>    class TestIt {
+      public static void main( String [] args) {
+        String s = "Andre";
+        Object o = new String( "Andre" );
+        Boolean b = new Boolean( true );
+
+        System.out.print("s==o");  
+        if ( s == o ) { System.out.println("true"); } else { System.out.println("false");  }
+        System.out.print("s.equals(o)");  
+        if ( s.equals(o) ) { System.out.println("true"); } else { System.out.println("false");  }
+        o = b;
+        System.out.print("b==o");  
+        if ( b == o ) { System.out.println("true"); } else { System.out.println("false");  }
+        System.out.print("b.equals(o)");  
+        if ( b.equals(o) ) { System.out.println("true"); } else { System.out.println("false");  }
+      }
+    }
+</pre>
+                  Will proof that a: <b>b==o</b>, because the object references 
+                  are the same (see line o=b;) also <b>s.equals(o)</b>and <b>b.equals(o)</b> 
+                  because they have the same content. But <b>s!=o</b> because 
+                  s and o have different object references. </li>
+              </ul>
+              <br>
+              <ul>
+                <li>Identify the earliest point in a method at which the object 
+                  refferred to by a local variable becomes eligible to be garbage 
+                  collected, in the absence of compiler optimization. 
+                  <pre>      String x = "Andre";
+      String y = "y";
+      x = "" + x + "y" + y;
+      y = null;
+</pre>
+                </li>
+                <li>Distinguish among guaranteed behavior of the garbage collection, 
+                  finalization mechanisms, and non guearanteed behavior. 
+                  <pre>    Dunno??
+</pre>
+                </li>
+                <li>Write nested loops to iterate blocks with specific values 
+                  in loop counter variables. (Demonstrate the use of both labeled 
+                  and unlabeled versions of the break and continue keywords to 
+                  modify the normal loop. 
+                  <pre>    class Count {
+      public static void main( String [] args ) {
+        outloop:
+        for (int i=0; i &lt;7 ; i++)
+          for (int j = 0 ; j &lt; 10) {
+            if (i==5)
+
+              break outloop;
+          }
+        }
+      }
+    }
+</pre>
+                </li>
+                <li>Write nested conditional code using if or elese and switch 
+                  constructs. Identify the legal argument types for <code>if(),</code> 
+                  and <code>switch()</code>. 
+                  <pre>    class Count {
+      public static void main( String [] args ) {
+        outloop:
+        for (int i=0; i &lt;7 ; i++)
+          if ( i == 1) {
+          } else if ( i == 2) {
+          }
+          switch (i) {
+            case 1: //do
+              break;
+            case 2: case 3:
+              break;
+            default:
+              break;
+          }
+        }
+      }
+    }
+</pre>
+                </li>
+                <li>Define classes, including member variables an member methods 
+                  using the modifiers, public, protected or final. </li>
+              </ul>
+              <br>
+              <br>
+              <ul>
+                <li>Declare variable using the provate, protected, public, static, 
+                  final, native or abstract modifiers to those members </li>
+              </ul>
+              <br>
+              <br>
+              <ul>
+                <li>Define the accessibility of both variables and methods from 
+                  other methods in the same or other classes, when the calling 
+                  method is static or non-static, when the calling method is in 
+                  the same class as the target, when the calling method is in 
+                  the subclass of the class containing the target, when the calling 
+                  method is in the same package as the class containing the target, 
+                  when no special relationship exists between the calss of the 
+                  caller and the class of the target, and when the target declaration 
+                  is qualified by any of the <code>private, protected, public, 
+                  static, final, </code> or <code>abstract</code>. 
+                  <pre>    Test {
+      static int x = 1;
+      public int y =1;
+      
+      Test() {
+      }
+      public int m1() {
+        //
+      } 
+      static int m2() {
+      }
+    }
+
+    class A extends Test {
+      public static void main( String [] args) {
+        A a = new A();
+        a.m2();
+        int b = a.x;
+      }
+    }
+</pre>
+                </li>
+                <li>Define the conditions that might prevent a thread from executing 
+                  <pre>    stop(), suspend(), wait(), sleep(), yield(), destroy()
+</pre>
+                </li><li>Write code to create a new Thread. Demonstrate the conditions 
+                  for a class to implement the interface <code>java.lang.Runnable</code>. 
+                  <pre>    class Thready extends Thread implements Runnable {
+      
+      public void run() {
+        //
+      }
+
+      public static void main( String [] args) {
+        Thready t = new Thready();
+      }
+    }
+</pre>
+                </li>
+                <li>Write code to start execution of a thread 
+                  <pre>      Thread t = new Thread();
+      (new Thread()).start();
+      t.start();
+</pre>
+                </li>
+                <li>Define the behavior of a thread which invokes the <code>wait()</code> 
+                  method of an object. 
+                  <pre>    // it will wait to get notified by notify() or notifyAll()
+    public synchronized run() {
+      try {
+        t.wait();
+      } catch (InterruptedException ie) { }
+    }
+</pre>
+                </li><li>Describe the behavior of a thread, the <code>notify()</code>, 
+                  and the <code>notifyAll()</code> methods of an Object. 
+                  <pre>    the interaction is handled by the synchronized statement in the method.
+</pre>
+                </li>
+                <li>Describe the interaction between the <code>thread</code>, 
+                  the <code>wait()</code>???? </li>
+                <li>Write code to implement paint() method of an <code>java.awt.Component</code> 
+                  class. 
+                  <pre>      Button b = new Button("OK");
+      repaint();
+</pre>
+                </li>
+                <li>Describe the interactions between the methods repaint() and 
+                  update(). 
+                  <pre>      repaint======&gt;update(g)=====&gt;paint(g)
+</pre>
+                </li>
+                <li>Describe the appearance, at the <code>handleEvent()</code> 
+                  and <code>action()</code> methods in the <code>java.awt.Compontent</code> 
+                  class, of mouse clicks and or keystrokes on each of these components: 
+                  <code>java.awt.TextField</code>, <code>java.awt.Panel</code>, 
+                  and <code>java.awt.Canvas</code>. 
+                  <pre>    TextField t = new TextField(6);
+      action = <enter>, keystrokes
+      handleEvent = mouse clicks, keystrokes
+    Panel p = new Panel();
+      action = keystrokes
+      handleEvent = mouse events
+    Canvas p = new Canvas(); 
+      handleEvent = mouse events
+</enter></pre>
+                </li>
+                <li>Describe the significance of a column where one of these components 
+                  is using a proportional font or a fixed font. 
+                  <pre></pre>
+                </li>
+                <li>Construct a <code>java.awt.TextArea</code> or <code>java.awt.TextField</code> 
+                  that prefers to display a specific number of columns 
+                  <pre>    // 30 columns,
+    TextField s = new TextField(30);
+    TextArea ta = new TextArea( 4, 30); // row, columns
+</pre>
+                </li>
+                <li>Construct an HTML Applet tag to embed an applet in a Web page. 
+                  Control the width and height of the applet. Supply named parameter 
+                  values to the applet. Write code in an applet that reads the 
+                  value of the named parameter specified in the applet tag. 
+                  <pre>    &lt;applet code=my.class width=100 height=100&gt;
+    &lt;param name=1 value="Andre"&gt;
+    &lt;/applet&gt;
+
+    // javacode
+    String andre = getParameter("1");
+</pre>
+                </li>
+                <li>Demonstrate the use of methods <code>show(), hide(), enable(), 
+                  disable(), size(), setForeground()</code> and <code>setBackground</code> 
+                  for a <code>java.awt.Component</code> class. 
+                  <pre>    Frame f = new Frame("My Frame");
+    f.resize(100,100);
+    if ( f.size().width == 100) {
+      f.setForeground( Color.red );
+      f.setBackground( Color.orange );
+      Button b;
+      f.add( b = new Button() );
+      f.show();
+      b.disable();
+    }
+    else {
+      f.hide();
+    }
+</pre>
+                </li>
+                <li>Demonstrate the use of the methods add( Component) and add( 
+                  String, Component) of the <code>java.awt.Container</code>. 
+                  <pre>    add( "Center", new Button() ); // BorderLayout()
+    add( new Button() ); // FlowLayout()
+</pre>
+                </li>
+                <li>List the displayable classes in the java.awt package that 
+                  are valid arguments to these methods and those which are not 
+                  valid. 
+                  <pre>  valid are:  Container, Component, Frame, Canvas, Button, TextField, TextArea, 
+              Scrollbar, List, Choice, Checkbox, Window, Panel,
+  not valid are: Menu, MenuItem, Event
+</pre>
+                </li>
+                <li>Distinguish between WAWT classes which are directly responsible 
+                  for determining component layout and those which are responsible 
+                  for implementing that layout. 
+                  <pre>    component layout: LayoutManager, 
+    implementation: BorderLayout, FlowLayout, GridLayout, GridBagLayout
+</pre>
+                </li>
+                <li>Change the layout scheme associated with the AWT container. 
+                  Describe the effect of invoking overridden methods in base and 
+                  derived classes. 
+                  <pre>    Panel p = new Panel();
+    p.setLayout( new BorderLayout() );
+    // second part of the question???
+</pre>
+                </li>
+                <li>Define which expressions are excluded, and their resulting 
+                  values in compound expressions involving the operators <code>&amp;, 
+                  |, &amp;&amp;</code> and <code>||</code>. 
+                  <pre>    5 | 2 = 7
+    5 || 2 = true/false
+    5 &amp; 2 = 0
+    5 &amp; 2 = true/false
+</pre>
+                </li>
+                <li>Identify the effect of assignment and modifying operations 
+                  upon objects, reference variables, and primitive variables. 
+                  <pre>    Object s = new String("Andre");
+    String b = s;
+</pre>
+                </li>
+                <li>Describe the output from a program performing these operations 
+                  by studying the source. 
+                  <pre></pre>
+                  class TestIt { public static void main( String [] args) { String 
+                  s = "Andre"; Object o = new String( "Andre" ); Boolean b = new 
+                  Boolean( true ); System.out.print("s==o"); if ( s == o ) { System.out.println("true"); 
+                  } else { System.out.println("false"); } System.out.print("s.equals(o)"); 
+                  if ( s.equals(o) ) { System.out.println("true"); } else { System.out.println("false"); 
+                  } o = b; System.out.print("b==o"); if ( b == o ) { System.out.println("true"); 
+                  } else { System.out.println("false"); } System.out.print("b.equals(o)"); 
+                  if ( b.equals(o) ) { System.out.println("true"); } else { System.out.println("false"); 
+                  } } } </li>
+                <li>Write code to create and throw an <code>Exception</code> given 
+                  a specified test that returns true 
+                  <pre>    public boolean test() {
+      try {
+        if ( a &lt; b ) 
+          throw new Exception();
+      } catch (Exception e) { }
+    }
+</pre>
+                </li>
+                <li>Write the correct method declaration to support this behavior. 
+                  <pre>    public boolean test() throws Exception {
+      if ( a &lt; b ) 
+        throw new Exception();
+    }
+</pre>
+                </li>
+                <li>Describe the prototye of the default constructor. 
+                  <pre>    the default constructor is invoked when there is other constructor.
+</pre>
+                </li>
+                <li>List the circumstances under which the default constructor 
+                  is created and the circumstances which inhibit implicit creation 
+                  of a default constructor. 
+                  <pre>    // normally
+    public class Test extends Object {
+        public Test( int a ) {
+          bee = a;
+        }
+        public Test() { //default constructor
+          bee = 0;
+        }
+    }
+
+    // implicitly
+    public class Test extends Obect {
+
+      public static void main(String at[]) {
+        Test t = new Test();
+      }
+    }
+</pre>
+                </li>
+                <li>Evaluate statements regarding thread scheduling 
+                  <pre>    ?What is scheduling? setPriority??
+</pre>
+                </li>
+                <li>Write code to create a new Thread of execution, using both 
+                  Runnable interface and the Thread class 
+                  <pre>      class Test implements Runnable {
+        Thread t;
+        void start() {   t = new Thread(); }
+        void stop() {  t= null; }
+        void run() { //do somthing }
+        public static void main( String [] args ) {
+          Test t = new Test();
+          t.start();
+        }
+      }
+</pre>
+                </li>
+                <li>Demonstrate the use of the <code>synchronized</code> keyword 
+                  to require a thread of execution to obtain an object lock prior 
+                  to proceeding. 
+                  <pre>    // it will wait to get notified by notify() or notifyAll()
+    public void run() {
+      try {
+        t.wait();
+      } catch (InterruptedException ie) { }
+    }
+</pre>
+                </li>
+                <li>Identy the return value of an overridden <code>handleEvent() 
+                  or action()</code> method to control propagation of the event 
+                  up the container hierarchy. 
+                  <pre>    return true = event is handled by the component do push it to the parent component class
+    return false = event is not handled so push it to the parent component class
+</pre>
+                </li>
+                <li>Select from a list valid reasons why an event might be passed 
+                  up a container hierarchy. 
+                  <pre>    we just want react on a specific mouse event , but the rest we dont want to implement so
+    we pass it on the container hierarchy which has defaults to handle these events.
+</pre>
+                </li>
+                <li>Select from a list given descriptions using <code>BorderLayout, 
+                  FlowLayout</code>, and <code>GridLayout</code>. 
+                  <pre>    FlowLayout: default add and resizes the components to the container in rows.
+    BorderLayout: has 5 ways N, E, W, S and Center to put layouts
+    GridLayout: is a cell structure.
+</pre>
+                </li>
+                <li>Select from a lost strategies to achieve a dynamic resizing 
+                  of a Component in the horizonal, vertical, both or neither directions. 
+                  <pre>    FlowLayout
+</pre>
+                </li>
+                <li>Select from a list all the operators which are legal in <code>String</code> 
+                  expressions. 
+                  <pre>    valid are: length(), substring(), trim(), toLowerCase(), toUpperCase(), charAt() etc..
+</pre>
+                </li>
+                <li>Demonstrate the use of the following <code>String</code> methods: 
+                  <code>length(), toUpperCase(), toLowerCase(), equals(), equalsIgnoreCase(), 
+                  charAt(), concat(), indexOf(), lastIndexOf(), substring(), toString()</code> 
+                  and <code>trim()</code>. 
+                  <pre>    // the most unusual
+    String a = "Andre"
+    String b = "andre"
+    b.equalsIgnoreCase( a); // true
+    b = b.concat(a); // "andreAndre"
+</pre>
+                </li>
+              </ul>
+              {submenus}<!-- #EndEditable --> <br>
+  <span id="Layer2" style="position: relative; width: 200px; height: 115px; z-index: 1; left: 2px; top: 1px; visibility: inherit;"> 
+  <table border="0" cellpadding="0" cellspacing="0" width="482" height="100">
+    <tbody><tr valign="bottom"> 
+      <td width="12" height="3"><img name="aTableborder_r1_c1" src="object_files/aTableborder_r1_c1.gif" width="12" height="12" border="0"></td>
+      <td width="465" height="2" valign="middle" bgcolor="#000000"> 
+        <div align="center"><font face="Georgia, Times New Roman, Times, serif"><b><font color="#ffffff">DISCLAIMER</font></b></font></div>
+      </td>
+      <td width="10" height="3"><font size="-7"><img name="aTableborder_r1_c3" src="object_files/aTableborder_r1_c3.gif" width="14" height="12" border="0"></font></td>
+      <td width="5" height="3"><font size="-7"></font></td>
+    </tr>
+     <tr valign="top"><!-- row 1 --> 
+      <td width="12" background="../../Library/aTableborder_r2_c1.gif" height="62"> </td>
+      <td width="465" height="62" class="copyright"> 
+        <p>More is added to the list, but what I realy need is your help to keep 
+          this information up-to-date and may be it needs correcting in one way 
+          or the other.  Please feel free to help me complement these question 
+          and answers drop us an email at <a href="mailto:bmc88@worldonline.nl">this 
+          address.</a> </p>
+        <p><b><i>(C) 1998-2002, BMC88 - Personal WebSite of Java Certification 
+          Exams</i></b></p>
+      </td>
+      <td width="10" background="../../Library/aTableborder_r2_c3.gif" height="62"> </td>
+      <td width="5" height="62"><img src="object_files/shim.gif" width="1" height="12" border="0"></td>
+    </tr>
+    <tr valign="top"><!-- row 3 --> 
+      <td width="12" height="8"><img name="aTableborder_r3_c1" src="object_files/aTableborder_r3_c1.gif" width="12" height="12" border="0"></td>
+      <td background="../../Library/aTableborder_r3_c2.gif" width="465" height="8"> </td>
+      <td width="10" height="8"><img name="aTableborder_r3_c3" src="object_files/aTableborder_r3_c3.gif" width="14" height="12" border="0"></td>
+      <td width="5" height="8"><img src="object_files/shim.gif" width="1" height="12" border="0"></td>
+    </tr>
+  </tbody></table>
+  </span></div>
+<table border="0" cellpadding="0" cellspacing="0" width="600" height="95">
+  <tbody><tr> <!-- Shim row, height 1. --> 
+    <td><img src="object_files/shim_002.gif" width="126" height="1" border="0"></td>
+    <td><img src="object_files/shim_002.gif" width="54" height="1" border="0"></td>
+    <td><img src="object_files/shim_002.gif" width="394" height="1" border="0"></td>
+    <td><img src="object_files/shim_002.gif" width="26" height="1" border="0"></td>
+    <td><img src="object_files/shim_002.gif" width="1" height="1" border="0"></td>
+  </tr>
+  <tr valign="top"><!-- row 1 --> 
+    <td colspan="4"><img name="Layout3_r1_c1" src="object_files/Layout3_r1_c1.gif" width="600" height="5" border="0"></td>
+    <td><img src="object_files/shim_002.gif" width="1" height="5" border="0"></td>
+  </tr>
+  <tr valign="top"><!-- row 2 --> 
+    <td rowspan="2" colspan="2"><a href="http://home-1.tiscali.nl/%7Ebmc88/java/javacert/index.html"><img name="Layout3_r2_c1" src="object_files/Layout3_r2_c1.gif" width="180" height="104" border="0"></a></td>
+    <td background="../../Templates/Layout3_r2_c2.gif" valign="middle"> 
+      <div align="center"><!-- #BeginEditable "TITLE" --><img src="object_files/ObjectivesList.gif" width="388" height="39"><!-- #EndEditable --></div>
+    </td>
+    <td rowspan="2"><img name="Layout3_r2_c4" src="object_files/Layout3_r2_c4.gif" width="26" height="104" border="0"></td>
+    <td><img src="object_files/shim_002.gif" width="1" height="78" border="0"></td>
+  </tr>
+  <tr valign="top"><!-- row 3 --> 
+    <td background="../../Templates/Layout3_r3_c3.gif">
+      <div align="right"><!-- #BeginLibraryItem "/Library/datestamp.lbi" --><img src="object_files/20000105.gif" width="156" height="18"><!-- #EndLibraryItem --></div>
+    </td>
+    <td><img src="object_files/shim_002.gif" width="1" height="26" border="0"></td>
+  </tr></tbody></table>
+<table width="115" border="0" bordercolor="#ff9900" bgcolor="#ffcc00">
+  <tbody><tr valign="top" bgcolor="#ffffff"> 
+    <td colspan="2" height="73">
+      <script language="JavaScript1.2" src="object_files/menu.js">
+      </script>
+    </td>
+  </tr>
+</tbody></table>
+<p> </p>
+<!-- #EndTemplate --></body></html>

@@ -1,0 +1,801 @@
+<html xmlns:textBook="http://www.danchisholm.net/textBook">
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Answers: Certified Java Programmer Mock Exam</title>
+<meta content="noindex" name="robots">
+<style>
+<!--
+#question {font-size: 125%;}
+pre  {font: Arial}
+#strong1 {font-weight: bold}
+#bold {font-weight: bold}
+#codeFragment {font-family: "Courier"}
+#keyWord {font-family: "Courier"}
+#identifier {font-family: "Courier"}
+#type {font-family: "Courier"}
+#literal {font-family: "Courier"}
+#reservedWord {font-family: "Courier"}
+#keyTerm {font-style: italic}
+#codeFragmentBlock {font-family: "Courier"}
+#commandLine {font-family: "Courier"}
+#codeBlock {font-family: "Courier"}
+#statement {font-family: "Courier"}
+#expression {font-family: "Courier"}
+#superScript {font-size: 65%}
+#subScript {font-size: 65%}
+#output {font-family: "Courier"}
+-->
+</style>
+</head>
+<body>
+<table width="100%" border="0" cellpadding="2" cellspacing="0">
+<tbody align="left">
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td title="Get your questions answered here"><b>Ask a Question</b></td>
+</tr>
+<tr>
+<td><a href="mailto:scjpexam2000@yahoo.com">Send an email to me.</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td title="Get your questions answered here"><b>Java Question and Answer Forums</b></td>
+</tr>
+<tr>
+<td align="left"><a title="Get your questions answered here" target="_blank" href="http://saloon.javaranch.com/">JavaRanch Big Moose Saloon</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Get your questions answered here" target="_blank" href="http://www.jchq.net/discus/">Marcus Green's Discussion Forum</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Get your questions answered here" target="_blank" href="http://developer.java.sun.com/developer/community/">java.sun.com Forums, Chat and User Groups</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td title="Useful reference material."><b>Other Resources</b></td>
+</tr>
+<tr>
+<td align="left"><a title="Look up the answer yourself here" target="_blank" href="http://java.sun.com/docs/books/jls/second_edition/html/j.title.doc.html">Java Language Specification</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Look up the answer yourself here" target="_blank" href="http://java.sun.com/docs/books/vmspec/2nd-edition/html/VMSpecTOC.doc.html">Java Virtual Machine Specification</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Look up JavaDocs here" target="_blank" href="http://java.sun.com/j2se/1.4/docs/api/">Java 2 Platform, Standard Edition, v 1.4.0 API Specification</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td><b>Tutorials</b></td>
+</tr>
+<tr>
+<td align="left"><a title="Sun's Java Language Tutorial" target="_blank" href="http://java.sun.com/docs/books/tutorial/java/index.html">Learning the Java Language</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Sun's Java Language Tutorial with an Operator Precedence Chart" target="_blank" href="http://java.sun.com/docs/books/tutorial/java/nutsandbolts/expressions.html">Operator Precedence Chart, Expressions, Statements, Blocks</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Assertions Tutorial" target="_blank" href="http://java.sun.com/j2se/1.4/docs/guide/lang/assert.html">Programming with Assertions</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+</tbody>
+</table>
+<table border="1" width="100%">
+<caption>Answers: Certified Java Programmer Mock Exam</caption>
+<thead>
+<tr>
+<th>No.</th><th colspan="2">Answer</th><th>Remark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">1</td><td align="center">a&nbsp;
+</td><td><span id="answertext">1&nbsp;
+</span></td><td><span id="remark">
+All methods declared within an interface are implicitly 
+<span id="keyWord">abstract</span>.
+The 
+<span id="keyWord">final</span>,
+<span id="keyWord">synchronized</span>
+and 
+<span id="keyWord">native</span>
+modifiers can not appear in the declaration of an
+<span id="keyWord">abstract</span> 
+method, and can not be applied to an 
+<span id="keyWord">abstract</span>
+method declared within an interface.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">2</td><td align="center">g&nbsp;
+</td><td><span id="answertext">Prints: FDIL&nbsp;
+</span></td><td><span id="remark">
+The method name 
+<span id="identifier">abs</span>
+is overloaded.
+There are versions that accept one argument of
+type 
+<span id="type">int</span>,
+<span id="type">long</span>,
+<span id="type">float</span>
+or 
+<span id="type">double</span>. 
+The type of the return value is the same as the
+argument type.
+
+There are two versions of the 
+<textBook:name>Math.round</textBook:name>
+method.  
+One accepts an argument of type
+<span id="type">float</span>;
+the return type is
+<span id="type">int</span>.  
+The other accepts an argument of type 
+<span id="type">double</span>;
+the return type is
+<span id="type">long</span>. 
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">3</td><td align="center">d&nbsp;
+</td><td><span id="answertext">Prints: ABCBCC&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="keyWord">switch</span> 
+statement does not contain any
+<span id="keyWord">break</span>
+statements.
+The first 
+<span id="keyWord">case</span>
+falls through to the second.
+The second
+<span id="keyWord">case</span>
+falls through to the third. 
+There is no
+<span id="keyWord">default</span>
+switch label, so nothing is printed when variable
+<span id="identifier">i</span>
+is 3.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">4</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Compile-time error&nbsp;
+</span></td><td><span id="remark">
+In the declaration of interface 
+<span id="identifier">B</span>,
+the keyword, 
+<span id="keyWord">extends</span>,
+has been replaced by the keyword, 
+<span id="keyWord">implements</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">5</td><td align="center">g&nbsp;
+</td><td><span id="answertext"><span id="identifier">round</span>&nbsp;
+</span></td><td><span id="remark">&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">6</td><td align="center">f&nbsp;
+</td><td><span id="answertext">Compile-time error&nbsp;
+</span></td><td><span id="remark">
+The loop variable, 
+<span id="identifier">h</span>,
+is local to the 
+<span id="keyWord">for</span>
+statement.
+The print statement causes a 
+compile-time error,
+because it refers to the
+out-of-scope
+local variable, 
+<span id="identifier">h</span>.
+Always check for
+variables that are out-of-scope!
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">7</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Compile-time error&nbsp;
+</span></td><td><span id="remark">
+Fields declared within an interface are implicitly 
+<span id="keyWord">public</span>,
+<span id="keyWord">final</span>,
+and 
+<span id="keyWord">static</span>.
+A 
+compile-time error is
+generated in response to the attempt to 
+increment the value of
+<span id="identifier">i</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">8</td><td align="center">l&nbsp;
+</td><td><span id="answertext">None of the above&nbsp;
+</span></td><td><span id="remark">&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">9</td><td align="center">b&nbsp;
+d&nbsp;
+</td><td><span id="answertext">The <span id="type">Enumeration</span> interface declares only two methods: <span id="identifier">hasMoreElements</span> and <span id="identifier">nextElement</span>.&nbsp;
+</span><span id="answertext">The <span id="type">Iterator</span> interface declares a total of three methods.&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="type">Enumeration</span>
+interface was introduced with Java 1.0 to provide
+an easy means of moving through the elements of a
+<span id="type">Vector</span>
+or the
+keys or values of a 
+<span id="type">Hashtable</span>.
+The 
+<span id="type">Iterator</span> 
+interface was
+introduced with the collections framework with Java 1.2. The
+<span id="type">Iterator</span>
+interface declares three methods: 
+<span id="identifier">hasNext</span>, 
+<span id="identifier">next</span> 
+and
+<span id="identifier">remove</span>.
+The first two methods, 
+<span id="identifier">hasNext</span>
+and 
+<span id="identifier">next</span>,
+are similar to the two methods declared in the 
+<span id="type">Enumeration</span> 
+interface,
+<span id="identifier">hasMoreElements</span>
+and 
+<span id="identifier">nextElement</span>.
+The third method of the 
+<span id="type">Iterator</span>
+interface, 
+<span id="identifier">remove</span>,
+provides new functionality relative to the 
+<span id="type">Enumeration</span>
+interface.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">10</td><td align="center">b&nbsp;
+c&nbsp;
+</td><td><span id="answertext">Prints: 0&nbsp;
+</span><span id="answertext">Prints: 1&nbsp;
+</span></td><td><span id="remark">
+The new thread is started before the print statement,
+but there is no guarantee that the new thread will
+run before the print statement is processed. 
+The guarantee could be provided by placing the
+method invocation expression
+<span id="expression">a.join()</span>
+before the print statement, but the invocation of
+the <span id="identifier">join</span> method does not appear in the program. If the
+new thread runs before the print statement is
+processed, then 1 is printed.  Otherwise, 0 is
+printed.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">11</td><td align="center">l&nbsp;
+</td><td><span id="answertext">None of the above&nbsp;
+</span></td><td><span id="remark">&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">12</td><td align="center">e&nbsp;
+</td><td><span id="answertext">None of the above.&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="type">Iterator</span>
+interface declares three methods:
+<span id="identifier">hasNext</span>, 
+<span id="identifier">next</span> 
+and 
+<span id="identifier">remove</span>.
+The 
+<span id="type">ListIterator</span> 
+interface was introduced in Java 1.2 along with the 
+<span id="type">Iterator</span> 
+interface.
+The 
+<span id="type">ListIterator</span>
+interface extends the 
+<span id="type">Iterator</span> 
+interface and
+declares additional methods to provide forward and 
+backward iteration capabilities,
+<span id="type">List</span> 
+modification
+capabilities and the ability to determine the position of 
+the iterator in the 
+<span id="type">List</span>.
+The 
+<span id="type">ListIterator</span> 
+interface does not extend the 
+<span id="type">List</span>
+interface.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">13</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Prints: 1&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="expression">a.run()</span>
+method was called instead of
+<span id="expression">a.start()</span>;
+so the entire program runs as
+a single thread, and 
+<span id="expression">a.run()</span>
+is guaranteed to complete before the print
+statement is called.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">14</td><td align="center">e&nbsp;
+</td><td><span id="answertext">The returned value is of type <span id="type">long</span> only if the argument is of type <span id="type">double</span>.&nbsp;
+</span></td><td><span id="remark">&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">15</td><td align="center">a&nbsp;
+c&nbsp;
+</td><td><span id="answertext">Prints a number greater than or equal to 0&nbsp;
+</span><span id="answertext">This program will run for at least ten seconds&nbsp;
+</span></td><td><span id="remark">
+Thread 
+<span id="identifier">a1</span>
+will run for at least ten seconds, but the 
+main
+method is likely to run to completion very quickly.
+The 
+<span id="identifier">start</span> 
+method will return without waiting for thread 
+<span id="identifier">a1</span>
+to complete.  Since thread 
+<span id="identifier">a1</span>
+immediately goes to sleep
+the thread that is processing the 
+<span id="identifier">main</span> 
+method has an
+opportunity to complete the 
+<span id="identifier">main</span>
+method quickly.  The
+number printed in the 
+<span id="identifier">main</span> 
+method can be as small as zero.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">16</td><td align="center">d&nbsp;
+</td><td><span id="answertext"><span id="type">LinkedList</span>&nbsp;
+</span></td><td><span id="remark">
+A stack or queue must be implemented using a data
+structure that stores the elements based on the
+order of insertion.  Any data structure that is
+implemented using a hashtable is not a good choice.
+The 
+<span id="type">ArrayList</span>
+and 
+<span id="type">Vector</span>
+are both implemented using
+an internal array.  Although an array allows elements
+to be easily organized based on the order of insertion,
+an array does not allow the list of elements to be
+easily shifted in memory as elements are appended
+to the tail of the list and removed from the head of the
+list. The 
+<span id="type">LinkedList</span>
+is implemented using a doubly
+linked list that allows elements to be easily appended
+to the tail of the list, and removed from the head of the
+list.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">17</td><td align="center">c&nbsp;
+</td><td><span id="answertext"><span id="type">LinkedList</span>&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="type">LinkedList</span>
+class provides methods such as
+<span id="identifier">addFirst</span>,
+<span id="identifier">addLast</span>, 
+<span id="identifier">getFirst</span>,
+<span id="identifier">getLast</span>,
+<span id="identifier">removeFirst</span>
+and 
+<span id="identifier">removeLast</span>
+that facilitate the
+implementation of stacks and queues.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">18</td><td align="center">g&nbsp;
+</td><td><span id="answertext">None of the above.&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="type">RandomAccess</span>
+interface is a marker interface; so it does
+not declare any methods.  Its purpose is to provide information
+about the 
+<span id="type">RandomAccess</span>
+capabilities of a 
+<span id="type">List</span>
+implementation.
+Generic list algorithms can check to see if an instance
+of a 
+<span id="type">List</span>
+implements the 
+<span id="type">RandomAccess</span> 
+marker interface.  If not, then the algorithm can
+avoid operations that require fast random access. Both 
+<span id="type">Vector</span>
+and 
+<span id="type">ArrayList</span>
+implement the 
+<span id="type">RandomAccess</span> 
+interface. 
+<span id="type">LinkedList</span>
+does not implement 
+<span id="type">RandomAccess</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">19</td><td align="center">d&nbsp;
+e&nbsp;
+</td><td><span id="answertext">Compile-time error at line 2&nbsp;
+</span><span id="answertext">Compile-time error at line 3&nbsp;
+</span></td><td><span id="remark">
+A compile-time error occurs at line 2 as a result of the
+attempt to shadow the method local variable, 
+<span id="identifier">k</span>,
+within the for-loop.  
+A variable declared within the for-loop
+can not shadow a local variable of the enclosing method.
+At line 3, the declaration of variable 
+<span id="identifier">j</span>
+causes a compile-time error.
+
+The initialization part of a 
+<span id="keyWord">for</span>
+statement may use a single local variable declaration statement to
+declare more than one local variable.  Each of the new variables
+is declared in a comma separated list of variable declarators.
+In this program, the local variables should have been declared
+as follows:
+"<span id="codeFragment">int i=0, j=0;</span>".
+Instead, the type of variable
+<span id="identifier">j</span>
+has been incorrectly added to the declarator:
+"<span id="codeFragment">int i=0, int j=0;</span>".
+The result is a compile-time error.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">20</td><td align="center">h&nbsp;
+</td><td><span id="answertext">Compile-time error at line 4&nbsp;
+</span></td><td><span id="remark">
+Class 
+<span id="identifier">C10</span>
+inherits ambiguous declarations of the 
+<span id="identifier">name</span>
+field.
+As long as the field is not referenced as a member of class
+<span id="identifier">C10</span>;
+then, no 
+compile-time error
+occurs. Line 4 generates the
+compile-time error,
+because it is the first to access the
+<span id="identifier">name</span>
+field as a member of class 
+<span id="identifier">C10</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">21</td><td align="center">b&nbsp;
+</td><td><span id="answertext">Prints: 1212013&nbsp;
+</span></td><td><span id="remark">
+
+A method local variable, 
+<span id="identifier">i</span>,
+is declared at line 3.
+At line 4, the initialization part of the
+<span id="keyWord">for</span> 
+statement initializes the method local variable to the value zero.
+The
+<span id="keyWord">for</span>  
+statement does not declare a new variable, 
+i,
+so the method local variable is not shadowed within
+the loop.
+
+
+Suppose a local variable, 
+<span id="identifier">v</span>,
+is declared within a statement or block.
+Variable,
+<span id="identifier">v</span>,
+can shadow a class variable or an instance variable of the same name,
+but a 
+compile-time error
+is generated if
+<span id="identifier">v</span>
+shadows a method local variable.
+Please note that a 
+compile-time error
+is not generated if a local variable is shadowed within
+the declaration of a class that is nested within the scope
+of the local variable.
+
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">22</td><td align="center">b&nbsp;
+</td><td><span id="answertext">Prints: I10.s10,I20.s20,I20&nbsp;
+</span></td><td><span id="remark">
+Class
+<span id="identifier">C20</span> 
+inherits ambiguous declarations of the 
+<span id="identifier">name</span>
+field.  As long as the field is not referenced as a member of class
+<span id="identifier">C20</span>;
+then, no
+compile-time error
+occurs.
+Although line 4 may appear to generate the
+compile-time error
+it does not, because
+<span id="identifier">name</span> 
+is accessed directly as a member of interface 
+<span id="identifier">I20</span>.
+Therefore, the compiler does not encounter an ambiguity.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">23</td><td align="center">b&nbsp;
+</td><td><span id="answertext">The <span id="type">ListIterator</span> interface extends both the <span id="type">List</span> and <span id="type">Iterator</span> interfaces.&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="type">ListIterator</span>
+interface extends the 
+<span id="type">Iterator</span>
+interface and
+declares additional methods to provide forward and 
+backward iteration capabilities, 
+<span id="type">List</span> 
+modification
+capabilities and the ability to determine the position of 
+the iterator in the 
+<span id="type">List</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">24</td><td align="center">e&nbsp;
+</td><td><span id="answertext">Compile-time error at line 4&nbsp;
+</span></td><td><span id="remark">
+
+A method local variable, 
+<span id="identifier">i</span>,
+is declared at line 3.
+At line 4, the initialization part of the
+<span id="keyWord">for</span> 
+statement attempts to shadow the method local variable with a new
+variable that is intended to be local to the 
+<span id="keyWord">for</span> 
+statement.
+The result is a compile-time error.
+At line 2, a new variable, 
+<span id="identifier">i</span>,
+is declared within the 
+<span id="keyWord">for</span> 
+statement.
+That variable shadows the class variable, but it
+does not shadow the method local variable
+declared at line 3. The scope of a
+method local variable begins with its own
+initializer--if present--and extends to the end of
+the method body.  At line 2, the method local variable
+is not in scope, so shadowing does not occur.
+
+
+Suppose a local variable, 
+<span id="identifier">v</span>,
+is declared within a statement or block.
+Variable,
+<span id="identifier">v</span>,
+can shadow a class variable or an instance variable of the same name,
+but a 
+compile-time error
+is generated if
+<span id="identifier">v</span>
+shadows a method local variable.
+Please note that a 
+compile-time error
+is not generated if a local variable is shadowed within
+the declaration of a class that is nested within the scope
+of the local variable.
+
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">25</td><td align="center">b&nbsp;
+</td><td><span id="answertext">Prints: 1,3,2&nbsp;
+</span></td><td><span id="remark">
+
+Suppose the print statement,
+<span id="codeFragment">System.out.print("("+h+","+i+","+j+","+k+")");</span>,
+is inserted before the
+<span id="keyWord">switch</span> 
+statement.
+The output of the program would be as follows:
+<span id="output">(1,1,0,2)(1,2,1,4)(1,3,2,6)1,3,2</span>.
+
+
+Three iterations of the loop are executed.
+On the first iteration, the 
+<span id="keyWord">switch</span>
+expression,
+<span id="identifier">k</span>,
+matches the 
+<span id="keyWord">case</span>
+constant, 2.  The subsequent 
+<span id="keyWord">break</span>
+statement is executed and the 
+<span id="keyWord">switch</span> 
+statement completes normally.
+On the second iteration, the
+<span id="keyWord">switch</span>
+expression matches the 
+<span id="keyWord">case</span>
+constant, 4; and the subsequent 
+<span id="keyWord">continue</span>
+statement causes control
+to pass to the loop-continuation point of the 
+<span id="keyWord">do</span> 
+statement where the expression,
+<span id="codeFragment">++j &lt; 5</span>,
+is evaluated and found to be 
+<span id="literal">true</span>.
+On the final iteration, the 
+<span id="keyWord">switch</span>
+expression does not match any 
+<span id="keyWord">case</span> 
+constant; so the 
+<span id="keyWord">break</span>
+statement following the
+<span id="keyWord">default</span>
+label is processed.
+
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">26</td><td align="center">e&nbsp;
+</td><td><span id="answertext">An <span id="type">IllegalThreadStateException</span> is thrown at run-time&nbsp;
+</span></td><td><span id="remark">
+For the purposes of the exam,
+invoking the 
+<span id="identifier">start</span>
+method on a 
+thread that has already been started will 
+generate an 
+<span id="type">IllegalThreadStateException</span>.
+The actual behavior of Java might be different.
+If the 
+<span id="identifier">start</span>
+method is invoked on a thread that is
+already running, then an 
+<span id="type">IllegalThreadStateException</span>
+will probably
+be thrown.  However, if the thread is already
+dead then the second attempt to start the
+thread will probably be ignored, and no
+exception will be thrown.  However, for the
+purposes of the exam, the exception is
+always thrown in response to the second invocation
+of the 
+<span id="identifier">start</span> method.
+This is a case where the exam
+tests your knowledge of the specification of the 
+<textBook:name>Thread.start</textBook:name>
+method and ignores the actual behavior of the
+1.4 version of the JVM.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">27</td><td align="center">e&nbsp;
+</td><td><span id="answertext">An <span id="type">IllegalThreadStateException</span> is thrown at run-time&nbsp;
+</span></td><td><span id="remark">
+For the purposes of the exam,
+invoking the <span id="identifier">start</span> method on a 
+thread that has already been started will 
+generate an <span id="type">IllegalThreadStateException</span>.
+The actual behavior of Java might be different.
+If the <span id="identifier">start</span> method is invoked on a thread that is
+already running, then an 
+<span id="type">IllegalThreadStateException</span> will probably
+be thrown.  However, if the thread is already
+dead then the second attempt to start the
+thread will probably be ignored, and no
+exception will be thrown.  However, for the
+purposes of the exam, the exception is
+always thrown in response to the second invocation
+of the <span id="identifier">start</span> method.
+This is a case where the exam
+tests your knowledge of the specification of the 
+<textBook:name>Thread.start</textBook:name> method and ignores the actual behavior of the
+1.4 version of the JVM.
+The <textBook:name>Thread.join</textBook:name> method is included here to verify
+that the thread is already dead before the <span id="identifier">start</span>
+method is invoked the second time.  If this code
+is executed using the 1.4 version of the JVM, the
+exception will not be thrown.  However, for the 
+purposes of the exam, the exception is always thrown.
+The real exam question will probably not include
+the invocation of the <span id="identifier">join</span> method.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">28</td><td align="center">b&nbsp;
+d&nbsp;
+</td><td><span id="answertext">Prints: [T1,A][T2,B]&nbsp;
+</span><span id="answertext">Prints: [T2,B][T1,A]&nbsp;
+</span></td><td><span id="remark">
+Since method m1 is synchronized, it is guaranteed
+that no more than one thread will execute the method at any 
+one time. Even though the <span id="identifier">start</span> method
+is invoked on thread <span id="identifier">T1</span> first, there is no guarantee that it
+will actually begin to run first.
+&nbsp;
+</span></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<center>
+<font size="-1"><em>
+    Copyright &copy; 2002-2003, Dan Chisholm<br>
+    All rights reserved.
+  </em></font>
+</center>
+</body>
+</html>
+<!-- text below generated by server. PLEASE REMOVE --><!-- Counter/Statistics data collection code --><script language="JavaScript" src="http://hostingprod.com/js_source/geov2.js"></script><script language="javascript">geovisit();</script><noscript><img src="http://visit.webhosting.yahoo.com/visit.gif?us1085419985" alt="setstats" border="0" width="1" height="1"></noscript>
+<IMG SRC="http://geo.yahoo.com/serv?s=76001404&t=1085419985" ALT=1 WIDTH=1 HEIGHT=1>

@@ -1,0 +1,61 @@
+1  Arrays.sort(a);
+2  final int longestLength = longest;
+   return Stream.of(inputArray).filter(s -> s.length() == longestLength)
+    .toArray(String[]::new);
+return Arrays.stream(inputArray).map(o -> o == elemToReplace ? substitutionElem : o).toArray();
+return new String(inputString.chars().map(x -> (x - 'a' + 1) % 26 + 'a').toArray(), 0, inputString.length());
+return IntStream.range(0, inputArray.length).filter(i -> ((i + 1) % k) != 0).map(i -> inputArray[i]).toArray();
+return inputString.replaceAll("[^0-9]","").charAt(0);
+return inputString.replaceAll("^(\\d*).*","$1") // "123aa1",
+3  if(s2.contains(String.valueOf(s1.charAt(i)))){
+     counter++;
+     s2 = s2.replaceFirst(String.valueOf(s1.charAt(i)), "");
+4.  sum+=(s.charAt(i)-s.charAt(s.length()-1-i));
+5.    char[] chararray = input.toCharArray(); //input as string
+6.   for (int i = chararray.length - 1; i >=0; i--)
+7. String reverseStr = new StringBuffer(str).reverse().toString();
+ 	for (int i = 0; i < st.length(); i++) { 
+    if (reverseStr.startsWith(st.substring(i))) { // make palindrom string             
+         return st.substring(0, i) + reverseStr; }
+        }         return "?";
+8. while(str.indexOf("(") != -1){
+    start = str.lastIndexOf("(");
+    end = str.indexOf(")", start);
+str.replace(start, end + 1, new StringBuilder(str.substring(start+1, end)).reverse().toString());
+return address.substring(address.lastIndexOf("@") + 1) // email domain	
+9 framedPicture[0] = framedPicture[picture.length + 1] = framedPicture[1].replaceAll(".","*");
+10  Set<Character> chars = new HashSet<Character>();
+	char c = inputString.charAt(i);  if (chars.contains(c)) {        chars.remove(c);        }
+        else {   chars.add(c); return chars.size() <= 1 ? true : false;
+11  String[] splitString = inputString.split("[.]");
+      boolean isDigit(char symbol) { return Character.isDigit(symbol);} // given char is digit or not
+12  boolean variableName(String name) {return name.matches("[a-zA-Z_][a-zA-Z0-9_]*"); } //check variable name.
+    boolean MacAddress(String inputString) { // valid mac address.
+   return inputString.matches("^([0-9A-F][0-9A-F]-){5}[0-9A-F][0-9A-F]$");}  
+13    for(char c : name.toCharArray())
+      if(!Character.isLetterOrDigit(c) && c != '_') return false;
+     return Character.isDigit(name.charAt(0)) ? false : true;
+for (char c : inputString.toCharArray()) { if (Character.isDigit(c)) {return c;}}
+14. int distinctChar(String s)
+    {        return (int) s.chars().distinct().count();     }
+15  int [] c = new int[26]; // beautiful string
+        for (int i : s.getBytes()) c[i-'a'] ++;
+        for (int i = 1; i < 26; i ++)
+            if (c[i] > c[i-1]) return false;
+        return true;
+16   int max = Arrays.stream(votes).max().getAsInt(); // who has chance to win election.
+    return k == 0 ? Arrays.stream(votes).filter(x -> x == max).count() == 1 ? 1 : 0 
+                 : (int) Arrays.stream(votes).filter(x -> x + k > max).count();
+
+
+
+
+
+
+
+
+
+
+
+
+

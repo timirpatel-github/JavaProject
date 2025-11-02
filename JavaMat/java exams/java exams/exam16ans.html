@@ -1,0 +1,882 @@
+<html xmlns:textBook="http://www.danchisholm.net/textBook">
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Answers: Certified Java Programmer Mock Exam</title>
+<meta content="noindex" name="robots">
+<style>
+<!--
+#question {font-size: 125%;}
+pre  {font: Arial}
+#strong1 {font-weight: bold}
+#bold {font-weight: bold}
+#codeFragment {font-family: "Courier"}
+#keyWord {font-family: "Courier"}
+#identifier {font-family: "Courier"}
+#type {font-family: "Courier"}
+#literal {font-family: "Courier"}
+#reservedWord {font-family: "Courier"}
+#keyTerm {font-style: italic}
+#codeFragmentBlock {font-family: "Courier"}
+#commandLine {font-family: "Courier"}
+#codeBlock {font-family: "Courier"}
+#statement {font-family: "Courier"}
+#expression {font-family: "Courier"}
+#superScript {font-size: 65%}
+#subScript {font-size: 65%}
+#output {font-family: "Courier"}
+-->
+</style>
+</head>
+<body>
+<table width="100%" border="0" cellpadding="2" cellspacing="0">
+<tbody align="left">
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td title="Get your questions answered here"><b>Ask a Question</b></td>
+</tr>
+<tr>
+<td><a href="mailto:scjpexam2000@yahoo.com">Send an email to me.</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td title="Get your questions answered here"><b>Java Question and Answer Forums</b></td>
+</tr>
+<tr>
+<td align="left"><a title="Get your questions answered here" target="_blank" href="http://saloon.javaranch.com/">JavaRanch Big Moose Saloon</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Get your questions answered here" target="_blank" href="http://www.jchq.net/discus/">Marcus Green's Discussion Forum</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Get your questions answered here" target="_blank" href="http://developer.java.sun.com/developer/community/">java.sun.com Forums, Chat and User Groups</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td title="Useful reference material."><b>Other Resources</b></td>
+</tr>
+<tr>
+<td align="left"><a title="Look up the answer yourself here" target="_blank" href="http://java.sun.com/docs/books/jls/second_edition/html/j.title.doc.html">Java Language Specification</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Look up the answer yourself here" target="_blank" href="http://java.sun.com/docs/books/vmspec/2nd-edition/html/VMSpecTOC.doc.html">Java Virtual Machine Specification</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Look up JavaDocs here" target="_blank" href="http://java.sun.com/j2se/1.4/docs/api/">Java 2 Platform, Standard Edition, v 1.4.0 API Specification</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td><b>Tutorials</b></td>
+</tr>
+<tr>
+<td align="left"><a title="Sun's Java Language Tutorial" target="_blank" href="http://java.sun.com/docs/books/tutorial/java/index.html">Learning the Java Language</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Sun's Java Language Tutorial with an Operator Precedence Chart" target="_blank" href="http://java.sun.com/docs/books/tutorial/java/nutsandbolts/expressions.html">Operator Precedence Chart, Expressions, Statements, Blocks</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Assertions Tutorial" target="_blank" href="http://java.sun.com/j2se/1.4/docs/guide/lang/assert.html">Programming with Assertions</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+</tbody>
+</table>
+<table border="1" width="100%">
+<caption>Answers: Certified Java Programmer Mock Exam</caption>
+<thead>
+<tr>
+<th>No.</th><th colspan="2">Answer</th><th>Remark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">1</td><td align="center">e&nbsp;
+</td><td><span id="answertext">None of the above&nbsp;
+</span></td><td><span id="remark">
+Unicode 
+<span id="type">char</span>
+literals are declared using single quotes, but 
+none of the declarations here use single quotes. The 
+declaration of 
+<span id="codeFragment">char b</span>,
+is also problematic, because it contains more than one 
+<span id="type">char</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">2</td><td align="center">c&nbsp;
+d&nbsp;
+</td><td><span id="answertext">3&nbsp;
+</span><span id="answertext">4&nbsp;
+</span></td><td><span id="remark">
+Methods declared within an interface are implicitly
+<span id="keyWord">public</span>.
+If no access modifier is included in the method
+declaration; then, the declaration is implicitly
+<span id="keyWord">public</span>.
+An attempt to declare the method using a weaker access privilege,
+<span id="keyWord">private</span>
+or
+<span id="keyWord">protected</span>,
+results in a 
+compile-time error.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">3</td><td align="center">d&nbsp;
+</td><td><span id="answertext">Prints: <span id="output">ABAbAb</span>&nbsp;
+</span></td><td><span id="remark">
+Instances of type 
+<span id="type">String</span>
+are immutable. In method 
+<span id="identifier">m1</span>,
+the
+<span id="identifier">toUpperCase</span>
+method returns a new instance of type
+<span id="type">String</span>
+that contains the value
+<span id="literal">AB</span>,
+and a reference to the new instance is assigned to
+reference variable
+<span id="identifier">s1</span>.
+The new value, AB, is printed in method 
+<span id="identifier">m1</span>.
+
+In method 
+<span id="identifier">m2</span>,
+the
+<span id="identifier">toLowerCase</span>
+method returns a new instance of type
+<span id="type">String</span>
+that contains the value
+<span id="literal">ab</span>,
+but the
+<span id="type">String</span> 
+instance referenced by 
+<span id="identifier">s1</span>
+remains unchanged. The original value, Ab, is printed
+in method
+<span id="identifier">m2</span>.
+
+In the
+<span id="identifier">main</span>
+method, a copy of the reference value contained by
+the reference variable
+<span id="identifier">s1</span>
+is passed as an argument to methods
+<span id="identifier">m1</span>
+and
+<span id="identifier">m2</span>.
+Since
+<span id="type">String</span>
+instances are immutable, methods
+<span id="identifier">m1</span>
+and
+<span id="identifier">m2</span>
+can not change the original 
+<span id="type">String</span>
+instance that is declared in the
+<span id="identifier">main</span>
+method.
+
+Since references are passed by value, methods
+<span id="identifier">m1</span>
+and
+<span id="identifier">m2</span>
+can not change the reference variable
+declared in the
+<span id="identifier">main</span> 
+method.  Regardless of anything that happens in
+methods
+<span id="identifier">m1</span>
+and
+<span id="identifier">m2</span>,
+the reference variable
+<span id="identifier">s1</span>
+that is declared in the
+<span id="identifier">main</span> 
+method will continue to reference the original 
+<span id="type">String</span>
+instance that contains the value
+Ab.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">4</td><td align="center">e&nbsp;
+</td><td><span id="answertext">Compile-time error&nbsp;
+</span></td><td><span id="remark">
+The 
+<textBook:name>Math.random</textBook:name>
+method does not accept a seed value.
+If your application requires a seed, then use
+<textBook:name>java.util.Random</textBook:name>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">5</td><td align="center">g&nbsp;
+</td><td><span id="answertext">Prints: true,true,false&nbsp;
+</span></td><td><span id="remark">
+<span id="type">LinkedHashSet</span>
+does not implement the 
+<span id="type">List</span>
+interface.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">6</td><td align="center">b&nbsp;
+</td><td><span id="answertext">2&nbsp;
+</span></td><td><span id="remark">
+An array variable is declared by placing
+brackets after the identifier or after the
+type name.  A 
+compile-time error
+occurs at the line marked 2,
+because the brackets appearing before
+the identifier for array variable
+<span id="identifier">a4</span>
+are not associated with the type or the identifier.&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">7</td><td align="center">a&nbsp;
+</td><td><span id="answertext">1&nbsp;
+</span></td><td><span id="remark">
+Please note that this question asks which line
+does <span id="bold">NOT</span> result in a 
+compile-time error.
+The modifier, synchronized, is a method modifier, but is not a class
+modifier.  Any attempt to declare a synchronized class
+results in a 
+compile-time error.  
+Since the synchronized modifier specifies an implementation
+detail it makes no sense to use it with an
+abstract method that provides no implementation.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">8</td><td align="center">d&nbsp;
+</td><td><span id="answertext">Prints: 0,1,1&nbsp;
+</span></td><td><span id="remark">
+
+The 
+<span id="keyWord">try</span>
+block contains two statements.
+The first invokes method
+<span id="identifier">m1</span>,
+and the subsequent statement contains a post increment
+expression with the variable, 
+<span id="identifier">a</span>,
+as the operand.
+Method
+<span id="identifier">m1</span> 
+throws a 
+<span id="type">WhiteException</span>
+exception, so variable 
+<span id="identifier">a</span>
+is not incremented as control passes to the 
+<span id="keyWord">catch</span>
+block where
+<span id="identifier">b</span>
+is incremented.
+Although 
+<span id="identifier">Color.m1</span>
+declares a 
+<span id="type">ColorException</span>
+in the 
+<span id="keyWord">throws</span>
+clause, a subclass of 
+<span id="type">Color</span>
+is free to declare only a subclass of 
+<span id="type">ColorException</span>
+in the 
+<span id="keyWord">throws</span>
+clause of the overriding method.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">9</td><td align="center">f&nbsp;
+</td><td><span id="answertext">None of the above&nbsp;
+</span></td><td><span id="remark">
+All methods declared within an interface are implicitly
+<span id="keyWord">abstract</span>
+and 
+<span id="keyWord">public</span>.
+Although the
+<span id="keyWord">abstract</span>
+and
+<span id="keyWord">public </span>
+modifiers can legally be applied to a method
+declaration in an interface, the usage is redundant
+and is discouraged.
+An 
+<span id="keyWord">abstract</span>
+method can not also be
+declared 
+<span id="keyWord">private</span>,
+<span id="keyWord">static</span>, 
+<span id="keyWord">final</span>,
+<span id="keyWord">native</span>
+or
+<span id="keyWord">synchronized</span>;
+so the same
+restriction applies to methods declared
+within an interface. 
+<span id="keyWord">Transient</span> 
+and 
+<span id="keyWord">volatile</span>
+are not method modifiers.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">10</td><td align="center">d&nbsp;
+</td><td><span id="answertext">Prints: <span id="output">1212</span>&nbsp;
+</span></td><td><span id="remark">
+The reference variable 
+<span id="identifier">s3</span>
+is initialized with a reference to an instance of type
+<span id="type">String</span>
+containing the value 
+<span id="literal">"12"</span>.
+The expression
+<span id="expression">s1 += s2</span>
+is equivalent to the expression
+<span id="expression">s1 = s1 + s2</span>.
+Further simplification produces
+<span id="expression">s1 = "1" + "2" = "12"</span>.
+The expression
+<span id="expression">s3 += s1</span>
+is equivalent to the expression
+<span id="expression">s3 = "12" + "12" = "1212"</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">11</td><td align="center">d&nbsp;
+</td><td><span id="answertext">Prints: double,double,double&nbsp;
+</span></td><td><span id="remark">
+The
+<textBook:name>Math.sin</textBook:name>,
+<textBook:name>Math.cos</textBook:name>
+and 
+<textBook:name>Math.tan</textBook:name>
+methods return a value of type 
+<span id="type">double</span>.  
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">12</td><td align="center">h&nbsp;
+</td><td><span id="answertext">Prints: true,true,true&nbsp;
+</span></td><td><span id="remark">
+<span id="type">LinkedHashSet</span>
+is a subclass of 
+<span id="type">HashSet</span>; therefore,
+it is also a subclass of
+<span id="type">AbstractSet</span>,
+and it implements the
+<span id="type">Collection</span>
+interface.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">13</td><td align="center">a&nbsp;
+e&nbsp;
+</td><td><span id="answertext">-ea&nbsp;
+</span><span id="answertext">-enableassertions&nbsp;
+</span></td><td><span id="remark">
+Two command-line switches used to enable assertions
+in non-system classes are
+-ea and -enableassertions.  
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">14</td><td align="center">d&nbsp;
+</td><td><span id="answertext"><span id="codeFragment">char d = -1;</span>&nbsp;
+</span></td><td><span id="remark">
+The assignment of 
+<span id="literal">-1</span>
+to char 
+<span id="type">d</span> 
+generates a 
+compile-time error,
+because the primitive 
+<span id="type">char</span>
+type is unsigned. A negative 
+<span id="type">int</span>
+can not be assigned to a 
+<span id="type">char</span>
+without an explicit cast.  If the
+literal value
+<span id="literal">-1</span>
+were cast to type
+<span id="type">char</span>
+then the result
+would be \uffff.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">15</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Prints: A1B0A0B1A0B2&nbsp;
+</span></td><td><span id="remark">
+Class 
+<span id="type">A</span>
+is the enclosing class of the inner class 
+<span id="type">B</span>.
+An instance of class
+<span id="type">B</span> 
+must be associated with an enclosing
+instance of class
+<span id="type">A</span>.
+In a static context, instantiation of a named inner class
+requires the use of a qualified class instance
+creation expression of the form
+<span id="expression">Reference.new Identifier(ArgumentList</span><span id="subScript">opt</span><span id="expression">)</span>.
+The reference could be provided by
+a reference variable of the type of the enclosing class, or
+it could be provided by another class instance creation expression.
+If the enclosing class is not an inner class, then the
+enclosing class could be instantiated with an unqualified
+class instance creation expression such as the following,
+<span id="expression">new EnclosingClass()</span>.
+
+At line 1, the qualified class instance creation expression
+<span id="expression">new A().new B()</span>
+first creates a new instance of
+<span id="type">A</span>,
+then it creates an instance of
+<span id="type">B</span>.
+The new instance of
+<span id="type">A</span>
+is the second instance created; so the name is 
+<span id="literal">A1</span>.
+The new instance of
+<span id="type">B</span>
+is the first instance created; so the name is
+<span id="literal">B0</span>.
+
+
+At line 2, 
+a new instance of the named inner class
+<span id="type">B</span>
+is created using the 
+class instance creation expression 
+<span id="expression">new A.B()</span>.
+
+The fully qualified name of class
+<span id="type">B</span>
+is
+<span id="type">A.B</span>.
+Since the class instance creation expression 
+<span id="expression">new A.B()</span> 
+appears within a method that is a member of class
+<span id="type">A</span>,
+the use of the fully qualified name is unnecessary.
+Within method 
+<textBook:name>A.m2</textBook:name>,
+the class instance creation expression 
+<span id="expression">new A.B()</span>
+could be replaced by the expression
+<span id="expression">new B()</span>
+without changing the result.  Using either expression,
+a new instance of class
+<span id="type">B</span>
+is created without creating
+a new instance of class
+<span id="type">A</span>.
+Instead, the new instance of class
+<span id="type">B</span>
+is associated with the same 
+instance of class 
+<span id="type">A</span>
+on which the method 
+<span id="identifier">m2</span>
+has been invoked.
+It is the same instance of class
+<span id="type">A</span>
+that is referenced by the keyword
+<span id="keyWord">this</span>
+and the reference variable
+<span id="identifier">a1</span>.
+Since it was the first instance created, the name is
+<span id="literal">A0</span>.
+
+
+
+
+The new instance of
+<span id="type">B</span>
+is the second instance created; so the name is
+<span id="literal">B1</span>.
+
+
+At line 3, 
+a new instance of the named inner class
+<span id="type">B</span>
+is created using the unqualified
+class instance creation expression 
+<span id="expression">new B()</span>.
+
+The new instance of
+<span id="type">B</span>
+is the third instance created; so the name is
+<span id="literal">B2</span>.
+
+The new instance of the inner class is associated with the same 
+instance of the enclosing class on which the method 
+<span id="identifier">m3</span>
+has been invoked.
+It is the same instance that is referenced by the keyword
+<span id="keyWord">this</span>
+and the reference variable
+<span id="identifier">a1</span>.
+Since it was the first instance created,
+the name is
+<span id="literal">A0</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">16</td><td align="center">a&nbsp;
+</td><td><span id="answertext">
+<textBook:name>Thread.yield</textBook:name> method&nbsp;
+</span></td><td><span id="remark">
+The 
+<textBook:name>Thread.yield</textBook:name> 
+method may cause a thread to move into the
+Ready state, but that state transition is not
+guaranteed.
+The JLS states that the 
+<textBook:name>Thread.yield</textBook:name>
+method provides a hint to the thread scheduler,
+but the scheduler is free to interpret--or ignore--the hint
+as it sees fit.
+Nothing in the JLS suggests that the
+thread might move to the
+Not-Runnable state.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">17</td><td align="center">f&nbsp;
+</td><td><span id="answertext"><span id="type">HashMap</span>&nbsp;
+</span></td><td><span id="remark">
+The requirement to store key/value pairs is directly
+satisfied by a concrete implementation of the <span id="type">Map</span>
+interface. The <span id="type">List</span> and <span id="type">Set</span> interfaces recognize
+objects, but do not recognize keys and values. The
+requirement to allow null elements is not satisfied
+by a <span id="type">Hashtable</span>. <span id="type">TreeMap</span> and <span id="type">TreeSet</span> store elements
+in a sorted order based on the key.  The
+iteration order of <span id="type">LinkedHashMap</span>
+and <span id="type">LinkedHashSet</span> is not unspecified.  By default, the
+iteration order of <span id="type">LinkedHashMap</span> and <span id="type">LinkedHashSet</span>
+is based on the order in which elements were
+inserted.  Optionally, the iteration order of the
+<span id="type">LinkedHashMap</span> can be set to the order in which
+the elements were last accessed.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">18</td><td align="center">b&nbsp;
+d&nbsp;
+e&nbsp;
+</td><td><span id="answertext">If assertions are not enabled at run time it prints nothing.&nbsp;
+</span><span id="answertext">With assertions enabled it prints nothing.&nbsp;
+</span><span id="answertext">The assert statement is being used to check a class invariant--something that must be true about each instance of the class.&nbsp;
+</span></td><td><span id="remark">
+This question is an example of using assertions to check a 
+class invariant--something that must be true about
+each instance of the class.  Although a class invariant must
+be true before and after the execution of each public method,
+the invariant is typically only checked at the end of each 
+method and constructor.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">19</td><td align="center">f&nbsp;
+g&nbsp;
+</td><td><span id="answertext">Compile-time error at line 3&nbsp;
+</span><span id="answertext">Compile-time error at line 4&nbsp;
+</span></td><td><span id="remark">
+Class 
+<span id="type">A</span>
+is the enclosing class of the inner class 
+<span id="type">B</span>.
+An instance of class
+<span id="type">B</span> 
+must be associated with an enclosing
+instance of class
+<span id="type">A</span>.
+In a static context, instantiation of a named inner class requires the use of a
+qualified class instance
+creation expression of the form
+<span id="expression">Reference.new Identifier(ArgumentList</span><span id="subScript">opt</span><span id="expression">)</span>.
+The reference could be provided by
+a reference variable of the type of the enclosing class, or
+it could be provided by another class instance creation expression.
+If the enclosing class is not an inner class, then the
+enclosing class could be instantiated with an unqualified
+class instance creation expression such as the following,
+<span id="expression">new EnclosingClass()</span>.
+
+The qualified class instance creation expression
+<span id="expression">new A().new B()</span>
+first creates a new instance of
+<span id="type">A</span>,
+then it creates an instance of
+<span id="type">B</span>.
+The qualified class instance creation expression
+<span id="expression">this.new B()</span>
+generates a compile-time error, because the
+keyword 
+<span id="keyWord">this</span>
+can not be used within a static method.
+Since methods 
+<span id="identifier">m1</span>,
+<span id="identifier">m2</span>
+and 
+<span id="identifier">m3</span>
+are static methods,
+an instance of the named inner class
+<span id="type">B</span>
+can not be created inside any of the three methods using an 
+unqualified class instance creation expression of the form 
+<span id="expression">new ClassType(ArgumentList</span><span id="subScript">opt</span><span id="expression">)</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">20</td><td align="center">e&nbsp;
+</td><td><span id="answertext">None of the above&nbsp;
+</span></td><td><span id="remark">
+A dead thread can not be restarted.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">21</td><td align="center">h&nbsp;
+</td><td><span id="answertext"><span id="type">Hashtable</span>&nbsp;
+</span></td><td><span id="remark">
+The requirement to store key/value pairs is directly
+satisfied by a 
+<span id="type">Hashtable</span> or any 
+concrete implementation of the 
+<span id="type">Map</span>
+interface. The
+<span id="type">List</span> 
+and 
+<span id="type">Set</span> interfaces recognize
+objects, but do not recognize keys and values. The
+requirement to NOT allow null elements is satisfied by 
+<span id="type">Hashtable</span>,
+but not by 
+<span id="type">HashMap</span>
+or any of the 
+other 
+<span id="type">Collection</span>
+implementations that were introduced
+with Java 1.2 and later. 
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">22</td><td align="center">f&nbsp;
+</td><td><span id="answertext">Compile-time error&nbsp;
+</span></td><td><span id="remark">
+A 
+<span id="keyWord">throw</span>
+statement is the first statement in the outer
+<span id="keyWord">try</span>
+block.  A 
+<span id="keyWord">throw</span>
+statement appearing in a
+<span id="keyWord">try</span>
+block causes control to pass out of the block.
+Consequently, statements can not be reached if they
+appear in the block after the 
+<span id="keyWord">throw</span>
+statement.
+
+The 
+<span id="keyWord">switch</span>
+statement that appears after the
+<span id="keyWord">throw</span>
+statement is unreachable and results in a 
+compile-time error.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">23</td><td align="center">b&nbsp;
+</td><td><span id="answertext">Prints: 012&nbsp;
+</span></td><td><span id="remark">
+This trick
+question has a while-loop nested inside of a
+do-loop. 
+For each iteration, the values of 
+<span id="identifier">i</span>,
+<span id="identifier">j</span>
+and
+<span id="identifier">k</span>
+are as follows: 
+<span id="output">(1,0,0)(2,0,1)(3,0,2)</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">24</td><td align="center">b&nbsp;
+</td><td><span id="answertext">Prints: B,SuperB,A,SuperA&nbsp;
+</span></td><td><span id="remark">
+The expression 
+<span id="expression">A.this.s1</span>
+is an example of a
+<span id="keyTerm">qualified this</span>
+expression.
+It accesses the variable
+<span id="identifier">s1</span>
+declared in class 
+<span id="type">A</span>.
+The expression 
+<span id="expression">A.super.s1</span>
+is equivalent to 
+<span id="expression">((SuperA)A.this).s1</span>.
+It accesses the variable
+<span id="identifier">s1</span>
+declared in class 
+<span id="type">SuperA</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">25</td><td align="center">d&nbsp;
+</td><td><span id="answertext">Prints: 012345&nbsp;
+</span></td><td><span id="remark">
+This trick
+question has a do-loop nested inside of a
+while-loop. 
+For each iteration, the values of 
+<span id="identifier">i</span>
+and
+<span id="identifier">j</span>
+are as follows: 
+<span id="output">(1,0)(1,1)(1,2)(1,3)(2,4)(3,5)</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">26</td><td align="center">b&nbsp;
+</td><td><span id="answertext">Prints: FFT&nbsp;
+</span></td><td><span id="remark">
+
+The expression used to assign variable
+<span id="identifier">b1</span>
+is equivalent to the expression used to
+assign variable 
+<span id="identifier">b2</span>.
+The results demonstrate that the conditional operator (?:)
+groups from right-to-left.
+
+
+
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">27</td><td align="center">b&nbsp;
+</td><td><span id="answertext">Prints: DDDD&nbsp;
+</span></td><td><span id="remark">
+
+The instance method that is
+invoked depends on the run-time type of the object--not the 
+compile-time type of the reference.
+
+
+In each case, the method 
+<span id="identifier">m1</span>
+is invoked on an object of type
+<span id="type">D</span>;
+so the implementation of
+<span id="identifier">m1</span> 
+in type 
+<span id="type">D</span>
+is selected each time.
+
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">28</td><td align="center">g&nbsp;
+</td><td><span id="answertext">None of the above&nbsp;
+</span></td><td><span id="remark">
+
+Prints 31,0.
+The expression
+<span id="codeFragment">(-1 &amp; 0x1f)</span>
+is equal to
+<span id="codeFragment">(0xffffffff &amp; 0x1f)</span>,
+and both are equal to the hex value
+<span id="literal">0x1f</span>
+or decimal 
+<span id="literal">31</span>.
+The expression
+<span id="codeFragment">(8 &lt;&lt; -1)</span>
+is equivalent to
+<span id="codeFragment">(8 &lt;&lt; 0xffffffff)</span>.
+If the left hand operand of a shift expression is of type
+<span id="type">int</span>,
+then the right hand operand is implicitly masked with the value
+<span id="literal">0x1f</span>. 
+In other words, 
+the expression
+<span id="codeFragment">(8 &lt;&lt; -1)</span>
+is equivalent to 
+<span id="codeFragment">(8 &lt;&lt; (-1 &amp; 0x1f))</span>.
+By replacing 
+<span id="literal">-1</span>
+with the hexadecimal representation we have
+<span id="codeFragment">(8 &lt;&lt; (0xffffffff &amp; 0x1f))</span>.
+By evaluating the right hand operand we have
+<span id="codeFragment">(8 &lt;&lt; 31)</span>.
+When 8 is shifted 31 bits to the left,
+the result is zero since the only non-zero bit is lost as it is
+shifted beyond the most significant bit of the
+<span id="type">int</span>
+data type.
+
+&nbsp;
+</span></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<center>
+<font size="-1"><em>
+    Copyright &copy; 2002-2003, Dan Chisholm<br>
+    All rights reserved.
+  </em></font>
+</center>
+</body>
+</html>
+<!-- text below generated by server. PLEASE REMOVE --><!-- Counter/Statistics data collection code --><script language="JavaScript" src="http://hostingprod.com/js_source/geov2.js"></script><script language="javascript">geovisit();</script><noscript><img src="http://visit.webhosting.yahoo.com/visit.gif?us1085419949" alt="setstats" border="0" width="1" height="1"></noscript>
+<IMG SRC="http://geo.yahoo.com/serv?s=76001404&t=1085419949" ALT=1 WIDTH=1 HEIGHT=1>

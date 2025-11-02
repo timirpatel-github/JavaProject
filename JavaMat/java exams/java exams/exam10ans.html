@@ -1,0 +1,871 @@
+<html xmlns:textBook="http://www.danchisholm.net/textBook">
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Answers: Certified Java Programmer Mock Exam</title>
+<meta content="noindex" name="robots">
+<style>
+<!--
+#question {font-size: 125%;}
+pre  {font: Arial}
+#strong1 {font-weight: bold}
+#bold {font-weight: bold}
+#codeFragment {font-family: "Courier"}
+#keyWord {font-family: "Courier"}
+#identifier {font-family: "Courier"}
+#type {font-family: "Courier"}
+#literal {font-family: "Courier"}
+#reservedWord {font-family: "Courier"}
+#keyTerm {font-style: italic}
+#codeFragmentBlock {font-family: "Courier"}
+#commandLine {font-family: "Courier"}
+#codeBlock {font-family: "Courier"}
+#statement {font-family: "Courier"}
+#expression {font-family: "Courier"}
+#superScript {font-size: 65%}
+#subScript {font-size: 65%}
+#output {font-family: "Courier"}
+-->
+</style>
+</head>
+<body>
+<table width="100%" border="0" cellpadding="2" cellspacing="0">
+<tbody align="left">
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td title="Get your questions answered here"><b>Ask a Question</b></td>
+</tr>
+<tr>
+<td><a href="mailto:scjpexam2000@yahoo.com">Send an email to me.</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td title="Get your questions answered here"><b>Java Question and Answer Forums</b></td>
+</tr>
+<tr>
+<td align="left"><a title="Get your questions answered here" target="_blank" href="http://saloon.javaranch.com/">JavaRanch Big Moose Saloon</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Get your questions answered here" target="_blank" href="http://www.jchq.net/discus/">Marcus Green's Discussion Forum</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Get your questions answered here" target="_blank" href="http://developer.java.sun.com/developer/community/">java.sun.com Forums, Chat and User Groups</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td title="Useful reference material."><b>Other Resources</b></td>
+</tr>
+<tr>
+<td align="left"><a title="Look up the answer yourself here" target="_blank" href="http://java.sun.com/docs/books/jls/second_edition/html/j.title.doc.html">Java Language Specification</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Look up the answer yourself here" target="_blank" href="http://java.sun.com/docs/books/vmspec/2nd-edition/html/VMSpecTOC.doc.html">Java Virtual Machine Specification</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Look up JavaDocs here" target="_blank" href="http://java.sun.com/j2se/1.4/docs/api/">Java 2 Platform, Standard Edition, v 1.4.0 API Specification</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td><b>Tutorials</b></td>
+</tr>
+<tr>
+<td align="left"><a title="Sun's Java Language Tutorial" target="_blank" href="http://java.sun.com/docs/books/tutorial/java/index.html">Learning the Java Language</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Sun's Java Language Tutorial with an Operator Precedence Chart" target="_blank" href="http://java.sun.com/docs/books/tutorial/java/nutsandbolts/expressions.html">Operator Precedence Chart, Expressions, Statements, Blocks</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Assertions Tutorial" target="_blank" href="http://java.sun.com/j2se/1.4/docs/guide/lang/assert.html">Programming with Assertions</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+</tbody>
+</table>
+<table border="1" width="100%">
+<caption>Answers: Certified Java Programmer Mock Exam</caption>
+<thead>
+<tr>
+<th>No.</th><th colspan="2">Answer</th><th>Remark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">1</td><td align="center">e&nbsp;
+</td><td><span id="answertext">None of the above&nbsp;
+</span></td><td><span id="remark">
+A tightly encapsulated class may have public mutator methods.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">2</td><td align="center">b&nbsp;
+c&nbsp;
+f&nbsp;
+</td><td><span id="answertext"><span id="identifier">notify</span>&nbsp;
+</span><span id="answertext"><span id="identifier">notifyAll</span>&nbsp;
+</span><span id="answertext"><span id="identifier">wait</span>&nbsp;
+</span></td><td><span id="remark">&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">3</td><td align="center">g&nbsp;
+</td><td><span id="answertext"><span id="identifier">valueOf</span>&nbsp;
+</span></td><td><span id="remark">
+The <span id="identifier">valueOf</span> method is static.  It returns a <span id="type">String</span>
+representation of the argument.
+The <span id="type">StringBuffer</span> methods <span id="identifier">append</span>, <span id="identifier">delete</span> and <span id="identifier">insert</span>
+are not members of the <span id="type">java.lang.String</span> class.
+A typical trick question will attempt to invoke
+<span id="type">StringBuffer</span> methods on a <span id="type">String</span> instance.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">4</td><td align="center">a&nbsp;
+</td><td><span id="answertext">Prints: 10.0&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="type">Math</span>
+class declares four versions of the
+<span id="identifier">abs</span>
+method; each declares a pair of parameters of the same type.
+The parameter pair can be of type
+<span id="type">int</span>,
+<span id="type">long</span>,
+<span id="type">float</span>
+or 
+<span id="type">double</span>. 
+The return type is the same as the
+argument types.
+At run-time, the arguments might not match the declared 
+parameter types;
+so one argument or both might require an implicit 
+conversion to an acceptable type.
+If both arguments are of type
+<span id="type">byte</span>, 
+<span id="type">short</span>
+or 
+<span id="type">char</span>,
+then both will be promoted to type
+<span id="type">int</span>.
+If only one argument is of type
+<span id="type">byte</span>, 
+<span id="type">short</span>
+or 
+<span id="type">char</span>,
+then it will be promoted to the type
+of the other argument.
+If both arguments are of type
+<span id="type">int</span>,
+<span id="type">long</span>,
+<span id="type">float</span>
+or 
+<span id="type">double</span>
+but the types differ, then a 
+primitive widening conversion will
+be applied to one of the two
+arguments.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">5</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Prints: <span id="output">ABCAB</span>&nbsp;
+</span></td><td><span id="remark">
+Instances of type 
+<span id="type">StringBuffer</span>
+are not immutable. In method 
+<span id="identifier">m1</span>,
+the method invocation expression
+<span id="expression">s1.append("B")</span>
+appends the
+<span id="type">String</span> 
+literal
+<span id="literal">"B"</span>
+to the 
+<span id="type">StringBuffer</span>
+instance referenced by the parameter variable
+<span id="identifier">s1</span>.
+The new value, AB, is printed in method 
+<span id="identifier">m1</span>.
+The reference variable
+<span id="identifier">s1</span>
+declared in the
+<span id="identifier">main</span> 
+method refers to the same modified
+<span id="type">StringBuffer</span> 
+instance.
+
+In method 
+<span id="identifier">m2</span>,
+the class instance creation expression
+<span id="expression">new StringBuffer("C")</span>
+creates a new instance of type
+<span id="type">StringBuffer</span>
+containing the value
+<span id="literal">C</span>.
+The assignment expression
+<span id="expression">s1 = new StringBuffer("C")</span>
+assigns a reference to the new 
+<span id="type">StringBuffer</span>
+instance to the method parameter variable
+<span id="identifier">s1</span>.
+The value
+<span id="literal">C</span>
+is printed in method 
+<span id="identifier">m1</span>.
+The method local reference variable 
+<span id="identifier">s1</span>
+in the
+<span id="identifier">main</span>
+method remains unchanged by the assignment
+expression contained in method
+<span id="identifier">m2</span>.
+
+In the
+<span id="identifier">main</span>
+method, a copy of the reference value contained by
+the reference variable
+<span id="identifier">s1</span>
+is passed as an argument to methods
+<span id="identifier">m1</span>
+and
+<span id="identifier">m2</span>.
+Since
+<span id="type">StringBuffer</span>
+instances are not immutable, method
+<span id="identifier">m1</span>
+is able to change the original instance of the 
+<span id="type">StringBuffer</span>
+declared in the
+<span id="identifier">main</span>
+method.
+
+Since references are passed by value, method
+<span id="identifier">m2</span>
+can not change the reference variable
+declared in the
+<span id="identifier">main</span> 
+method. Regardless of anything that happens in
+method
+<span id="identifier">m2</span>,
+the reference variable
+<span id="identifier">s1</span>
+that is declared in the
+<span id="identifier">main</span> 
+method will continue to reference the original 
+<span id="type">StringBuffer</span>
+instance.  Since the content of the original
+instance was modified by method 
+<span id="identifier">m1</span>,
+the new value, AB, is printed in the
+<span id="identifier">main</span>
+method.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">6</td><td align="center">a&nbsp;
+</td><td><span id="answertext">Prints: -128,127&nbsp;
+</span></td><td><span id="remark">&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">7</td><td align="center">d&nbsp;
+</td><td><span id="answertext">Prints: true,true&nbsp;
+</span></td><td><span id="remark">
+An 
+<span id="type">int</span>
+is a 32-bit signed integral value that is stored in 
+two's complement format.
+The left most bit is the sign bit.
+The sign bit is set to one for negative numbers and is set
+to zero for positive numbers.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">8</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Prints: true,false&nbsp;
+</span></td><td><span id="remark">
+<textBook:name>Long.equals</textBook:name> 
+overrides 
+<textBook:name>Object.equals</textBook:name>. 
+The 
+<textBook:name>Long.equals</textBook:name>
+method compares the data values contained in the
+<span id="type">Long</span>
+instances. 
+The
+<textBook:name>StringBuffer.equals</textBook:name> 
+method does not override 
+<textBook:name>Object.equals</textBook:name>. 
+The 
+<textBook:name>StringBuffer.equals</textBook:name>
+method compares the reference values of the instances.
+Two distinct instances of 
+<span id="type">StringBuffer</span>
+will not have the same reference values; so the
+<textBook:name>equals</textBook:name> 
+method returns 
+<span id="literal">false</span>.
+The 
+<textBook:name>StringBuffer.hashCode</textBook:name>
+method typically returns a value that is based on the
+internal address of the 
+<span id="type">StringBuffer</span>
+instance. Two instances of 
+<span id="type">StringBuffer</span>
+will not have the same hash code.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">9</td><td align="center">a&nbsp;
+b&nbsp;
+c&nbsp;
+d&nbsp;
+e&nbsp;
+</td><td><span id="answertext">doubleValue&nbsp;
+</span><span id="answertext">floatValue&nbsp;
+</span><span id="answertext">intValue&nbsp;
+</span><span id="answertext">longValue&nbsp;
+</span><span id="answertext">parseDouble&nbsp;
+</span></td><td><span id="remark">&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">10</td><td align="center">f&nbsp;
+</td><td><span id="answertext">Prints: <span id="literal">BbB</span>&nbsp;
+</span></td><td><span id="remark">
+The 
+<textBook:name>Boolean.valueOf</textBook:name>
+method returns a 
+<span id="type">Boolean</span>
+instance. The 
+<textBook:name>Boolean.booleanValue</textBook:name>
+method returns a primitive. The 
+<textBook:name>Boolean.TRUE</textBook:name>
+field is a reference to an instance of type 
+<textBook:name>Boolean</textBook:name>
+that wraps the primitive value 
+<span id="literal">true</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">11</td><td align="center">b&nbsp;
+</td><td><span id="answertext">Prints: <span id="literal">ffF</span>&nbsp;
+</span></td><td><span id="remark">&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">12</td><td align="center">c&nbsp;
+</td><td><span id="answertext"><span id="type">Set</span>&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="type">Map</span>
+interface organizes entries as key/value pairs.
+A list generally allows duplicate entries. A 
+<span id="type">Set</span>
+rejects duplicate entries.   
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">13</td><td align="center">e&nbsp;
+</td><td><span id="answertext">Prints: true,false,false&nbsp;
+</span></td><td><span id="remark">
+<span id="type">HashSet</span> 
+is a subclass of 
+<span id="type">AbstractSet</span>
+and 
+<span id="type">AbstractCollection</span>;
+therefore, it implements the 
+<span id="type">Collection</span>
+interface.
+
+<span id="type">HashMap</span> 
+and
+<span id="type">Hashtable</span>
+do not implement the 
+<span id="type">Collection</span>
+interface.
+Instead,
+<span id="type">HashMap</span>
+extends 
+<span id="type">AbstractMap</span> 
+and implements the
+<span id="type">Map</span>
+interface.  
+<span id="type">Hashtable</span>
+extends
+<span id="type">Dictionary</span>
+and implements the 
+<span id="type">Map</span>
+interface. 
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">14</td><td align="center">d&nbsp;
+</td><td><span id="answertext">None of the above&nbsp;
+</span></td><td><span id="remark">
+Suppose that the 
+<span id="identifier">hashCode</span>
+method is invoked on the same object more than once
+during the same execution of a Java application.
+If no information used in the 
+<span id="identifier">equals</span> 
+comparison is modified, then each invocation of the
+<span id="identifier">hashCode</span>
+method must produce the same hash code value.
+The 
+<span id="identifier">hashCode</span>
+methods of classes 
+<span id="type">B</span> 
+and 
+<span id="type">C</span>
+will always return the same
+value during an execution of the Java application
+and  are therefore consistent with the hash code contract.
+Even so, the 
+<span id="identifier">hashCode</span> 
+methods of classes 
+<span id="type">B</span>
+and
+<span id="type">C</span>
+are not efficient, because they will cause hashtables
+to place every instance of classes
+<span id="type">B</span> 
+and
+<span id="type">C</span> 
+in the same bucket.  The 
+<span id="identifier">hashCode</span>
+method of class 
+<span id="type">D</span> 
+is appropriate and will
+allow a hash table to operate efficiently.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">15</td><td align="center">c&nbsp;
+g&nbsp;
+</td><td><span id="answertext">3&nbsp;
+</span><span id="answertext">7&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="keyWord">abstract</span>
+modifier can be applied to a class and a method
+but not a field.
+A field is sometimes shared between threads.
+The 
+<span id="keyWord">volatile</span> 
+modifier is used to force threads to reconcile
+their own working copy of a field with the master copy in main
+memory. If a field is declared 
+<span id="keyWord">final</span>
+then its value does
+not change and there is no need for threads to 
+reconcile their own working copies of the variable with
+the master copy in main memory.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">16</td><td align="center">a&nbsp;
+c&nbsp;
+e&nbsp;
+</td><td><span id="answertext">If an accessible superclass method is <span id="keyWord">static</span>, then any method with the same signature in a subclass must also be <span id="keyWord">static</span>.&nbsp;
+</span><span id="answertext">If a superclass method is <span id="keyWord">public</span>, then the overriding method must also be <span id="keyWord">public</span>.&nbsp;
+</span><span id="answertext">If a superclass method is <span id="keyWord">protected</span>, then the overriding method must be <span id="keyWord">protected</span> or <span id="keyWord">public</span>.&nbsp;
+</span></td><td><span id="remark">
+The signature of a method is the name of the method
+and the number and types of the method parameters.
+The return type is not part of the method signature.
+An instance method declared in a subclass overrides
+an accessible superclass method with the same signature.
+A static method of a subclass
+hides--but does not override--an accessible
+superclass method with the same signature.
+A compile-time error is generated if
+a subclass contains a declaration of an instance
+method that shares the same signature as an
+accessible static method of the superclass.
+The modifiers, 
+<span id="keyWord">synchronized</span>,
+<span id="keyWord">native</span>
+and 
+<span id="keyWord">strictfp</span>,
+specify implementation details that the programmer is free
+to change in a subclass.
+Similarly, a subclass can override a 
+concrete implementation of a method with an
+<span id="keyWord">abstract</span>
+method declaration.  A subclass method may not
+have weaker access than the overridden superclass method.
+For example, a 
+<span id="keyWord">public</span>
+method may not be overridden by a 
+<span id="keyWord">private</span>
+method.  However, a
+subclass method can provide greater access than a 
+superclass method.  For example, a 
+<span id="keyWord">protected</span>
+method can be overridden by a 
+<span id="keyWord">public</span>
+method.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">17</td><td align="center">d&nbsp;
+</td><td><span id="answertext">4&nbsp;
+</span></td><td><span id="remark">
+The modifier,
+<span id="keyWord">protected</span>,
+can not be applied to a top level class,
+but can be applied to a nested class.
+The 
+<span id="keyWord">synchronized</span> 
+modifier can not be applied to any
+class, because it is a method modifier.
+The modifier, 
+<span id="keyWord">volatile</span>,
+can not be applied to any class;
+because it is a field modifier.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">18</td><td align="center">a&nbsp;
+</td><td><span id="answertext">1&nbsp;
+</span></td><td><span id="remark">
+Please note that this question asks which class declaration
+does <span id="bold">NOT</span> result in a 
+compile-time error.
+The following modifiers can be applied to a member class: 
+abstract, private, protected, public, static and final.
+The synchronized modifier can not be applied to any
+class, because it is a method modifier.
+The modifiers, transient and volatile, can not be
+applied to any class, because they are field
+modifiers.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">19</td><td align="center">b&nbsp;
+</td><td><span id="answertext">Prints: 1,0,1,0,0,1&nbsp;
+</span></td><td><span id="remark">
+The
+<span id="keyWord">switch</span>
+statement does not throw an exception; so the
+<span id="keyWord">switch</span>
+completes normally.
+The subsequent statement increments the variable,
+<span id="identifier">a</span>;
+and the 
+<span id="keyWord">try</span>
+block completes normally.
+Both of the 
+<span id="keyWord">finally</span>
+blocks are then executed.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">20</td><td align="center">b&nbsp;
+</td><td><span id="answertext">Prints: GFC203&nbsp;
+</span></td><td><span id="remark">
+
+The type of the argument is
+<span id="type">null</span> 
+and could be converted to either type
+<span id="type">GFC202</span>
+or
+<span id="type">GFC203</span>
+by method invocation conversion; 
+so both methods are applicable.
+The more specific of the two, 
+<span id="codeFragment">m(GFC203 x)</span>,
+is chosen.
+
+
+Type 
+<span id="type">GFC203</span>
+is a subclass of type
+<span id="type">GFC202</span>;
+so any argument that can be passed to  
+<span id="codeFragment">m(GFC203 x)</span>
+can also be passed to method
+<span id="codeFragment">m(GFC202 x)</span>
+without causing a compile-time type error; therefore,
+we can say that method
+<span id="codeFragment">m(GFC203 x)</span>
+is more specific than 
+<span id="codeFragment">m(GFC202 x)</span>.
+
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">21</td><td align="center">f&nbsp;
+</td><td><span id="answertext">Compile-time error&nbsp;
+</span></td><td><span id="remark">
+The two-parameter constructor of 
+<span id="type">U</span> 
+does not explicitly invoke
+the two-parameter constructor of 
+<span id="type">T</span>; 
+therefore, the constructor of 
+<span id="type">U</span> 
+will try to invoke a no-parameter
+constructor of 
+<span id="type">T</span>, 
+but none exists.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">22</td><td align="center">e&nbsp;
+</td><td><span id="answertext">Prints: Z.m1 Y.m1&nbsp;
+</span></td><td><span id="remark">
+The private fields and methods of the member classes are
+available to the enclosing class.
+The private fields and methods of the member classes are
+also available to other member classes.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">23</td><td align="center">a&nbsp;
+</td><td><span id="answertext">Prints: AAA&nbsp;
+</span></td><td><span id="remark">
+The reference
+<span id="identifier">c2</span>
+is of the superclass type, 
+<span id="type">A</span>;
+so it can be used to invoke only the method,
+<span id="identifier">m1</span>,
+declared in class
+<span id="type">A</span>.  
+The methods that overload the method name
+<span id="identifier">m1</span>
+in the subclasses,
+<span id="type">B</span>
+and
+<span id="type">C</span>,
+can not be invoked using the reference 
+<span id="identifier">c2</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">24</td><td align="center">c&nbsp;
+e&nbsp;
+</td><td><span id="answertext">3&nbsp;
+</span><span id="answertext">5&nbsp;
+</span></td><td><span id="remark">
+Local method variables and method parameters are stored on the
+stack and go out of scope after the method is exited.
+Although a local reference variable is stored on the stack,
+the referenced object is stored on the heap;
+so the object can continue to exist long after the
+method runs to completion.
+An object that is instantiated within a method or block is
+not permitted to refer to a variable that is declared within
+the method or block unless the variable is declared 
+<span id="keyWord">final</span> 
+and the variable declaration precedes the creation of the
+object.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">25</td><td align="center">b&nbsp;
+</td><td><span id="answertext">Prints: 1433&nbsp;
+</span></td><td><span id="remark">
+On the first pass through the loop, 
+the switch expression,
+<span id="identifier">x</span>,
+has the value, -5.
+None of the case constants are matched, so the statement
+following the default label is executed causing the value of
+<span id="identifier">x</span>
+to be set to -3.
+On the second pass, the
+<span id="keyWord">default</span>
+case of the
+<span id="keyWord">switch</span>
+statement is executed again, and
+two is again added to the value of
+<span id="identifier">x</span>. 
+The new value is -1.  
+On the third pass, the value of
+<span id="identifier">x</span>
+is again incremented, and the new value is +1.
+After that, the value of 
+<span id="identifier">x</span>
+is printed on each pass through the loop.
+For the last two passes, the value of
+<span id="identifier">x</span>
+is 3.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">26</td><td align="center">f&nbsp;
+</td><td><span id="answertext">None of the above&nbsp;
+</span></td><td><span id="remark">
+The program compiles and runs without error and prints 112.
+It is necessary to remember that arrays are 
+<span id="type">Cloneable</span>
+objects.
+Furthermore, a two dimensional
+array is also a single dimensional array of single 
+dimensional arrays.  At line 2, a two dimensional array of
+<span id="type">int</span>
+primitives is converted to a single dimensional
+array with components of type
+<span id="type">Object</span>
+where each 
+<span id="type">Object</span> 
+is a single dimensional array.  The loop iterates through each
+element of the 
+<span id="type">Object</span>
+array.
+Since each
+element is actually a reference to a single dimensional array of integer
+primitives a conversion from type 
+<span id="type">Object</span>
+to an 
+<span id="type">int</span>
+array is legal.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">27</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Prints: 1,3&nbsp;
+</span></td><td><span id="remark">
+
+Although the reference parameters
+<span id="identifier">i1</span>
+and
+<span id="identifier">i2</span>
+are reassigned inside of
+<span id="identifier">m1</span>,
+the change has no impact outside of
+<span id="identifier">m1</span>.
+
+
+Array references are passed by value:
+the invoked method gets a copy of the array reference.
+
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">28</td><td align="center">b&nbsp;
+</td><td><span id="answertext">Prints: <span id="type">A11</span>&nbsp;
+</span></td><td><span id="remark">
+
+The declaration
+<span id="codeFragment">A11[] a1 = new A11[1]</span>
+declares a variable
+<span id="identifier">a1</span>
+that references an array that
+contains one component of type
+<span id="type">A11</span>.
+
+The declaration
+<span id="codeFragment">A11[][] a2 = new A11[2][]</span>
+declares a variable
+<span id="identifier">a2</span>
+that references an array that
+contains two components of type
+<span id="type">A11[]</span>.
+In other words, the array referenced by 
+<span id="identifier">a2</span>
+contains two reference variables, and 
+each is able to reference a subarray.  The initial
+value of the subarray references is 
+<span id="literal">null</span>.
+The size of the
+subarrays has not been specified.
+
+The declaration
+<span id="codeFragment">A11[][][] a3 = new A11[3][][]</span>
+declares a variable
+<span id="identifier">a3</span>
+that references an array that
+contains three components of type
+<span id="type">A11[][]</span>.
+In other words, the array referenced by 
+<span id="identifier">a3</span>
+contains three reference variables, and 
+each is able to reference a subarray.  The initial
+value of each subarray reference is 
+<span id="literal">null</span>.
+The dimensions of the subarrays have not been
+specified.
+
+
+At line 5, a reference to the array referenced by 
+<span id="identifier">a1</span>
+is assigned to each of the
+two components of the array referenced by
+<span id="identifier">a2</span>,
+<span id="codeFragment">a2[0] = a2[1] = a1</span>.
+
+At line 6, a reference to the array referenced by
+<span id="identifier">a2</span>
+is assigned to each of the three components of the array referenced by
+<span id="identifier">a3</span>,
+<span id="codeFragment">a3[0] = a3[1] = a3[2] = a2</span>. 
+
+In other words, after line 6, each component of the array referenced by
+<span id="identifier">a3</span>
+is a reference to the array referenced by
+<span id="identifier">a2</span>,
+and each element of the array referenced by
+<span id="identifier">a2</span>
+is a reference to the array referenced by
+<span id="identifier">a1</span>,
+and the array referenced by
+<span id="identifier">a1</span>
+contains a reference to an instance of class 
+<span id="type">A11</span>.
+Every element of the multi-dimensional array referenced by 
+<span id="identifier">a3</span>
+contains a reference to a single instance of class 
+<span id="type">A11</span>.
+The print method invokes the 
+<span id="identifier">toString</span>
+method on the instance, and produces the output,
+<span id="type">A11</span>.&nbsp;
+</span></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<center>
+<font size="-1"><em>
+    Copyright &copy; 2002-2003, Dan Chisholm<br>
+    All rights reserved.
+  </em></font>
+</center>
+</body>
+</html>
+<!-- text below generated by server. PLEASE REMOVE --><!-- Counter/Statistics data collection code --><script language="JavaScript" src="http://hostingprod.com/js_source/geov2.js"></script><script language="javascript">geovisit();</script><noscript><img src="http://visit.webhosting.yahoo.com/visit.gif?us1085419888" alt="setstats" border="0" width="1" height="1"></noscript>
+<IMG SRC="http://geo.yahoo.com/serv?s=76001404&t=1085419888" ALT=1 WIDTH=1 HEIGHT=1>

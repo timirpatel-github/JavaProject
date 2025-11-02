@@ -1,0 +1,1176 @@
+<html xmlns:textBook="http://www.danchisholm.net/textBook">
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Certified Java Programmer Mock Exam</title>
+<meta content="noindex" name="robots">
+<style media="screen" type="text/css">
+<!--
+#question {font-size: 125%;}
+pre  {font: Arial}
+#strong1 {font-weight: bold}
+#bold {font-weight: bold}
+#codeFragment {font-family: "Courier"}
+#keyWord {font-family: "Courier"}
+#identifier {font-family: "Courier"}
+#type {font-family: "Courier"}
+#literal {font-family: "Courier"}
+#reservedWord {font-family: "Courier"}
+#keyTerm {font-style: italic}
+#codeFragmentBlock {font-family: "Courier"}
+#commandLine {font-family: "Courier"}
+#codeBlock {font-family: "Courier"}
+#statement {font-family: "Courier"}
+#expression {font-family: "Courier"}
+#superScript {font-size: 65%}
+#subScript {font-size: 65%}
+#output {font-family: "Courier"}
+-->
+</style>
+</head>
+<body>
+<h1 align="center">
+Certified Java Programmer Mock Exam
+</h1>
+<hr>
+<h2>Question 1</h2>
+<pre>
+interface F {abstract void main(String[] args);}      // 1
+interface G {synchronized void main(String[] args);}  // 2
+interface H {final void main(String[] args);}         // 3
+interface I {native void main(String[] args);}        // 4 
+</pre>
+<p id="question">
+Which interface declaration does not generate a
+compile-time error?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>1</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>2</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>3</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>4</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 2</h2>
+<pre>
+class SRC122 {
+  static String m1(int i) {return "I";}
+  static String m1(long i) {return "L";}
+  static String m1(float i) {return "F";}
+  static String m1(double i) {return "D";}
+  public static void main (String[] args) {
+    System.out.print(m1(Math.abs(1.0f)) + m1(Math.abs(1.0)));
+    System.out.print(m1(Math.round(1.0f)) + m1(Math.round(1.0)));
+}}
+</pre>
+<p id="question">
+What is the result of attempting to compile and run the program?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>Prints: IIII</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>Prints: LLLL</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>Prints: FFFF</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>Prints: DDDD</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>Prints: FDFD</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>Prints: ILIL</td>
+</tr>
+<tr valign="top">
+<td>g.&nbsp;</td><td>Prints: FDIL</td>
+</tr>
+<tr valign="top">
+<td>h.&nbsp;</td><td>Prints: ILFD</td>
+</tr>
+<tr valign="top">
+<td>i.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 3</h2>
+<pre>
+class JMM122 {
+  public static void main (String[] args) {
+    for (int i = 0; i &lt; 4; i++) {
+      switch (i) {
+        case 0: System.out.print("A");
+        case 1: System.out.print("B");
+        case 2: System.out.print("C");
+}}}}
+</pre>
+<p id="question">
+What is the result of attempting to compile and run the program?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>Prints: ABC</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>Prints: ABCC</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>Prints: CBA</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>Prints: ABCBCC</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>Run-time error</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>Compile-time error</td>
+</tr>
+<tr valign="top">
+<td>g.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 4</h2>
+<pre>
+
+interface A {String s1 = "A"; String m1();}
+interface B implements A {String s1 = "B"; String m1();}
+class C implements B {
+  public String m1() {return s1;}
+  public static void main(String[] args) {
+    A a = new C();
+    System.out.print(a.m1());
+}}
+</pre>
+<p id="question">
+What is the result of attempting to compile and run the
+program?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>Prints: A</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>Prints: B</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>Compile-time error</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>Run-time error</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 5</h2>
+<p id="question">
+Which of the following methods of the 
+java.lang.Math class accepts an argument of type
+<span id="type">float</span> or <span id="type">double</span>, but has a return type of type
+<span id="type">int</span> or <span id="type">long</span> respectively.
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td><span id="identifier">abs</span></td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td><span id="identifier">ceil</span></td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td><span id="identifier">floor</span></td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td><span id="identifier">max</span></td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td><span id="identifier">min</span></td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td><span id="identifier">random</span></td>
+</tr>
+<tr valign="top">
+<td>g.&nbsp;</td><td><span id="identifier">round</span></td>
+</tr>
+<tr valign="top">
+<td>h.&nbsp;</td><td><span id="identifier">sin</span></td>
+</tr>
+<tr valign="top">
+<td>i.&nbsp;</td><td><span id="identifier">cos</span></td>
+</tr>
+<tr valign="top">
+<td>j.&nbsp;</td><td><span id="identifier">tan</span></td>
+</tr>
+<tr valign="top">
+<td>k.&nbsp;</td><td><span id="identifier">sqrt</span></td>
+</tr>
+<tr valign="top">
+<td>l.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 6</h2>
+<pre>
+class JMM123 {
+  public static void main (String args[]) {
+    int i = 0, j = 0, k = 0;
+label1:
+    for (int h = 0; h &lt; 6; h++) {
+label2:
+      do { i++; k = h + i + j;
+        switch (k) {
+          default: break label1;
+          case 1: continue label2;
+          case 2: break;
+          case 3: break label2;
+          case 4: continue label2;
+          case 5: continue label1;
+        }
+      } while (++j&lt;5);
+    }
+    System.out.println(h + "," + i + "," + j);
+}}
+</pre>
+<p id="question">
+What is the result of attempting to compile and run the program?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>Prints: 0,1,0</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>Prints: 0,2,1</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>Prints: 1,3,1</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>Prints: 2,4,1</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>Run-time error</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>Compile-time error</td>
+</tr>
+<tr valign="top">
+<td>g.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 7</h2>
+<pre>
+interface A {int i = 1; int m1();}
+interface B extends A {int i = 10; int m1();}
+class C implements B {
+  public int m1() {return ++i;}
+  public static void main(String[] args) {
+    System.out.print(new C().m1());
+}}
+</pre>
+<p id="question">
+What is the result of attempting to compile and run the
+program?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>Prints: 2</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>Prints: 11</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>Compile-time error</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>Run-time error</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 8</h2>
+<p id="question">
+Which of the following methods of the 
+java.lang.Math class declares a
+non-primitive argument type?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td><span id="identifier">abs</span></td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td><span id="identifier">ceil</span></td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td><span id="identifier">floor</span></td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td><span id="identifier">max</span></td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td><span id="identifier">min</span></td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td><span id="identifier">random</span></td>
+</tr>
+<tr valign="top">
+<td>g.&nbsp;</td><td><span id="identifier">round</span></td>
+</tr>
+<tr valign="top">
+<td>h.&nbsp;</td><td><span id="identifier">sin</span></td>
+</tr>
+<tr valign="top">
+<td>i.&nbsp;</td><td><span id="identifier">cos</span></td>
+</tr>
+<tr valign="top">
+<td>j.&nbsp;</td><td><span id="identifier">tan</span></td>
+</tr>
+<tr valign="top">
+<td>k.&nbsp;</td><td><span id="identifier">sqrt</span></td>
+</tr>
+<tr valign="top">
+<td>l.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 9</h2>
+<p id="question">
+Which of the following are true statements?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>The <span id="type">Enumeration</span> interface was introduced with the collections framework with Java 1.2.</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>The <span id="type">Enumeration</span> interface declares only two methods: <span id="identifier">hasMoreElements</span> and <span id="identifier">nextElement</span>.</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>The <span id="type">Iterator</span> interface extends the <span id="type">Enumeration</span> interface.</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>The <span id="type">Iterator</span> interface declares a total of three methods.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 10</h2>
+<pre>
+class A extends Thread {
+  private int i;
+  public void run() {i = 1;}
+  public static void main(String[] args) {
+    A a = new A();
+    a.start();
+    System.out.print(a.i);
+}}
+</pre>
+<p id="question">
+
+What are the possible results of attempting to
+compile and run the program?
+
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>Prints nothing</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>Prints: 0</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>Prints: 1</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>Prints: 01</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>Prints: 10</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>Compile-time error</td>
+</tr>
+<tr valign="top">
+<td>g.&nbsp;</td><td>Run-time error</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 11</h2>
+<p id="question">
+Which of the following methods of the 
+java.lang.Math class declares a
+non-primitive return type?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td><span id="identifier">abs</span></td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td><span id="identifier">ceil</span></td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td><span id="identifier">floor</span></td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td><span id="identifier">max</span></td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td><span id="identifier">min</span></td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td><span id="identifier">random</span></td>
+</tr>
+<tr valign="top">
+<td>g.&nbsp;</td><td><span id="identifier">round</span></td>
+</tr>
+<tr valign="top">
+<td>h.&nbsp;</td><td><span id="identifier">sin</span></td>
+</tr>
+<tr valign="top">
+<td>i.&nbsp;</td><td><span id="identifier">cos</span></td>
+</tr>
+<tr valign="top">
+<td>j.&nbsp;</td><td><span id="identifier">tan</span></td>
+</tr>
+<tr valign="top">
+<td>k.&nbsp;</td><td><span id="identifier">sqrt</span></td>
+</tr>
+<tr valign="top">
+<td>l.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 12</h2>
+<p id="question">
+Which of the following is a true statement?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>The <span id="type">Iterator</span> interface declares only two methods: <span id="identifier">hasMoreElements</span> and <span id="identifier">nextElement</span>.</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>The <span id="type">ListIterator</span> interface extends both the List and <span id="type">Iterator</span> interfaces.</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>The <span id="type">ListIterator</span> interface was introduced with Java 1.2 to replace the older <span id="type">Iterator</span> interface that was released with Java 1.0.</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>The <span id="type">ListIterator</span> interface declares only three methods: <span id="identifier">hasNext</span>, <span id="identifier">next</span> and <span id="identifier">remove</span>.</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>None of the above.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 13</h2>
+<pre>
+class A extends Thread {
+  private int i;
+  public void run() {i = 1;}
+  public static void main(String[] args) {
+    A a = new A();
+    a.run();
+    System.out.print(a.i);
+}}
+</pre>
+<p id="question">
+What is the result of attempting to compile and run the program?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>Prints nothing</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>Prints: 0</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>Prints: 1</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>Prints: 01</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>Prints: 10</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>Compile-time error</td>
+</tr>
+<tr valign="top">
+<td>g.&nbsp;</td><td>Run-time error</td>
+</tr>
+<tr valign="top">
+<td>h.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 14</h2>
+<p id="question">
+Which of the following statements is true in terms of the
+<textBook:name>java.lang.Math.round</textBook:name> method?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>The returned value is of a floating-point primitive type.</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>The returned value is always of type <span id="type">int</span>.</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>The returned value is always of type <span id="type">long</span>.</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>The returned value is of type <span id="type">long</span> only if the argument is of type <span id="type">long</span>.</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>The returned value is of type <span id="type">long</span> only if the argument is of type <span id="type">double</span>.</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 15</h2>
+<pre>
+class A extends Thread {
+  public void run() {
+    try {sleep(10000);} catch (InterruptedException ie){}
+  }
+  public static void main(String[] args) {
+    A a1 = new A();
+    long startTime = System.currentTimeMillis();
+    a1.start();
+    System.out.print(System.currentTimeMillis() - startTime);
+}}
+</pre>
+<p id="question">
+
+What are the possible results of attempting to
+compile and run the program?
+
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>Prints a number greater than or equal to 0</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>The number printed must always be greater than 10000</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>This program will run for at least ten seconds</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>Compile-time error</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>Run-time error</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 16</h2>
+<p id="question">
+Which of the following classes would provide the
+most efficient implementation of a First In First Out
+queue?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td><span id="type">ArrayList</span></td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td><span id="type">LinkedHashMap</span></td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td><span id="type">LinkedHashSet</span></td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td><span id="type">LinkedList</span></td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td><span id="type">HashMap</span></td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td><span id="type">HashSet</span></td>
+</tr>
+<tr valign="top">
+<td>g.&nbsp;</td><td><span id="type">Hashtable</span></td>
+</tr>
+<tr valign="top">
+<td>h.&nbsp;</td><td><span id="type">TreeMap</span></td>
+</tr>
+<tr valign="top">
+<td>i.&nbsp;</td><td><span id="type">TreeSet</span></td>
+</tr>
+<tr valign="top">
+<td>j.&nbsp;</td><td><span id="type">Vector</span></td>
+</tr>
+<tr valign="top">
+<td>k.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 17</h2>
+<p id="question">
+In addition to implementing the 
+<span id="type">List</span>
+interface, which
+of the following also provides methods to get, add and
+remove elements from the head and tail of the list 
+without specifying an index?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td><span id="type">Collection</span></td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td><span id="type">ArrayList</span></td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td><span id="type">LinkedList</span></td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td><span id="type">List</span></td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td><span id="type">Vector</span></td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 18</h2>
+<p id="question">
+Which of the following is a true statement?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>All implementations of the <span id="type">List</span> interface provide fast random access.</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>A <span id="type">LinkedList</span> provides faster random access than an <span id="type">ArrayList</span>.</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>The <span id="type">LinkedList</span> implements the <span id="type">RandomAccess</span> interface.</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>Each collection that implements the <span id="type">List</span> interface must also implement the <span id="type">RandomAccess</span> interface.</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>The <span id="type">RandomAccess</span> interface declares methods that use of an index argument to access elements of the <span id="type">List</span>.</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>The <span id="type">RandomAccess</span> interface declares the <span id="identifier">next</span> and <span id="identifier">hasNext</span> methods.</td>
+</tr>
+<tr valign="top">
+<td>g.&nbsp;</td><td>None of the above.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 19</h2>
+<pre>
+class JMM124 {
+  public static void main(String args[]) {
+    int k;
+    for (int i=0, j=0; i&lt;2; i++,j++) {System.out.print(i);}     // 1
+    for (int i=0, k=0; i&lt;2; i++,k++) {System.out.print(i);}     // 2
+    for (int i=0, int j=0; i&lt;2; i++,j++) {System.out.print(i);} // 3
+}}
+</pre>
+<p id="question">
+What is the result of attempting to compile and run the program?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>Prints: 012345</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>Prints: 010101</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>Compile-time error at line 1</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>Compile-time error at line 2</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>Compile-time error at line 3</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>Run-time error</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 20</h2>
+<pre>
+
+interface I10 {
+  String name = "I10"; String s10 = "I10.s10";
+}
+interface I20 {
+  String name = "I20"; String s20 = "I20.s20";
+}
+class C10 implements I10, I20 {            // 1
+  public static void main(String[] args) {
+    System.out.print(s10+",");             // 2
+    System.out.print(s20+",");             // 3
+    System.out.print(name);                // 4
+}}
+</pre>
+<p id="question">
+What is the result of attempting to compile and run the program?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>Prints: I10.s10,I20.s20,I10</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>Prints: I10.s10,I20.s20,I20</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>Prints: I10.s10,I20.s20,</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>Prints: I10.s10,I20.s20,null</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>Compile-time error at line 1</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>Compile-time error at line 2</td>
+</tr>
+<tr valign="top">
+<td>g.&nbsp;</td><td>Compile-time error at line 3</td>
+</tr>
+<tr valign="top">
+<td>h.&nbsp;</td><td>Compile-time error at line 4</td>
+</tr>
+<tr valign="top">
+<td>i.&nbsp;</td><td>Run-time error</td>
+</tr>
+<tr valign="top">
+<td>j.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 21</h2>
+<pre>
+class JMM125 {
+  static int i;
+  public static void main(String args[]) {
+    for (i=1; i&lt;3; i++) {System.out.print(i);}     // 1
+    for (int i=1; i&lt;3; i++) {System.out.print(i);} // 2
+    int i;                                         // 3
+    for (i=0; i&lt;2; i++) {System.out.print(i);}     // 4
+    System.out.print(JMM125.i);
+}}
+</pre>
+<p id="question">
+What is the result of attempting to compile and run the program?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>Prints: 1212010</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>Prints: 1212013</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>Compile-time error at line 1</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>Compile-time error at line 2</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>Compile-time error at line 4</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>Run-time error</td>
+</tr>
+<tr valign="top">
+<td>g.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 22</h2>
+<pre>
+
+interface I10 {
+  String name = "I10"; String s10 = "I10.s10";
+}
+interface I20 {
+  String name = "I20"; String s20 = "I20.s20";
+}
+class C20 implements I10, I20 {         // 1
+  public static void main(String[] args) {
+    System.out.print(I10.s10+",");      // 2
+    System.out.print(I20.s20+",");      // 3
+    System.out.print(I20.name);         // 4
+}}
+</pre>
+<p id="question">
+What is the result of attempting to compile and run the program?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>Prints: I10.s10,I20.s20,I10</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>Prints: I10.s10,I20.s20,I20</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>Prints: I10.s10,I20.s20,</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>Prints: I10.s10,I20.s20,null</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>Compile-time error at line 1</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>Compile-time error at line 2</td>
+</tr>
+<tr valign="top">
+<td>g.&nbsp;</td><td>Compile-time error at line 3</td>
+</tr>
+<tr valign="top">
+<td>h.&nbsp;</td><td>Compile-time error at line 4</td>
+</tr>
+<tr valign="top">
+<td>i.&nbsp;</td><td>Run-time error</td>
+</tr>
+<tr valign="top">
+<td>j.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 23</h2>
+<p id="question">
+Which of the following is not a true statement?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>The <span id="type">Iterator</span> interface declares only three methods: <span id="identifier">hasNext</span>, <span id="identifier">next</span> and <span id="identifier">remove</span>.</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>The <span id="type">ListIterator</span> interface extends both the <span id="type">List</span> and <span id="type">Iterator</span> interfaces.</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>The <span id="type">ListIterator</span> interface provides forward and backward iteration capabilities.</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>The <span id="type">ListIterator</span> interface provides the ability to modify the <span id="type">List</span> during iteration.</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>The <span id="type">ListIterator</span> interface provides the ability to determine its position in the <span id="type">List</span>.</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>None of the above.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 24</h2>
+<pre>
+class JMM126 {
+  static int i;
+  public static void main(String args[]) {
+    for (i=1; i&lt;3; i++)     {System.out.print(i);} // 1
+    for (int i=1; i&lt;3; i++) {System.out.print(i);} // 2
+    int i;                                         // 3
+    for (int i=0; i&lt;2; i++) {System.out.print(i);} // 4
+    System.out.print(JMM126.i);
+}}
+</pre>
+<p id="question">
+What is the result of attempting to compile and run the program?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>Prints: 1212010</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>Prints: 1212013</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>Compile-time error at line 1</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>Compile-time error at line 2</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>Compile-time error at line 4</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>Run-time error</td>
+</tr>
+<tr valign="top">
+<td>g.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 25</h2>
+<pre>
+class JMM121 {
+  public static void main (String args[]) {
+    int h = 0, i = 0, j = 0, k = 0;
+label1:
+    for (;;) { h++;
+label2:
+      do { i++; k = h + i + j;
+        switch (k) {
+          default: break label1;
+          case 1: continue label1;
+          case 2: break;
+          case 3: break label2;
+          case 4: continue label2;
+          case 5: continue label1;
+        }
+      } while (++j &lt; 5);
+    }
+    System.out.println(h + "," + i + "," + j);
+}}
+</pre>
+<p id="question">
+What is the result of attempting to compile and run the program?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>Prints: 1,2,3</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>Prints: 1,3,2</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>Prints: 2,2,2</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>Prints: 2,4,1</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>Prints: 2,4,2</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>Run-time error</td>
+</tr>
+<tr valign="top">
+<td>g.&nbsp;</td><td>Compile-time error</td>
+</tr>
+<tr valign="top">
+<td>h.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 26</h2>
+<pre>
+class A extends Thread {
+  public void run() {
+    System.out.print("A");
+  }
+}
+class B {
+  public static void main (String[] args) {
+    A a = new A();
+    a.start();
+    a.start();  // 1
+  }
+}
+</pre>
+<p id="question">
+What is the result of attempting to compile and run the program?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>The program compiles and runs without error</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>The second attempt to start thread <span id="identifier">t1</span> is successful</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>The second attempt to start thread <span id="identifier">t1</span> is ignored</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>Compile-time error at marker 1</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>An <span id="type">IllegalThreadStateException</span> is thrown at run-time</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 27</h2>
+<pre>
+class A extends Thread {
+  public void run() {System.out.print("A");}
+}
+class B {
+  public static void main (String[] args) {
+    A a = new A();
+    a.start();
+    try {
+      a.join();
+    } catch (InterruptedException ie) {
+      ie.printStackTrace();
+    }
+    a.start();  // 1
+}}
+</pre>
+<p id="question">
+What is the result of attempting to compile and run the program?
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>The program compiles and runs without error</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>The second attempt to start thread <span id="identifier">t1</span> is successful</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>The second attempt to start thread <span id="identifier">t1</span> is ignored</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>Compile-time error at marker 1</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>An <span id="type">IllegalThreadStateException</span> is thrown at run-time</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>None of the above</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Question 28</h2>
+<pre>
+class A extends Thread {
+  private static B b = new B();
+  private String s1;
+  public void run() {System.out.print(b.m1(s1));}
+  A(String threadName, String s1) {
+    super(threadName);
+    this.s1 = s1;
+  }
+  public static void main (String[] args) {
+    A a = new A("T1","A"), b = new A("T2","B");
+    a.start(); b.start();
+}}
+class B {
+  private String s1;
+  public synchronized String m1(String s) {
+    s1 = s;
+    try {Thread.sleep(1);} catch (InterruptedException ie) {}
+    return "["+Thread.currentThread().getName()+","+s1+"]";
+}}
+</pre>
+<p id="question">
+
+What are the possible results of attempting to
+compile and run the program?
+
+</p>
+<table border="0">
+<tbody>
+<tr valign="top">
+<td>a.&nbsp;</td><td>Prints nothing</td>
+</tr>
+<tr valign="top">
+<td>b.&nbsp;</td><td>Prints: [T1,A][T2,B]</td>
+</tr>
+<tr valign="top">
+<td>c.&nbsp;</td><td>Prints: [T1,B][T2,B]</td>
+</tr>
+<tr valign="top">
+<td>d.&nbsp;</td><td>Prints: [T2,B][T1,A]</td>
+</tr>
+<tr valign="top">
+<td>e.&nbsp;</td><td>Prints: [T2,A][T1,A]</td>
+</tr>
+<tr valign="top">
+<td>f.&nbsp;</td><td>Compile-time error</td>
+</tr>
+<tr valign="top">
+<td>g.&nbsp;</td><td>Run-time error</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<header></header>
+<hr>
+<center>
+<font size="-1"><em>
+    Copyright &copy; 2002-2003, Dan Chisholm<br>
+    All rights reserved.
+  </em></font>
+</center>
+</body>
+</html>
+<!-- text below generated by server. PLEASE REMOVE --><!-- Counter/Statistics data collection code --><script language="JavaScript" src="http://hostingprod.com/js_source/geov2.js"></script><script language="javascript">geovisit();</script><noscript><img src="http://visit.webhosting.yahoo.com/visit.gif?us1085419981" alt="setstats" border="0" width="1" height="1"></noscript>
+<IMG SRC="http://geo.yahoo.com/serv?s=76001404&t=1085419981" ALT=1 WIDTH=1 HEIGHT=1>

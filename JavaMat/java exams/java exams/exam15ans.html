@@ -1,0 +1,878 @@
+<html xmlns:textBook="http://www.danchisholm.net/textBook">
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Answers: Certified Java Programmer Mock Exam</title>
+<meta content="noindex" name="robots">
+<style>
+<!--
+#question {font-size: 125%;}
+pre  {font: Arial}
+#strong1 {font-weight: bold}
+#bold {font-weight: bold}
+#codeFragment {font-family: "Courier"}
+#keyWord {font-family: "Courier"}
+#identifier {font-family: "Courier"}
+#type {font-family: "Courier"}
+#literal {font-family: "Courier"}
+#reservedWord {font-family: "Courier"}
+#keyTerm {font-style: italic}
+#codeFragmentBlock {font-family: "Courier"}
+#commandLine {font-family: "Courier"}
+#codeBlock {font-family: "Courier"}
+#statement {font-family: "Courier"}
+#expression {font-family: "Courier"}
+#superScript {font-size: 65%}
+#subScript {font-size: 65%}
+#output {font-family: "Courier"}
+-->
+</style>
+</head>
+<body>
+<table width="100%" border="0" cellpadding="2" cellspacing="0">
+<tbody align="left">
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td title="Get your questions answered here"><b>Ask a Question</b></td>
+</tr>
+<tr>
+<td><a href="mailto:scjpexam2000@yahoo.com">Send an email to me.</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td title="Get your questions answered here"><b>Java Question and Answer Forums</b></td>
+</tr>
+<tr>
+<td align="left"><a title="Get your questions answered here" target="_blank" href="http://saloon.javaranch.com/">JavaRanch Big Moose Saloon</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Get your questions answered here" target="_blank" href="http://www.jchq.net/discus/">Marcus Green's Discussion Forum</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Get your questions answered here" target="_blank" href="http://developer.java.sun.com/developer/community/">java.sun.com Forums, Chat and User Groups</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td title="Useful reference material."><b>Other Resources</b></td>
+</tr>
+<tr>
+<td align="left"><a title="Look up the answer yourself here" target="_blank" href="http://java.sun.com/docs/books/jls/second_edition/html/j.title.doc.html">Java Language Specification</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Look up the answer yourself here" target="_blank" href="http://java.sun.com/docs/books/vmspec/2nd-edition/html/VMSpecTOC.doc.html">Java Virtual Machine Specification</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Look up JavaDocs here" target="_blank" href="http://java.sun.com/j2se/1.4/docs/api/">Java 2 Platform, Standard Edition, v 1.4.0 API Specification</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td><b>Tutorials</b></td>
+</tr>
+<tr>
+<td align="left"><a title="Sun's Java Language Tutorial" target="_blank" href="http://java.sun.com/docs/books/tutorial/java/index.html">Learning the Java Language</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Sun's Java Language Tutorial with an Operator Precedence Chart" target="_blank" href="http://java.sun.com/docs/books/tutorial/java/nutsandbolts/expressions.html">Operator Precedence Chart, Expressions, Statements, Blocks</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Assertions Tutorial" target="_blank" href="http://java.sun.com/j2se/1.4/docs/guide/lang/assert.html">Programming with Assertions</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+</tbody>
+</table>
+<table border="1" width="100%">
+<caption>Answers: Certified Java Programmer Mock Exam</caption>
+<thead>
+<tr>
+<th>No.</th><th colspan="2">Answer</th><th>Remark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">1</td><td align="center">f&nbsp;
+</td><td><span id="answertext">Prints: fffffffe,ffffffff,7fffffff&nbsp;
+</span></td><td><span id="remark">
+If the left-hand operand of a shift operator,
+<span id="codeFragment">&lt;&lt;, &gt;&gt; and &gt;&gt;&gt;</span>,
+is of type
+<span id="type">int</span>,
+then the shift distance is always within the range of 0 to 31, inclusive;
+and is specified by the least significant 5 bits of the right hand
+operand.  Similarly, if the left-hand operand of a shift operator
+is of type
+<span id="type">long</span>,
+then the shift distance is always within the range of 0 to 63, inclusive;
+and is specified by the least significant 6 bits of the right hand
+operand.
+
+The left shift operator, &lt;&lt;, shifts each bit
+of the left operand to the left a distance specified by
+the shift distance. 
+A number of bits that is equal to the shift distance are shifted
+out of the left-most bit position and are lost.  A number of bits 
+that is equal to the shift distance are shifted in at the
+right.
+
+The signed right shift operator, &gt;&gt;, shifts each bit
+of the left operand to the right a distance specified by
+the shift distance. 
+A number of bits that is equal to the shift distance are shifted
+out of the right-most bit position and are lost.  
+A number of bits that is equal to the shift distance are
+shifted in at the left. The value of each bit that is shifted
+in at the left is equal to the value of the sign bit.
+The signed right shift operator maintains the
+sign of the left operand.
+
+The unsigned right shift operator, &gt;&gt;&gt;,
+is similar to the signed right shift operator except for
+the fact that each bit shifted in at the left is zero.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">2</td><td align="center">e&nbsp;
+</td><td><span id="answertext">None of the above&nbsp;
+</span></td><td><span id="remark">
+<span id="type">String</span>
+literals are declared using double quotes, but all
+of the declarations here use single quotes.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">3</td><td align="center">b&nbsp;
+</td><td><span id="answertext">Prints: false,true&nbsp;
+</span></td><td><span id="remark">
+<textBook:name>Integer.equals</textBook:name> 
+overrides 
+<textBook:name>Object.equals</textBook:name>. 
+The 
+<textBook:name>Integer.equals</textBook:name>
+method compares the data values contained in the
+<span id="type">Integer</span>
+instances. 
+The
+<textBook:name>StringBuffer.equals</textBook:name> 
+method does not override 
+<textBook:name>Object.equals</textBook:name>. 
+The 
+<textBook:name>StringBuffer.equals</textBook:name>
+method compares the reference values of the instances.
+Two distinct instances of 
+<span id="type">StringBuffer</span>
+will not have the same reference values; so the
+<textBook:name>equals</textBook:name> 
+method will return 
+<span id="literal">false</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">4</td><td align="center">e&nbsp;
+</td><td><span id="answertext"><span id="type">SortedMap</span>&nbsp;
+</span></td><td><span id="remark">
+The <span id="type">List</span> and <span id="type">Set</span> interfaces do not support key/value
+pairs. A list generally allows duplicate entries.
+A <span id="type">Set</span> rejects duplicate entries. A <span id="type">Map</span> organizes
+the entries as key/value pairs. The <span id="type">SortedMap</span> is
+similar to a <span id="type">Map</span> except that the ordering of the
+elements is determined by a <span id="type">Comparator</span> or the
+<span id="type">Comparable</span> interface.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">5</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Prints: false,true,false&nbsp;
+</span></td><td><span id="remark">
+<span id="type">LinkedHashMap</span> 
+does not implement the
+<span id="type">Collection</span> 
+interface or the 
+<span id="type">List</span> 
+interface.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">6</td><td align="center">e&nbsp;
+</td><td><span id="answertext">Prints: 2,5,9&nbsp;
+</span></td><td><span id="remark">
+The line marked 1 declares three array variables, 
+<span id="identifier">a2</span>,
+<span id="identifier">a3</span> 
+and 
+<span id="identifier">a4</span>, 
+and each references an array with components of type
+<span id="type">int</span>.
+The line marked 2 declares an array variable,
+<span id="identifier">a1</span>,
+where each component is initialized with a reference
+to one of the previously created arrays.
+The array access expression,
+<span id="codeFragment">a1[0][1]</span>,
+is evaluated as follows:
+<span id="codeFragment">a1[0][1] = a1[first subarray][second component] = 2</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">7</td><td align="center">b&nbsp;
+</td><td><span id="answertext">2&nbsp;
+</span></td><td><span id="remark">
+An abstract method has no implementation, and is not useful
+until an extending class implements the method.  Private
+methods are not inherited and can not be overridden.
+If an abstract method is declared private, then it
+can not be implemented in a subclass.
+Although a method may not be both private and abstract,
+a nested class can be; because another nested
+class can extend the abstract class and implement
+any abstract methods.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">8</td><td align="center">e&nbsp;
+</td><td><span id="answertext">Prints: 0,0,1,0,1&nbsp;
+</span></td><td><span id="remark">
+The first 
+<span id="keyWord">catch</span>
+block is able to catch a 
+<span id="type">Level3Exception</span>
+or any subclass of 
+<span id="type">Level3Exception</span>.
+The second
+<span id="keyWord">catch</span>
+block is able to catch a 
+<span id="type">Level2Exception</span>
+or any subclass of 
+<span id="type">Level2Exception</span>.
+The
+<span id="keyWord">switch</span> 
+statement throws a 
+<span id="type">Level2Exception</span>.
+The 
+<span id="keyWord">try</span> 
+block completes abruptly as control passes
+to the second
+<span id="keyWord">catch</span> 
+block where 
+<span id="identifier">c</span>
+is incremented.
+The 
+<span id="keyWord">finally</span> 
+block is also executed, so
+<span id="identifier">f</span>
+is incremented.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">9</td><td align="center">e&nbsp;
+</td><td><span id="answertext">5&nbsp;
+</span></td><td><span id="remark">
+All field declarations within an interface are
+implicitly 
+<span id="keyWord">public</span>,
+<span id="keyWord">static</span>
+and 
+<span id="keyWord">final</span>.
+Use of these
+modifiers is redundant but legal.  No other
+modifiers can be applied to a field 
+declaration within an interface.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">10</td><td align="center">b&nbsp;
+</td><td><span id="answertext">2&nbsp;
+</span></td><td><span id="remark">
+The reference 
+<span id="identifier">a1</span>
+is set to 
+<span id="literal">null</span>.
+<span id="codeFragment">String b1</span>
+generates a compile-time error, because 
+<span id="type">String</span>
+literals must be enclosed by double quotes.
+<span id="codeFragment">String c1</span>
+is the word null.
+<span id="codeFragment">String d1</span>
+is a single quote followed by the word null followed by another
+single quote. 
+<span id="type">String</span>
+literals are covered in section 3.10.5 of the JLS.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">11</td><td align="center">a&nbsp;
+</td><td><span id="answertext">Prints: main,B.m1&nbsp;
+</span></td><td><span id="remark">
+
+Suppose a superclass method is not private and is accessible
+to code in a subclass.
+If the superclass method is declared 
+<span id="keyWord">static</span>, 
+then any subclass method sharing the same signature
+must also be declared
+<span id="keyWord">static</span>.
+Similarly, if the superclass method is not declared 
+<span id="keyWord">static</span>, 
+then any  subclass method
+sharing the same signature must not
+be declared 
+<span id="keyWord">static</span>.
+
+The rules governing method overloading are different.
+If a superclass method is declared 
+<span id="keyWord">static</span>,
+then any subclass method
+that overloads the superclass method
+is free to be declared 
+<span id="keyWord">static</span>
+or 
+non-static.  Similarly, if a method is
+declared non-static, then any overloading method is free to be
+declared 
+<span id="keyWord">static</span>
+or non-static.
+
+
+Method 
+<span id="identifier">B.m1()</span>
+shares the same signature as the non-static superclass method 
+<span id="identifier">A.m1()</span>,
+so 
+<span id="identifier">B.m1()</span>
+must also be non-static.
+The method 
+<span id="identifier">B.m1(String s)</span> 
+overloads the method name
+<span id="identifier">m1</span>,
+but does not share the same signature with any superclass method;
+therefore,
+<span id="identifier">B.m1(String s)</span>
+can be declared
+<span id="keyWord">static</span> 
+even though the other methods of the same name are non-static.
+
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">12</td><td align="center">d&nbsp;
+</td><td><span id="answertext">Prints: <span id="output">AZA</span>&nbsp;
+</span></td><td><span id="remark">
+Instances of type 
+<span id="type">String</span>
+are immutable. In method 
+<span id="identifier">m1</span>,
+the
+<span id="identifier">replace</span>
+method returns a new instance of type
+<span id="type">String</span>
+that contains the value
+<span id="literal">Y</span>,
+but the
+<span id="type">String</span> 
+instance referenced by 
+<span id="identifier">s1</span>
+remains unchanged. The original value, A, is printed
+in method
+<span id="identifier">m1</span>.
+
+In method 
+<span id="identifier">m2</span>,
+the
+<span id="identifier">replace</span>
+method returns a new instance of type
+<span id="type">String</span>
+that contains the value
+<span id="literal">Z</span>,
+and a reference to the new instance is assigned to
+reference variable
+<span id="identifier">s1</span>.
+The new value, Z, is printed in method 
+<span id="identifier">m2</span>.
+
+In the
+<span id="identifier">main</span>
+method, a copy of the reference value contained by
+the reference variable
+<span id="identifier">s1</span>
+is passed as an argument to methods
+<span id="identifier">m1</span>
+and
+<span id="identifier">m2</span>.
+Since
+<span id="type">String</span>
+instances are immutable, methods
+<span id="identifier">m1</span>
+and
+<span id="identifier">m2</span>
+can not change the original 
+<span id="type">String</span>
+instance that is declared in the
+<span id="identifier">main</span>
+method.
+
+Since references are passed by value, methods
+<span id="identifier">m1</span>
+and
+<span id="identifier">m2</span>
+can not change the reference variable
+declared in the
+<span id="identifier">main</span> 
+method.  Regardless of anything that happens in
+methods
+<span id="identifier">m1</span>
+and
+<span id="identifier">m2</span>,
+the reference variable
+<span id="identifier">s1</span>
+that is declared in the
+<span id="identifier">main</span> 
+method will continue to reference the original 
+<span id="type">String</span>
+instance that contains the value
+A.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">13</td><td align="center">d&nbsp;
+</td><td><span id="answertext">Prints: double&nbsp;
+</span></td><td><span id="remark">
+The 
+<textBook:name>Math.random</textBook:name>
+method returns a value of type 
+<span id="type">double</span>.
+The range of values is greater than or
+equal to zero and less than one.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">14</td><td align="center">b&nbsp;
+d&nbsp;
+</td><td><span id="answertext">Compile-time error at 2.&nbsp;
+</span><span id="answertext">Compile-time error at 4.&nbsp;
+</span></td><td><span id="remark">
+The 
+<textBook:name>Integer.parseInt</textBook:name>
+method is overloaded: one version accepts one argument of type 
+<span id="type">String</span>;
+the other accepts one 
+<span id="type">String</span>
+and an
+<span id="type">int</span>.
+Both versions of 
+<textBook:name>Integer.parseInt</textBook:name>
+return a primitive 
+<span id="type">int</span>.
+The
+<textBook:name>Integer.intValue</textBook:name>
+method returns the value of the 
+<span id="type">Integer</span>
+instance as a primitive
+<span id="type">int</span>.
+The 
+<textBook:name>Integer.valueOf</textBook:name>
+method is overloaded: one version accepts one argument of type 
+<span id="type">String</span>;
+the other accepts one 
+<span id="type">String</span>
+and an
+<span id="type">int</span>.
+Both versions of 
+<textBook:name>Integer.valueOf</textBook:name>
+return an instance of 
+<span id="type">Integer</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">15</td><td align="center">d&nbsp;
+</td><td><span id="answertext"><span id="type">SortedSet</span>&nbsp;
+</span></td><td><span id="remark">
+The <span id="type">Map</span> interface organizes entries as key/value pairs.
+A list generally allows duplicate entries. A <span id="type">Set</span>
+rejects duplicate entries. The <span id="type">SortedSet</span> is
+similar to a <span id="type">Set</span> except that the ordering of the
+elements is determined by a <span id="type">Comparator</span> or the
+<span id="type">Comparable</span> interface.  
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">16</td><td align="center">d&nbsp;
+</td><td><span id="answertext">Prints: false,true,true&nbsp;
+</span></td><td><span id="remark">
+<span id="type">LinkedHashMap</span>
+does not implement the 
+<span id="type">Collection</span>
+interface.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">17</td><td align="center">a&nbsp;
+</td><td><span id="answertext">1&nbsp;
+</span></td><td><span id="remark">
+A 
+compile-time error
+occurs at the line marked 1, because
+the array variable declaration can not be used to 
+specify the number of components contained in the array.
+Instead, the dimension expression should be contained
+in an array creation expression such as the following,
+<span id="codeFragment">new int[3]</span>.&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">18</td><td align="center">a&nbsp;
+</td><td><span id="answertext">1&nbsp;
+</span></td><td><span id="remark">
+Please note that this question asks which line
+does <span id="bold">NOT</span> result in a 
+compile-time error.
+An abstract method has no implementation and is not useful
+until an extending class implements the method. A final
+method can not be overridden by a subclass method.  An
+abstract final method can not be implemented and is
+not legal.  An abstract class may contain abstract
+method declarations and is assumed to be
+incomplete.  A final class can not be extended.
+The implementation of an abstract final class could
+not be completed.  The declaration of class C results
+in a compiler error, because a final class may not
+be listed in the extends clause.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">19</td><td align="center">g&nbsp;
+</td><td><span id="answertext">Prints: 1,0,0,0,1&nbsp;
+</span></td><td><span id="remark">
+The
+<span id="keyWord">switch</span>
+statement does not throw an exception; so the
+<span id="keyWord">switch</span>
+completes normally.
+The subsequent statement increments the variable,
+<span id="identifier">a</span>;
+and the 
+<span id="keyWord">try</span>
+block completes normally.
+The 
+<span id="keyWord">finally</span> 
+block is also executed, so
+<span id="identifier">f</span>
+is incremented.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">20</td><td align="center">a&nbsp;
+e&nbsp;
+</td><td><span id="answertext">abstract&nbsp;
+</span><span id="answertext">public&nbsp;
+</span></td><td><span id="remark">
+All methods declared within an interface are implicitly
+<span id="keyWord">abstract</span>
+and 
+<span id="keyWord">public</span>. 
+Although the
+<span id="keyWord">abstract</span>
+and
+<span id="keyWord">public</span>
+modifiers can legally be applied to a method
+declaration in an interface, the usage is redundant
+and is discouraged.
+An 
+<span id="keyWord">abstract</span>
+method can not also be declared 
+<span id="keyWord">private</span>,
+<span id="keyWord">static</span>,
+<span id="keyWord">final</span>,
+<span id="keyWord">native</span>
+or 
+<span id="keyWord">synchronized</span>;
+so the same
+restriction applies to methods declared
+within an interface.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">21</td><td align="center">f&nbsp;
+</td><td><span id="answertext">Prints: 3,0,3&nbsp;
+</span></td><td><span id="remark">
+Java evaluates operands from left to right
+while respecting operator precedence. The order
+of operator precedence starting with the lowest
+is as follows: |, ^, &amp;.
+Although complete
+memorization of the operator precedence chart is not
+necessary, it is a good idea to memorize the three
+levels that appear in this question.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">22</td><td align="center">a&nbsp;
+d&nbsp;
+f&nbsp;
+h&nbsp;
+</td><td><span id="answertext">If assertions are enabled at run time it prints an error message.&nbsp;
+</span><span id="answertext">With assertions disabled it prints <span id="literal">1112</span>.&nbsp;
+</span><span id="answertext">The assert statements are being used to check a precondition--something that must be true when the method is invoked.&nbsp;
+</span><span id="answertext">Method m2 is an example of an improper use of an assert statement: an assert statement should not be used for argument checking in a public method.&nbsp;
+</span></td><td><span id="remark">
+Assertions may be enabled or disabled at run time.  Since
+assertions are not always enabled, they should not be
+used to validate the parameters of public methods.  Parameter
+checking is typically published in the API specification
+of a method and must be enforced even when assertions
+are not enabled.  Rather than use an assertion,
+an appropriate runtime exception should be thrown such as
+<span id="type">IllegalArgumentException</span>, 
+<span id="type">IndexOutOfBoundsException</span>,
+or 
+<span id="type">NullPointerException</span>. 
+However, an assertion may be
+used to validate the parameters of a nonpublic method.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">23</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Prints: A1B0A0B1A0B2&nbsp;
+</span></td><td><span id="remark">
+Class 
+<span id="type">A</span>
+is the enclosing class of the inner class 
+<span id="type">B</span>.
+An instance of class
+<span id="type">B</span> 
+must be associated with an enclosing
+instance of class
+<span id="type">A</span>.
+In a static context, instantiation of a named inner class
+requires the use of a qualified class instance
+creation expression of the form
+<span id="expression">Reference.new Identifier(ArgumentList</span><span id="subScript">opt</span><span id="expression">)</span>.
+The reference could be provided by
+a reference variable of the type of the enclosing class, or
+it could be provided by another class instance creation expression.
+If the enclosing class is not an inner class, then the
+enclosing class could be instantiated with an unqualified
+class instance creation expression such as the following,
+<span id="expression">new EnclosingClass()</span>.
+
+The qualified class instance creation expression
+<span id="expression">new A().new B()</span>
+first creates a new instance of
+<span id="type">A</span>,
+then it creates an instance of
+<span id="type">B</span>.
+The new instance of
+<span id="type">A</span>
+is the second instance created; so the name
+is 
+<span id="literal">A1</span>.
+The new instance of
+<span id="type">B</span>
+is the first instance created; so the name is
+<span id="literal">B0</span>.
+
+In the qualified class instance creation expression
+<span id="expression">this.new B()</span>,
+the keyword
+<span id="keyWord">this</span>,
+denotes a reference to the enclosing instance on which the method
+<span id="identifier">m2</span>
+has been invoked.
+A new instance of the enclosing class is not created;
+so the name of the enclosing instance is
+<span id="literal">A0</span>.
+The new instance of
+<span id="type">B</span>
+is the second instance created; so the name is
+<span id="literal">B1</span>. 
+
+Since method 
+<span id="identifier">m3</span>
+is an instance method, the inner class 
+<span id="type">B</span>
+can be instantiated using the unqualified class instance
+creation expression
+<span id="expression">new B()</span>.
+The enclosing instance is the instance on which the method
+<span id="identifier">m3</span>
+has been invoked. 
+It is the same instance that is referenced by the keyword
+<span id="keyWord">this</span>
+and the reference variable
+<span id="identifier">a1</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">24</td><td align="center">b&nbsp;
+c&nbsp;
+d&nbsp;
+f&nbsp;
+</td><td><span id="answertext">The <textBook:name>Thread.yield</textBook:name> method might cause the thread to move to the Ready state&nbsp;
+</span><span id="answertext">The same thread might continue to run after calling the <textBook:name>Thread.yield</textBook:name> method&nbsp;
+</span><span id="answertext">The <textBook:name>Thread.yield</textBook:name> method is a static method&nbsp;
+</span><span id="answertext">The <textBook:name>Thread.sleep</textBook:name> method causes the thread to move to the Not-Runnable state&nbsp;
+</span></td><td><span id="remark">
+The 
+<textBook:name>Thread.yield</textBook:name>
+method is intended to cause the currently
+executing thread to move from the Running state to the
+Ready state and offer the thread scheduler an opportunity
+to allow a different thread to execute based on the
+discretion of the thread scheduler.  The thread scheduler
+may select the same thread to run immediately, or it may
+allow a different thread to run.  The 
+<textBook:name>Thread.yield</textBook:name>
+method
+is a native method; so the behavior is not guaranteed to
+be the same on every platform. However, at least some
+implementations of the 
+<span id="identifier">yield</span>
+method will not yield to
+a thread that has a lower priority.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">25</td><td align="center">b&nbsp;
+c&nbsp;
+e&nbsp;
+</td><td><span id="answertext">If assertions are not enabled at run time it prints nothing.&nbsp;
+</span><span id="answertext">With assertions enabled it prints an error message.&nbsp;
+</span><span id="answertext">The assert statement is being used to check a postcondition--something that must be true when the method completes successfully.&nbsp;
+</span></td><td><span id="remark">
+Variable c equals 200 when the assertion is checked.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">26</td><td align="center">a&nbsp;
+</td><td><span id="answertext">Prints: 0001&nbsp;
+</span></td><td><span id="remark">This trick
+question has a do-loop nested inside of a
+for-loop. 
+For each iteration, the values of 
+<span id="identifier">i</span>
+and
+<span id="identifier">j</span>
+are as follows: 
+<span id="output">(0,0)(0,1)(0,2)(1,3)</span>.  
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">27</td><td align="center">f&nbsp;
+</td><td><span id="answertext">Prints: 1112&nbsp;
+</span></td><td><span id="remark">This trick
+question has a do-loop nested inside of a
+for-loop. 
+For each iteration, the values of 
+<span id="identifier">i</span>
+and
+<span id="identifier">j</span>
+are as follows: 
+<span id="output">(1,0)(1,1)(1,2)(2,3)</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">28</td><td align="center">b&nbsp;
+</td><td><span id="answertext">Prints: D,C,B,A&nbsp;
+</span></td><td><span id="remark">
+
+A field of a superclass can be inherited by a subclass
+if the superclass field is not private and not hidden by
+a field declaration in the subclass and is accessible to
+code in the subclass.
+
+The field
+<span id="identifier">D.s1</span>
+hides 
+<span id="identifier">C.s1</span>,
+and
+<span id="identifier">C.s1</span> 
+hides
+<span id="identifier">B.s1</span>,
+and 
+<span id="identifier">B.s1</span>
+hides
+<span id="identifier">A.s1</span>.
+
+The keyword 
+<span id="keyWord">this</span>
+serves as a reference to the object on which 
+a method has been invoked.
+
+In the field access expression
+<span id="expression">this.s1</span> 
+appearing on line 1,
+the keyword 
+<span id="keyWord">this</span>
+denotes a reference to the object of type
+<span id="identifier">D</span>
+on which method 
+<span id="identifier">m1</span> 
+has been invoked.
+
+In the field access expression
+<span id="expression">((C)this).s1</span>
+appearing on line 2,
+the reference denoted by the keyword
+<span id="keyWord">this</span>
+is cast from type 
+<span id="type">D</span>
+to type
+<span id="type">C</span>.
+
+The field that is accessed at run-time depends on the compile-time
+type of the reference; so the field access expression
+<span id="expression">((C)this).s1</span>
+refers the the variable 
+<span id="identifier">s1</span>
+declared in class
+<span id="type">C</span>.
+
+&nbsp;
+</span></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<center>
+<font size="-1"><em>
+    Copyright &copy; 2002-2003, Dan Chisholm<br>
+    All rights reserved.
+  </em></font>
+</center>
+</body>
+</html>
+<!-- text below generated by server. PLEASE REMOVE --><!-- Counter/Statistics data collection code --><script language="JavaScript" src="http://hostingprod.com/js_source/geov2.js"></script><script language="javascript">geovisit();</script><noscript><img src="http://visit.webhosting.yahoo.com/visit.gif?us1085419940" alt="setstats" border="0" width="1" height="1"></noscript>
+<IMG SRC="http://geo.yahoo.com/serv?s=76001404&t=1085419940" ALT=1 WIDTH=1 HEIGHT=1>

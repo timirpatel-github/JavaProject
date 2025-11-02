@@ -1,0 +1,761 @@
+<html xmlns:textBook="http://www.danchisholm.net/textBook">
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Answers: Certified Java Programmer Mock Exam</title>
+<meta content="noindex" name="robots">
+<style>
+<!--
+#question {font-size: 125%;}
+pre  {font: Arial}
+#strong1 {font-weight: bold}
+#bold {font-weight: bold}
+#codeFragment {font-family: "Courier"}
+#keyWord {font-family: "Courier"}
+#identifier {font-family: "Courier"}
+#type {font-family: "Courier"}
+#literal {font-family: "Courier"}
+#reservedWord {font-family: "Courier"}
+#keyTerm {font-style: italic}
+#codeFragmentBlock {font-family: "Courier"}
+#commandLine {font-family: "Courier"}
+#codeBlock {font-family: "Courier"}
+#statement {font-family: "Courier"}
+#expression {font-family: "Courier"}
+#superScript {font-size: 65%}
+#subScript {font-size: 65%}
+#output {font-family: "Courier"}
+-->
+</style>
+</head>
+<body>
+<table width="100%" border="0" cellpadding="2" cellspacing="0">
+<tbody align="left">
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td title="Get your questions answered here"><b>Ask a Question</b></td>
+</tr>
+<tr>
+<td><a href="mailto:scjpexam2000@yahoo.com">Send an email to me.</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td title="Get your questions answered here"><b>Java Question and Answer Forums</b></td>
+</tr>
+<tr>
+<td align="left"><a title="Get your questions answered here" target="_blank" href="http://saloon.javaranch.com/">JavaRanch Big Moose Saloon</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Get your questions answered here" target="_blank" href="http://www.jchq.net/discus/">Marcus Green's Discussion Forum</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Get your questions answered here" target="_blank" href="http://developer.java.sun.com/developer/community/">java.sun.com Forums, Chat and User Groups</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td title="Useful reference material."><b>Other Resources</b></td>
+</tr>
+<tr>
+<td align="left"><a title="Look up the answer yourself here" target="_blank" href="http://java.sun.com/docs/books/jls/second_edition/html/j.title.doc.html">Java Language Specification</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Look up the answer yourself here" target="_blank" href="http://java.sun.com/docs/books/vmspec/2nd-edition/html/VMSpecTOC.doc.html">Java Virtual Machine Specification</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Look up JavaDocs here" target="_blank" href="http://java.sun.com/j2se/1.4/docs/api/">Java 2 Platform, Standard Edition, v 1.4.0 API Specification</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td><b>Tutorials</b></td>
+</tr>
+<tr>
+<td align="left"><a title="Sun's Java Language Tutorial" target="_blank" href="http://java.sun.com/docs/books/tutorial/java/index.html">Learning the Java Language</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Sun's Java Language Tutorial with an Operator Precedence Chart" target="_blank" href="http://java.sun.com/docs/books/tutorial/java/nutsandbolts/expressions.html">Operator Precedence Chart, Expressions, Statements, Blocks</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Assertions Tutorial" target="_blank" href="http://java.sun.com/j2se/1.4/docs/guide/lang/assert.html">Programming with Assertions</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+</tbody>
+</table>
+<table border="1" width="100%">
+<caption>Answers: Certified Java Programmer Mock Exam</caption>
+<thead>
+<tr>
+<th>No.</th><th colspan="2">Answer</th><th>Remark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">1</td><td align="center">b&nbsp;
+d&nbsp;
+f&nbsp;
+i&nbsp;
+j&nbsp;
+k&nbsp;
+</td><td><span id="answertext">catch&nbsp;
+</span><span id="answertext">instanceof&nbsp;
+</span><span id="answertext">const&nbsp;
+</span><span id="answertext">goto&nbsp;
+</span><span id="answertext">import&nbsp;
+</span><span id="answertext">transient&nbsp;
+</span></td><td><span id="remark">&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">2</td><td align="center">d&nbsp;
+</td><td><span id="answertext">4&nbsp;
+</span></td><td><span id="remark">
+The literal 1.0 is a 
+<span id="type">double</span>
+and can not be used to
+initialize a 
+<span id="type">float</span>
+without an explicit cast.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">3</td><td align="center">d&nbsp;
+</td><td><span id="answertext">Prints: 1, 1, 0, 1&nbsp;
+</span></td><td><span id="remark">
+Both instances of class 
+<span id="type">Red</span>
+share a single copy of the 
+<span id="keyWord">static</span>
+field 
+<span id="identifier">b</span>. 
+Although field
+<span id="identifier">b</span>
+is only incremented
+using the 
+<span id="identifier">r1</span>
+reference, the change is visible in the
+<span id="identifier">r2</span>
+instance of class
+<span id="type">Red</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">4</td><td align="center">a&nbsp;
+b&nbsp;
+c&nbsp;
+d&nbsp;
+g&nbsp;
+i&nbsp;
+j&nbsp;
+k&nbsp;
+</td><td><span id="answertext">byte&nbsp;
+</span><span id="answertext">short&nbsp;
+</span><span id="answertext">int&nbsp;
+</span><span id="answertext">long&nbsp;
+</span><span id="answertext">float&nbsp;
+</span><span id="answertext">double&nbsp;
+</span><span id="answertext">boolean&nbsp;
+</span><span id="answertext">char&nbsp;
+</span></td><td><span id="remark">&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">5</td><td align="center">c&nbsp;
+d&nbsp;
+</td><td><span id="answertext">3&nbsp;
+</span><span id="answertext">4&nbsp;
+</span></td><td><span id="remark">
+The compiler interprets 
+<span id="literal">\u000a</span>
+as a line terminator.
+The escape sequence 
+<span id="literal">\n</span>
+should be used instead.
+Similarly, 
+<span id="literal">\u000d</span>
+is interpreted as a line terminator.
+The escape sequence 
+<span id="literal">\r</span>
+should be used instead.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">6</td><td align="center">d&nbsp;
+</td><td><span id="answertext">Prints: D&nbsp;
+</span></td><td><span id="remark">
+The expression, 
+<span id="codeFragment">b = false</span>,
+appears to be testing the value of 
+<span id="identifier">b</span>,
+but it is really setting the value of
+<span id="identifier">b</span>.
+Always look carefully at the boolean expression of an
+<span id="keyWord">if</span>
+statement to verify that the expected equality operator 
+(<span id="keyWord">==</span>)
+has not been replaced by the simple assignment operator
+(<span id="keyWord">=</span>).
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">7</td><td align="center">f&nbsp;
+</td><td><span id="answertext">Compile-time error&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="keyWord">throws</span>
+clause of 
+<span id="identifier">White.m2</span>
+declares a 
+<span id="type">WhiteException</span>,
+so the body of 
+<span id="identifier">m2</span>
+may throw a 
+<span id="type">WhiteException</span>
+or any subclass of 
+<span id="type">WhiteException</span>.
+Instead, the body of 
+<span id="identifier">m2</span>
+throws a superclass of 
+<span id="type">WhiteException</span>.
+The result is a compile-time error.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">8</td><td align="center">a&nbsp;
+</td><td><span id="answertext">static&nbsp;
+</span></td><td><span id="remark">
+All field declarations within an interface are implicitly 
+<span id="keyWord">public</span>,
+<span id="keyWord">static</span> 
+and 
+<span id="keyWord">final</span>. 
+Use of these modifiers is redundant but legal.
+A field that is declared
+<span id="keyWord">final</span> 
+can not also be declared 
+<span id="keyWord">volatile</span>;
+so a field of an interface can not be declared
+<span id="keyWord">volatile</span>.
+The modifier,
+<span id="keyWord">synchronized</span>,
+is never applicable to a field. 
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">9</td><td align="center">b&nbsp;
+</td><td><span id="answertext">Prints: 2,true&nbsp;
+</span></td><td><span id="remark">
+Suppose the left operand were divided by the right operand.  
+The remainder operator returns the remainder of the
+division operation. For integral types, the identity,
+<span id="codeFragment">(y == ((y/x)*x+(y%x)))</span>,
+is always true.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">10</td><td align="center">d&nbsp;
+</td><td><span id="answertext">None of the above&nbsp;
+</span></td><td><span id="remark">
+Class
+<span id="type">GFC503</span>
+is not tightly encapsulated; so no subclass of 
+<span id="type">GFC503</span>
+is tightly encapsulated.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">11</td><td align="center">g&nbsp;
+</td><td><span id="answertext">Compile-time error&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="type">StringBuffer</span> 
+class has an 
+<span id="identifier">append</span>
+method, but the
+<span id="type">String</span>
+class does not.  A 
+compile-time error
+is generated due to the attempt to invoke the
+<span id="identifier">append</span>
+method on an instance of type
+<span id="type">String</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">12</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Prints: int,int,int&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="type">Math</span>
+class declares four versions of the
+<span id="identifier">min</span>
+method; each declares a pair of parameters of the same type.
+The parameter pair can be of type
+<span id="type">int</span>,
+<span id="type">long</span>,
+<span id="type">float</span>
+or 
+<span id="type">double</span>. 
+The return type is the same as the
+argument types.
+At run-time, the arguments might not match the declared 
+parameter types;
+so one argument or both might require an implicit 
+conversion to an acceptable type.
+If both arguments are of type
+<span id="type">byte</span>, 
+<span id="type">short</span>
+or 
+<span id="type">char</span>,
+then both will be promoted to type
+<span id="type">int</span>.
+If only one argument is of type
+<span id="type">byte</span>, 
+<span id="type">short</span>
+or 
+<span id="type">char</span>,
+then it will be promoted to the type
+of the other argument.
+If both arguments are of type
+<span id="type">int</span>,
+<span id="type">long</span>,
+<span id="type">float</span>
+or 
+<span id="type">double</span>
+but the types differ, then a 
+primitive widening conversion will
+be applied to one of the two
+arguments.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">13</td><td align="center">a&nbsp;
+b&nbsp;
+</td><td><span id="answertext">intValue&nbsp;
+</span><span id="answertext">parseInt&nbsp;
+</span></td><td><span id="remark">
+<textBook:name>Integer.valueOf</textBook:name>
+returns an instance of the 
+<span id="type">Integer</span>
+wrapper class.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">14</td><td align="center">e&nbsp;
+g&nbsp;
+</td><td><span id="answertext">parseDouble&nbsp;
+</span><span id="answertext">valueOf&nbsp;
+</span></td><td><span id="remark">&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">15</td><td align="center">a&nbsp;
+</td><td><span id="answertext"><span id="type">List</span>&nbsp;
+</span></td><td><span id="remark">
+The <span id="type">Map</span> interface organizes entries as key/value
+pairs. A list generally allows duplicate entries.
+A <span id="type">Set</span> rejects duplicate entries. A <span id="type">List</span> allows
+entries to be accessed using an index.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">16</td><td align="center">g&nbsp;
+</td><td><span id="answertext">Prints: true,true,false&nbsp;
+</span></td><td><span id="remark">
+<span id="type">HashMap</span>
+does not implement the
+<span id="type">Collection</span>
+interface.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">17</td><td align="center">e&nbsp;
+</td><td><span id="answertext"><span id="codeFragment">return 31 * getI1() + getI2();</span>&nbsp;
+</span></td><td><span id="remark">
+All of the statements would produce a 
+<span id="identifier">hashCode</span>
+method that is
+consistent with the hash code contract. The expression
+<span id="expression">31 * getI1() + getI2()</span>
+produces the most efficient 
+<span id="identifier">hashCode</span>
+method, because it is most
+likely to produce unique hashcodes for various combinations of 
+<span id="identifier">i1</span>
+and 
+<span id="identifier">i2</span>.
+The expression 
+<span id="expression">getI1() + getI2()</span>
+is less efficient, because it produces the same hash code
+when the values of 
+<span id="identifier">i1</span>
+and 
+<span id="identifier">i2</span>
+are swapped.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">18</td><td align="center">f&nbsp;
+</td><td><span id="answertext">Compile-time error&nbsp;
+</span></td><td><span id="remark">
+The array initializer,
+<span id="codeFragment">((1,2),(3,4,5),(6,7,8,9))</span>,
+generates a compile-time error,
+because the curly braces have been replaced by parentheses.
+The array initializer should have been specified as follows:
+<span id="codeFragment">{{1,2},{3,4,5},{6,7,8,9}}</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">19</td><td align="center">d&nbsp;
+</td><td><span id="answertext">4&nbsp;
+</span></td><td><span id="remark">
+A method and a field can share the same name, because they
+are used in different contexts and use different lookup
+procedures.  They can even share the same name with
+the class in which they are declared.  Please note
+that class names usually begin with an 
+upper case letter while method and field names usually
+begin with a lower case letter.
+A nested class
+can not share the same name with its enclosing class.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">20</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Prints: C&nbsp;
+</span></td><td><span id="remark">
+The first 
+<span id="keyWord">if</span>
+statement initializes the value of 
+<span id="identifier">b</span>.
+The expression, 
+<span id="codeFragment">b = false</span>,
+appears to be testing the value of
+<span id="identifier">b</span>, 
+but it is really setting the value of 
+<span id="identifier">b</span>.
+Always look carefully at the boolean expression of an
+<span id="keyWord">if</span>
+statement to verify that the expected equality operator 
+(<span id="keyWord">==</span>)
+has not been replaced by the simple assignment operator
+(<span id="keyWord">=</span>).
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">21</td><td align="center">f&nbsp;
+</td><td><span id="answertext">Compile-time error&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="keyWord">throws</span>
+clause of 
+<span id="identifier">White.m1</span>
+declares a 
+<span id="type">ColorException</span>,
+but the 
+<span id="keyWord">catch</span>
+clause in the 
+<span id="identifier">main</span>
+method catches only a subclass of 
+<span id="type">ColorException</span>.
+The result is a
+compile-time error.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">22</td><td align="center">a&nbsp;
+d&nbsp;
+e&nbsp;
+f&nbsp;
+</td><td><span id="answertext">public&nbsp;
+</span><span id="answertext">abstract&nbsp;
+</span><span id="answertext">static&nbsp;
+</span><span id="answertext">final&nbsp;
+</span></td><td><span id="remark">
+A class that is declared within an enclosing interface is implicitly 
+<span id="keyWord">public</span>
+and 
+<span id="keyWord">static</span>;
+so the access modifiers,
+<span id="keyWord">protected</span>
+and 
+<span id="keyWord">private</span>, 
+are not applicable.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">23</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Prints: CBA&nbsp;
+</span></td><td><span id="remark">
+Class 
+<span id="type">C</span>
+extends
+<span id="type">B</span>, 
+and 
+<span id="type">B</span> 
+extends
+<span id="type">A</span>.
+The 
+<span id="keyWord">static</span>
+method 
+<span id="identifier">C.m</span>
+hides method
+<span id="identifier">B.m</span>,
+and
+<span id="identifier">B.m</span>
+hides
+<span id="identifier">A.m</span>.
+In the method invocation expression
+<span id="codeFragment">c.m()</span>,
+the compile-time type of the reference
+<span id="identifier">c</span>
+is
+<span id="type">C</span>.
+A 
+<span id="keyWord">static</span>
+method is invoked based on the compile-time type 
+of the reference;
+so the method invocation expression
+<span id="codeFragment">c.m()</span>
+invokes the method
+<span id="identifier">m</span>
+declared in class
+<span id="type">C</span>.
+
+The compile-time type of the reference
+<span id="identifier">b</span>
+is
+<span id="type">B</span>;
+so the method invocation expression
+<span id="codeFragment">b.m()</span>
+invokes the method
+<span id="identifier">m</span>
+declared in class
+<span id="type">B</span>.
+
+The compile-time type of the reference
+<span id="identifier">a</span>
+is
+<span id="type">A</span>;
+so the method invocation expression
+<span id="codeFragment">a.m()</span>
+invokes the method
+<span id="identifier">m</span>
+declared in class
+<span id="type">A</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">24</td><td align="center">f&nbsp;
+</td><td><span id="answertext">6&nbsp;
+</span></td><td><span id="remark">
+The non-static members of an enclosing class are not
+directly available to a static nested class.  From
+within StaticNested, the non-static members
+of the enclosing class can not be referred to by a simple name.
+Instead, a qualified name is required. Suppose a reference variable
+r1 refers to an instance of the enclosing class Red. Then the
+instance member c of the enclosing class instance referenced by r1
+could be accessed using the qualified name
+r1.c.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">25</td><td align="center">b&nbsp;
+e&nbsp;
+f&nbsp;
+g&nbsp;
+h&nbsp;
+i&nbsp;
+</td><td><span id="answertext">A compile-time error occurs if the expression produces a value of any primitive type&nbsp;
+</span><span id="answertext">If execution of the block completes normally, then the lock is released&nbsp;
+</span><span id="answertext">If execution of the block completes abruptly, then the lock is released&nbsp;
+</span><span id="answertext">A thread can hold more than one lock at a time&nbsp;
+</span><span id="answertext">Synchronized statements can be nested&nbsp;
+</span><span id="answertext">Synchronized statements with identical expressions can be nested&nbsp;
+</span></td><td><span id="remark">&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">26</td><td align="center">a&nbsp;
+d&nbsp;
+f&nbsp;
+h&nbsp;
+</td><td><span id="answertext">With assertions enabled it prints an error message.&nbsp;
+</span><span id="answertext">With assertions disabled it prints: true,true,false&nbsp;
+</span><span id="answertext">The combination of the if/else statements and the assert statement indicate that the programmer expects no more than one boolean, b1, b2 or b3, to be true.&nbsp;
+</span><span id="answertext">The assert statement is being used to check an internal invariant--something that the programmer assumes to be true at a particular point in the program.&nbsp;
+</span></td><td><span id="remark">
+Method m1 has a series of if/else statements.  The first 
+<span id="keyWord">if</span>
+statement is processed if none of the booleans 
+are true.  The second is processed if only b1 is true.
+The third is processed if only b2 is true.  A set of
+three booleans can exist is eight states.  The three
+<span id="keyWord">if</span>
+statements account for three of those states;
+so five more states remain. The assert
+statement indicates that the programmer assumes that only
+one of those five remaining states is valid--that
+is the state where only b3 is true.
+The combination of the three 
+<span id="keyWord">if</span>
+statements and
+the assert statement indicate that the programmer believes
+that no more than one of the booleans will be true at
+that point in the program.  That assumption is called
+an internal invariant.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">27</td><td align="center">b&nbsp;
+</td><td><span id="answertext">Prints: BBABBA&nbsp;
+</span></td><td><span id="remark">
+
+Type 
+<span id="type">B</span>
+is a subclass of type
+<span id="type">A</span>,
+and method
+<span id="codeFragment">m(B x, B y)</span>
+is more specific than the other three; because 
+any invocation of it could be handled by any of the other
+three without causing a compile-time type error.
+
+
+All four methods are applicable to the first
+method invocation expression,
+<span id="codeFragment">m(null,null)</span>.
+The most specific method, 
+<span id="codeFragment">m(B x, B y)</span>,
+is chosen; and both arguments are converted to type
+<span id="type">B</span>.
+In the second method invocation expression,
+<span id="codeFragment">m(a1=null,b1=null)</span>,
+simple assignment expressions initialize the local variables
+<span id="identifier">a1</span>
+and 
+<span id="identifier">b1</span>
+with 
+<span id="literal">null</span>
+references of types
+<span id="type">A</span>
+and 
+<span id="type">B</span>
+respectively. The invoked method is
+<span id="codeFragment">m(A x, B y)</span>.
+In the third method invocation expression,
+the positions of the arguments are reversed relative to the
+previous invocation: The type of the first argument
+is now 
+<span id="type">B</span>
+and the second is  
+<span id="type">A</span>.
+The invoked method is
+<span id="codeFragment">m(B x, A y)</span>.
+
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">28</td><td align="center">a&nbsp;
+c&nbsp;
+e&nbsp;
+</td><td><span id="answertext">Prints "Only b1 is true" followed by an error message.&nbsp;
+</span><span id="answertext">The combination of the if/else statements and the assert statement indicate that the programmer expects no more than one boolean, b1, b2, or b3, to be true.&nbsp;
+</span><span id="answertext">The assert statement is being used to check a control-flow invariant to verify that the control flow never reaches a point in the program.&nbsp;
+</span></td><td><span id="remark">
+Method m1 has a series of if/else statements.  The
+first 
+<span id="keyWord">if</span>
+statement is processed if none of the
+booleans are true.  The second is processed if only b1 is true.
+The third is processed if only b2 is true. 
+The fourth is processed if only b3 is true. A set of
+three booleans can exist in one of eight states.  The first
+four 
+<span id="keyWord">if</span>
+statements account for four of those states;
+so four more states remain.  
+The combination of the three 
+<span id="keyWord">if</span>
+statements and the
+fact that an 
+<span id="type">AssertionError</span>
+is thrown from the last 
+<span id="keyWord">else</span>
+block indicates that the programmer
+believes that no more
+than one of the booleans will be true when method
+m1 is being processed.
+An assumption concerning the state of a set of variables
+is called an internal invariant.
+In this case, however, the assertion was tested by verifying that
+control never reached a particular point in the program.
+Based on the testing technique, we would say that 
+the assertion tests a control-flow invariant.
+
+A throw statement is used in place of an assert statement, 
+because the throw statement can not be disabled.
+As a result,
+the method is certain to generate an error once control
+passes beyond all of the return statements. 
+The declared return type of method m1 is String. No
+return statement appears after the sequence of
+<span id="keyWord">if</span>
+statements; therefore, every 
+<span id="keyWord">if</span>
+statement must either return a String
+or throw an exception.
+Assertions can be disabled at run time,
+so an assert statement in the final
+<span id="keyWord">if</span>
+block is no guarantee that an exception will be
+thrown. For that reason, an assert can not
+replace the throw statement.
+&nbsp;
+</span></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<center>
+<font size="-1"><em>
+    Copyright &copy; 2002-2003, Dan Chisholm<br>
+    All rights reserved.
+  </em></font>
+</center>
+</body>
+</html>
+<!-- text below generated by server. PLEASE REMOVE --><!-- Counter/Statistics data collection code --><script language="JavaScript" src="http://hostingprod.com/js_source/geov2.js"></script><script language="javascript">geovisit();</script><noscript><img src="http://visit.webhosting.yahoo.com/visit.gif?us1085419919" alt="setstats" border="0" width="1" height="1"></noscript>
+<IMG SRC="http://geo.yahoo.com/serv?s=76001404&t=1085419919" ALT=1 WIDTH=1 HEIGHT=1>

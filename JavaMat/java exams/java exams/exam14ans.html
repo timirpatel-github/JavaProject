@@ -1,0 +1,890 @@
+<html xmlns:textBook="http://www.danchisholm.net/textBook">
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Answers: Certified Java Programmer Mock Exam</title>
+<meta content="noindex" name="robots">
+<style>
+<!--
+#question {font-size: 125%;}
+pre  {font: Arial}
+#strong1 {font-weight: bold}
+#bold {font-weight: bold}
+#codeFragment {font-family: "Courier"}
+#keyWord {font-family: "Courier"}
+#identifier {font-family: "Courier"}
+#type {font-family: "Courier"}
+#literal {font-family: "Courier"}
+#reservedWord {font-family: "Courier"}
+#keyTerm {font-style: italic}
+#codeFragmentBlock {font-family: "Courier"}
+#commandLine {font-family: "Courier"}
+#codeBlock {font-family: "Courier"}
+#statement {font-family: "Courier"}
+#expression {font-family: "Courier"}
+#superScript {font-size: 65%}
+#subScript {font-size: 65%}
+#output {font-family: "Courier"}
+-->
+</style>
+</head>
+<body>
+<table width="100%" border="0" cellpadding="2" cellspacing="0">
+<tbody align="left">
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td title="Get your questions answered here"><b>Ask a Question</b></td>
+</tr>
+<tr>
+<td><a href="mailto:scjpexam2000@yahoo.com">Send an email to me.</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td title="Get your questions answered here"><b>Java Question and Answer Forums</b></td>
+</tr>
+<tr>
+<td align="left"><a title="Get your questions answered here" target="_blank" href="http://saloon.javaranch.com/">JavaRanch Big Moose Saloon</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Get your questions answered here" target="_blank" href="http://www.jchq.net/discus/">Marcus Green's Discussion Forum</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Get your questions answered here" target="_blank" href="http://developer.java.sun.com/developer/community/">java.sun.com Forums, Chat and User Groups</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td title="Useful reference material."><b>Other Resources</b></td>
+</tr>
+<tr>
+<td align="left"><a title="Look up the answer yourself here" target="_blank" href="http://java.sun.com/docs/books/jls/second_edition/html/j.title.doc.html">Java Language Specification</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Look up the answer yourself here" target="_blank" href="http://java.sun.com/docs/books/vmspec/2nd-edition/html/VMSpecTOC.doc.html">Java Virtual Machine Specification</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Look up JavaDocs here" target="_blank" href="http://java.sun.com/j2se/1.4/docs/api/">Java 2 Platform, Standard Edition, v 1.4.0 API Specification</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td><b>Tutorials</b></td>
+</tr>
+<tr>
+<td align="left"><a title="Sun's Java Language Tutorial" target="_blank" href="http://java.sun.com/docs/books/tutorial/java/index.html">Learning the Java Language</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Sun's Java Language Tutorial with an Operator Precedence Chart" target="_blank" href="http://java.sun.com/docs/books/tutorial/java/nutsandbolts/expressions.html">Operator Precedence Chart, Expressions, Statements, Blocks</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Assertions Tutorial" target="_blank" href="http://java.sun.com/j2se/1.4/docs/guide/lang/assert.html">Programming with Assertions</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+</tbody>
+</table>
+<table border="1" width="100%">
+<caption>Answers: Certified Java Programmer Mock Exam</caption>
+<thead>
+<tr>
+<th>No.</th><th colspan="2">Answer</th><th>Remark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">1</td><td align="center">e&nbsp;
+</td><td><span id="answertext">Compile-time error&nbsp;
+</span></td><td><span id="remark">
+A 
+<span id="keyWord">static</span>
+method can not access a
+non-<span id="keyWord">static</span> 
+variable.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">2</td><td align="center">j&nbsp;
+</td><td><span id="answertext">None of the above&nbsp;
+</span></td><td><span id="remark">&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">3</td><td align="center">f&nbsp;
+</td><td><span id="answertext">None of the above&nbsp;
+</span></td><td><span id="remark">
+All of the declarations are legal.
+<span id="codeFragment">String b</span>
+is a single quote followed by the letter A followed by another
+single quote.  
+<span id="codeFragment">String c</span>
+is the letter A.  
+<span id="codeFragment">String d</span>
+is the Unicode character that is represented by the hexadecimal value 
+<span id="literal">D7AF</span>. 
+String literals are covered in section 3.10.5 of the JLS.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">4</td><td align="center">b&nbsp;
+</td><td><span id="answertext">GFC507&nbsp;
+</span></td><td><span id="remark">
+Class
+<span id="type">GFC507</span>
+has a public field; so it is not tightly encapsulated.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">5</td><td align="center">d&nbsp;
+</td><td><span id="answertext">Prints: int,int,long&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="type">Math</span>
+class declares four versions of the
+<span id="identifier">min</span>
+method; each declares a pair of parameters of the same type.
+The parameter pair can be of type
+<span id="type">int</span>,
+<span id="type">long</span>,
+<span id="type">float</span>
+or 
+<span id="type">double</span>. 
+The return type is the same as the
+argument types.
+At run-time, the arguments might not match the declared 
+parameter types;
+so one argument or both might require an implicit 
+conversion to an acceptable type.
+If both arguments are of type
+<span id="type">byte</span>, 
+<span id="type">short</span>
+or 
+<span id="type">char</span>,
+then both will be promoted to type
+<span id="type">int</span>.
+If only one argument is of type
+<span id="type">byte</span>, 
+<span id="type">short</span>
+or 
+<span id="type">char</span>,
+then it will be promoted to the type
+of the other argument.
+If both arguments are of type
+<span id="type">int</span>,
+<span id="type">long</span>,
+<span id="type">float</span>
+or 
+<span id="type">double</span>
+but the types differ, then a 
+primitive widening conversion will
+be applied to one of the two
+arguments.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">6</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Prints: true,false&nbsp;
+</span></td><td><span id="remark">
+<textBook:name>Integer.hashCode</textBook:name> 
+overrides 
+<textBook:name>Object.hashCode</textBook:name>. 
+The 
+<textBook:name>Integer.hashCode</textBook:name>
+method calculates the hash code based on the value contained in the
+<span id="type">Integer</span>
+instance. 
+The
+<textBook:name>StringBuffer.hashCode</textBook:name> 
+method does not override 
+<textBook:name>Object.hashCode</textBook:name>. 
+The 
+<textBook:name>StringBuffer.hashCode</textBook:name>
+method typically returns a value that is based on the
+internal address of the 
+<span id="type">StringBuffer</span>
+instance. Two instances of 
+<span id="type">StringBuffer</span>
+will not have the same hash code.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">7</td><td align="center">f&nbsp;
+</td><td><span id="answertext">Run-time error&nbsp;
+</span></td><td><span id="remark">
+An argument of type
+<span id="type">String</span>
+must represent a floating-point value.
+The argument
+<span id="literal">"0x10"</span>
+represents a hexadecimal integer literal; so a  
+<span id="type">NumberFormatException</span>
+would be thrown at run-time.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">8</td><td align="center">c&nbsp;
+d&nbsp;
+e&nbsp;
+f&nbsp;
+</td><td><span id="answertext"><span id="type">TreeMap</span>&nbsp;
+</span><span id="answertext"><span id="type">TreeSet</span>&nbsp;
+</span><span id="answertext"><span id="type">HashMap</span>&nbsp;
+</span><span id="answertext"><span id="type">HashSet</span>&nbsp;
+</span></td><td><span id="remark">
+The <span id="type">Vector</span> and <span id="type">Hashtable</span> methods are synchronized
+and do not allow for simultaneous access by multiple
+threads. The concrete subclasses of the AbstractList,
+AbstractMap, and AbstractSet classes allow for
+unsynchronized read operations by multiple threads.
+Additionally, the sychronized wrapper methods of the
+<span id="type">Collections</span> class allow for the instantiation of a
+<span id="type">Collection</span>, <span id="type">List</span>, <span id="type">Map</span>, <span id="type">Set</span>, <span id="type">SortedMap</span>, or <span id="type">SortedSet</span>
+with synchronized methods. If simultaneous read and
+write operations are necessary then a synchronized
+instance should be used. 
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">9</td><td align="center">f&nbsp;
+</td><td><span id="answertext">Compile-time error&nbsp;
+</span></td><td><span id="remark">
+The array initializer,
+<span id="codeFragment">[[1,2],[3,4,5],[6,7,8,9]]</span>,
+generates a compile-time error,
+because the curly braces have been replaced by square brackets.
+The array initializer should have been specified as follows:
+<span id="codeFragment">{{1,2},{3,4,5},{6,7,8,9}}</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">10</td><td align="center">d&nbsp;
+</td><td><span id="answertext">None of the above&nbsp;
+</span></td><td><span id="remark">
+A method, field, and a nested class
+can share the same name, because they
+are used in different contexts and use different lookup
+procedures.   Please note that class names usually begin with an 
+upper case letter while method and field names usually
+begin with a lower case letter.
+Also note that a nested class
+can not share the same name with its enclosing
+class; however, a method and field can share a name with the 
+enclosing class.  Even so, it is not a good idea to 
+name a method with the name of the enclosing class,
+because it could be confused with a constructor.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">11</td><td align="center">a&nbsp;
+</td><td><span id="answertext">Prints: 0,0,0,1,1&nbsp;
+</span></td><td><span id="remark">
+The first 
+<span id="keyWord">catch</span>
+block is able to catch a 
+<span id="type">Level3Exception</span>
+or any subclass of 
+<span id="type">Level3Exception</span>. 
+The second
+<span id="keyWord">catch</span> 
+block is able to catch a 
+<span id="type">Level2Exception</span>
+or any subclass of 
+<span id="type">Level2Exception</span>. 
+The third 
+<span id="keyWord">catch</span>
+block is the only one that is able to catch a 
+<span id="type">Level1Exception</span>.
+The
+<span id="keyWord">switch</span> 
+statement throws a 
+<span id="type">Level1Exception</span>.
+The 
+<span id="keyWord">try</span> 
+block completes abruptly as control passes
+to the third
+<span id="keyWord">catch</span> 
+block where 
+<span id="identifier">d</span>
+is incremented.
+The 
+<span id="keyWord">finally</span> 
+block is also executed, so
+<span id="identifier">f</span>
+is incremented.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">12</td><td align="center">e&nbsp;
+</td><td><span id="answertext">None of the above&nbsp;
+</span></td><td><span id="remark">
+All field declarations within an interface are
+implicitly 
+<span id="keyWord">public</span>,
+<span id="keyWord">static</span>
+and 
+<span id="keyWord">final</span>.
+Use of these modifiers is redundant but legal.  No other
+modifiers can be applied to a field 
+declaration within an interface.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">13</td><td align="center">j&nbsp;
+</td><td><span id="answertext">Compile-time error&nbsp;
+</span></td><td><span id="remark">
+
+The type of the reference, 
+<span id="identifier">color2</span>,
+is 
+<span id="type">Red</span>.
+Since 
+<span id="type">Red</span>
+is not a subclass or a superclass of 
+<span id="type">Blue</span>,
+the expression,
+<span id="codeFragment">color2 instanceof Red</span>,
+is rejected at compile-time.
+Please note: The expression,
+<span id="codeFragment">x instanceof T</span>,
+produces a 
+compile-time error
+whenever the cast expression,
+<span id="codeFragment">(T)x</span>,
+produces a 
+compile-time error.
+
+
+The type of the reference,
+<span id="identifier">color1</span>,
+is
+<span id="type">Color</span>.
+Therefore the expression,
+<span id="codeFragment">color1 instanceof Color</span>,
+is accepted at compile-time. 
+The type of the object is
+<span id="type">Red</span>.
+Since 
+<span id="type">Red</span>
+is a subclass of 
+<span id="type">Color</span>,
+the expression,
+<span id="codeFragment">color1 instanceof Color</span>,
+is 
+<span id="literal">true</span>
+at run-time. 
+The type of the reference,
+<span id="identifier">color1</span>,
+is
+<span id="type">Color</span>.
+Since
+<span id="type">Color</span>
+is a superclass of 
+<span id="type">Blue</span>,
+the expression,
+<span id="codeFragment">color1 instanceof Color</span>, 
+is accepted at compile-time.
+The type of the object instance referenced by
+<span id="identifier">color1</span>
+is 
+<span id="type">Blue</span>.
+Since 
+<span id="type">Blue</span>
+is not the class
+<span id="type">Red</span>
+or a subclass of 
+<span id="type">Red</span>,
+the expression,
+<span id="codeFragment">color1 instanceof Red</span>,
+is 
+<span id="literal">false</span>
+at run-time.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">14</td><td align="center">g&nbsp;
+</td><td><span id="answertext">None of the above&nbsp;
+</span></td><td><span id="remark">
+
+If a superclass method is not private and is accessible
+to code in a subclass, then any subclass method that has the
+same signature as the superclass method must also have the same 
+return type.  
+In other words, if a superclass method is
+overridden or hidden in a subclass,
+then the overriding or hiding subclass method must have the
+same return type as the superclass method.
+No such restriction applies to method overloading.
+If two methods share an overloaded method name but not
+the same parameter list, then the two methods
+need not have the same return type.
+
+
+Class 
+<span id="type">A</span>
+declares one method:
+The name is 
+<span id="identifier">m1</span>
+and the single parameter is of type
+<span id="type">String</span>.
+Class 
+<span id="type">B</span> 
+extends 
+<span id="type">A</span>
+and declares six methods that overload the name
+<span id="identifier">m1</span>.
+The method,
+<span id="codeFragment">B.m1(String s1)</span>,
+overrides the superclass method,
+<span id="codeFragment">A.m1(String s1)</span>.
+The overriding subclass method must have the
+same return type as the superclass method,
+but the methods that overload the name
+<span id="identifier">m1</span>
+are free to have different return types.
+
+
+An overriding subclass method
+is not permitted to throw any checked exception
+that is not listed or is not a subclass of any of those listed in the
+<span id="keyWord">throws</span>
+clause of the superclass method.
+No such restriction applies to method overloading.
+If two methods share an overloaded method name but not
+the same parameter list, then the two methods
+are free to have differing
+<span id="keyWord">throws</span>
+clauses.
+
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">15</td><td align="center">e&nbsp;
+</td><td><span id="answertext">Compile-time error&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="type">StringBuffer</span> 
+class has an 
+<span id="identifier">insert</span>
+method, but the
+<span id="type">String</span>
+class does not.  A 
+compile-time error
+is generated due to the attempt to invoke the
+<span id="identifier">insert</span>
+method on an instance of type
+<span id="type">String</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">16</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Prints: long,float,double&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="type">Math</span>
+class declares four versions of the
+<span id="identifier">min</span>
+method; each declares a pair of parameters of the same type.
+The parameter pair can be of type
+<span id="type">int</span>,
+<span id="type">long</span>,
+<span id="type">float</span>
+or 
+<span id="type">double</span>. 
+The return type is the same as the
+argument types.
+At run-time, the arguments might not match the declared 
+parameter types;
+so one argument or both might require an implicit 
+conversion to an acceptable type.
+If both arguments are of type
+<span id="type">byte</span>, 
+<span id="type">short</span>
+or 
+<span id="type">char</span>,
+then both will be promoted to type
+<span id="type">int</span>.
+If only one argument is of type
+<span id="type">byte</span>, 
+<span id="type">short</span>
+or 
+<span id="type">char</span>,
+then it will be promoted to the type
+of the other argument.
+If both arguments are of type
+<span id="type">int</span>,
+<span id="type">long</span>,
+<span id="type">float</span>
+or 
+<span id="type">double</span>
+but the types differ, then a 
+primitive widening conversion will
+be applied to one of the two
+arguments.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">17</td><td align="center">f&nbsp;
+</td><td><span id="answertext">Prints: true,false,true&nbsp;
+</span></td><td><span id="remark">
+The left operand of the 
+<span id="keyWord">instanceof</span>
+operator must be
+<span id="type">null</span>
+or a reference to an instance of an 
+<span id="type">Object</span>
+or a subclass of 
+<span id="type">Object</span>.  
+The right operand of the 
+<span id="keyWord">instanceof</span>
+operator must be a class type, interface type or array type.
+
+If the left operand is a
+reference to an instance of the type specified by the
+right operand or if the left operand is a reference to
+an instance of a subclass of the type specified by the
+right operand, then 
+<span id="keyWord">instanceof</span> 
+returns true. 
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">18</td><td align="center">b&nbsp;
+</td><td><span id="answertext">Prints: ABC&nbsp;
+</span></td><td><span id="remark">
+In all three cases, the object passed to method 
+<span id="identifier">m1</span>
+is an instance of class
+<span id="type">C</span>; 
+however, the type of the reference
+is different for each method.  Since fields
+are accessed based on the type of the reference, the
+value printed by each method is different even though
+the same instance is used for each method invocation.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">19</td><td align="center">b&nbsp;
+</td><td><span id="answertext">2&nbsp;
+</span></td><td><span id="remark">
+A member interface is implicitly static; therefore, it can not
+be declared as a member of a non-static nested class.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">20</td><td align="center">a&nbsp;
+</td><td><span id="answertext">The process of executing a synchronized method requires the thread to acquire a lock&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="keyWord">synchronized</span>
+modifier can not be applied to a class.  A
+method that overrides a synchronized method does not
+have to be synchronized.
+If a thread invokes a synchronized instance method
+on an instance of class A, then the thread must
+acquire the lock of that instance of class A. The same
+is not true for synchronized static methods.
+A synchronized static method is synchronized on the
+lock for the 
+<span id="type">Class</span>
+object that represents the class
+for which the method is a member.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">21</td><td align="center">b&nbsp;
+</td><td><span id="answertext">Prints: false,false,true&nbsp;
+</span></td><td><span id="remark">
+At run-time, the expression 
+<span id="expression">a+b</span>
+is evaluated four times.
+Each evaluation produces a new
+<span id="type">String</span>
+instance containing the value 
+<span id="literal">"AB"</span>.
+Each of the four instances has a unique reference.
+If any two of the four instances appear as the
+operands of the equality operator, then the result is always
+<span id="literal">false</span>.
+The left and right operands of the equality expression
+<span id="expression">(a+b)==(a+b)</span>
+reference unique 
+<span id="type">String</span>
+instances. Since the two references are not the same,
+the equality expression produces the value
+<span id="literal">false</span>.
+Similarly, the expression
+<span id="expression">c==d</span>
+produces the value
+<span id="literal">false</span>.
+Since the contents of the
+<span id="type">String</span>
+instances referenced by
+<span id="expression">c</span>
+and
+<span id="expression">d</span>
+are the same, the method invocation expression
+<span id="expression">c.equals(d)</span>
+produces the value
+<span id="literal">true</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">22</td><td align="center">b&nbsp;
+</td><td><span id="answertext">Prints: false,false,true&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="type">Collections</span>
+class is not the same as the
+<span id="type">Collection</span>
+interface.  The 
+<span id="type">Collections</span> 
+class contains a variety of methods used to work with
+collections.  For example, 
+<textBook:name>Collections.shuffle</textBook:name>
+is used to randomly shuffle the elements of a 
+<span id="type">Collection</span>.  
+Similarly, the 
+<span id="type">Arrays</span>
+class provides utility methods
+for working with arrays.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">23</td><td align="center">b&nbsp;
+</td><td><span id="answertext">Prints: byte byte boolean&nbsp;
+</span></td><td><span id="remark">
+
+Variable 
+<span id="type">b1</span>
+was initialized by the first method invocation statement,
+so the second method invocation statement does not result in a
+compile-time error.
+
+
+The assignment expression,
+<span id="codeFragment">b1 = 1</span>,
+initializes variable 
+<span id="identifier">b1</span>
+with the value 1, and the same value is passed as an 
+argument to method
+<span id="codeFragment">m1(byte b1)</span>.
+The method invocation expression,
+<span id="codeFragment">m1(b1)</span>,
+invokes the same method,
+<span id="codeFragment">m1(byte b1)</span>.
+The argument of the third method invocation expression,
+<span id="codeFragment">m1(b1 == 1)</span>,
+is the result of the equality expression,
+<span id="codeFragment">b1 == 1</span>.
+The type of the result and the argument is
+<span id="type">boolean</span>,
+so the invoked method is 
+<span id="codeFragment">m1(boolean b1)</span>.
+
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">24</td><td align="center">a&nbsp;
+</td><td><span id="answertext">Prints: A0B0A1B1A1B2&nbsp;
+</span></td><td><span id="remark">
+Class 
+<span id="type">A</span>
+is the enclosing class of the inner class 
+<span id="type">B</span>.
+An instance of class
+<span id="type">B</span> 
+must be associated with an enclosing
+instance of class
+<span id="type">A</span>.
+In a static context such as the 
+<span id="identifier">main</span>
+method, instantiation of a named inner class
+requires the use of a qualified class instance
+creation expression of the form
+<span id="expression">Reference.new Identifier(ArgumentList</span><span id="subScript">opt</span><span id="expression">)</span>.
+The reference could be provided by
+a reference variable of the type of the enclosing class, or
+it could be provided by another class instance creation expression.
+
+At line 2, the qualified class instance creation expression
+<span id="expression">new A().new B()</span>
+first creates a new instance of the enclosing class
+<span id="type">A</span>,
+then it creates an instance of
+<span id="type">B</span>.
+The new instance of
+<span id="type">A</span>
+is the first instance created; so the name is 
+<span id="literal">A0</span>.
+The new instance of
+<span id="type">B</span>
+is the first instance created; so the name is
+<span id="literal">B0</span>.
+
+
+At line 3, the qualified class instance creation expression
+<span id="expression">a1.new B()</span>
+creates an instance of
+<span id="type">B</span>
+that is associated with a previously existing
+instance of class
+<span id="type">A</span> 
+that is referenced by variable
+<span id="identifier">a1</span>.
+The instance of class
+<span id="type">A</span> 
+referenced by variable
+<span id="identifier">a1</span>
+is the second instance created so the name is
+<span id="literal">A1</span>.
+The new instance of
+<span id="type">B</span>
+is the second instance created; so the name is
+<span id="literal">B1</span>.
+
+At line 4, a new instance of
+<span id="type">B</span>
+is created and associated with the instance of
+<span id="type">A</span> 
+this is referenced by variable
+<span id="identifier">a1</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">25</td><td align="center">c&nbsp;
+d&nbsp;
+e&nbsp;
+f&nbsp;
+</td><td><span id="answertext">The Ready state to the Running state&nbsp;
+</span><span id="answertext">The Running state to the Not-Runnable state&nbsp;
+</span><span id="answertext">The Running state to the Ready state&nbsp;
+</span><span id="answertext">The Not-Runnable state to the Ready state&nbsp;
+</span></td><td><span id="remark">
+A dead thread can not be restarted.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">26</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Prints: m3Cm2Bm1A&nbsp;
+</span></td><td><span id="remark">
+
+The method invocation expression,
+<span id="codeFragment">m3(new C())</span>,
+invokes method
+<span id="codeFragment">m3(C x)</span>,
+because the argument type 
+matches the parameter type of the method declaration exactly.
+Method 
+<span id="identifier">m3</span>
+uses the parameter as the argument of the next invocation expression,
+<span id="codeFragment">m2(x)</span>.
+Of the two overloaded versions of 
+<span id="identifier">m2</span>,
+the most specific is invoked,
+<span id="codeFragment">m2(B x)</span>.
+
+
+Type
+<span id="type">B</span>
+is a subclass of
+<span id="type">A</span>,
+so any invocation of 
+<span id="codeFragment">m2(B x)</span>
+could be handled by 
+<span id="codeFragment">m2(A x)</span>
+without causing a compile-time type error.  For that reason,
+<span id="codeFragment">m2(B x)</span>
+is more specific than
+<span id="codeFragment">m2(A x)</span>.
+
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">27</td><td align="center">h&nbsp;
+</td><td><span id="answertext">Prints: 121212&nbsp;
+</span></td><td><span id="remark">
+This trick question has a 
+<span id="keyWord">for</span> 
+loop nested inside of a
+<span id="keyWord">do</span>
+loop. 
+For each iteration, the values of 
+<span id="identifier">i</span>
+and
+<span id="identifier">j</span>
+are as follows: 
+<span id="output">(1,0)(2,0)(1,1)(2,1)(1,2)(2,2)</span>.  
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">28</td><td align="center">b&nbsp;
+e&nbsp;
+f&nbsp;
+</td><td><span id="answertext">The flow of control does not reach a particular point in the program.&nbsp;
+</span><span id="answertext">The default case of a switch statement is not reached.&nbsp;
+</span><span id="answertext">The <span id="keyWord">else</span> block of an if/else statement is not reached.&nbsp;
+</span></td><td><span id="remark">
+A control-flow invariant is placed at a point in the program
+that the programmer assumes will never be reached.  Two
+examples are the default case of a switch statement or the
+<span id="keyWord">else</span> block of an if/else statement. It makes
+no sense to use an assert statement to verify that the flow
+of control does reach a particular point in the program,
+because it is unlikely that an assertion error 
+is helpful when the program is found to be functioning
+correctly.
+An assert statement placed at the beginning of a method is
+generally used to check a precondition.  An assert
+statement that is placed at the end of a method to
+check the state of some variables is generally said to be
+checking a post condition.  However, it is also possible 
+that an assert statement placed at the end of a method 
+might also be checking a control-flow invariant. 
+The correct term depends on the usage.
+&nbsp;
+</span></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<center>
+<font size="-1"><em>
+    Copyright &copy; 2002-2003, Dan Chisholm<br>
+    All rights reserved.
+  </em></font>
+</center>
+</body>
+</html>
+<!-- text below generated by server. PLEASE REMOVE --><!-- Counter/Statistics data collection code --><script language="JavaScript" src="http://hostingprod.com/js_source/geov2.js"></script><script language="javascript">geovisit();</script><noscript><img src="http://visit.webhosting.yahoo.com/visit.gif?us1085419930" alt="setstats" border="0" width="1" height="1"></noscript>
+<IMG SRC="http://geo.yahoo.com/serv?s=76001404&t=1085419930" ALT=1 WIDTH=1 HEIGHT=1>

@@ -1,0 +1,884 @@
+<html xmlns:textBook="http://www.danchisholm.net/textBook">
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Answers: Certified Java Programmer Mock Exam</title>
+<meta content="noindex" name="robots">
+<style>
+<!--
+#question {font-size: 125%;}
+pre  {font: Arial}
+#strong1 {font-weight: bold}
+#bold {font-weight: bold}
+#codeFragment {font-family: "Courier"}
+#keyWord {font-family: "Courier"}
+#identifier {font-family: "Courier"}
+#type {font-family: "Courier"}
+#literal {font-family: "Courier"}
+#reservedWord {font-family: "Courier"}
+#keyTerm {font-style: italic}
+#codeFragmentBlock {font-family: "Courier"}
+#commandLine {font-family: "Courier"}
+#codeBlock {font-family: "Courier"}
+#statement {font-family: "Courier"}
+#expression {font-family: "Courier"}
+#superScript {font-size: 65%}
+#subScript {font-size: 65%}
+#output {font-size: 65%}
+-->
+</style>
+</head>
+<body>
+<table width="100%" border="0" cellpadding="2" cellspacing="0">
+<tbody align="left">
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td title="Get your questions answered here"><b>Ask a Question</b></td>
+</tr>
+<tr>
+<td><a href="mailto:scjpexam2000@yahoo.com">Send an email to me.</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td title="Get your questions answered here"><b>Java Question and Answer Forums</b></td>
+</tr>
+<tr>
+<td align="left"><a title="Get your questions answered here" target="_blank" href="http://saloon.javaranch.com/">JavaRanch Big Moose Saloon</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Get your questions answered here" target="_blank" href="http://www.jchq.net/discus/">Marcus Green's Discussion Forum</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Get your questions answered here" target="_blank" href="http://developer.java.sun.com/developer/community/">java.sun.com Forums, Chat and User Groups</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td title="Useful reference material."><b>Other Resources</b></td>
+</tr>
+<tr>
+<td align="left"><a title="Look up the answer yourself here" target="_blank" href="http://java.sun.com/docs/books/jls/second_edition/html/j.title.doc.html">Java Language Specification</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Look up the answer yourself here" target="_blank" href="http://java.sun.com/docs/books/vmspec/2nd-edition/html/VMSpecTOC.doc.html">Java Virtual Machine Specification</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Look up JavaDocs here" target="_blank" href="http://java.sun.com/j2se/1.4/docs/api/">Java 2 Platform, Standard Edition, v 1.4.0 API Specification</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td><b>Tutorials</b></td>
+</tr>
+<tr>
+<td align="left"><a title="Sun's Java Language Tutorial" target="_blank" href="http://java.sun.com/docs/books/tutorial/java/index.html">Learning the Java Language</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Sun's Java Language Tutorial with an Operator Precedence Chart" target="_blank" href="http://java.sun.com/docs/books/tutorial/java/nutsandbolts/expressions.html">Operator Precedence Chart, Expressions, Statements, Blocks</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Assertions Tutorial" target="_blank" href="http://java.sun.com/j2se/1.4/docs/guide/lang/assert.html">Programming with Assertions</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+</tbody>
+</table>
+<table border="1" width="100%">
+<caption>Answers: Certified Java Programmer Mock Exam</caption>
+<thead>
+<tr>
+<th>No.</th><th colspan="2">Answer</th><th>Remark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">1</td><td align="center">a&nbsp;
+</td><td><span id="answertext">Prints: 1,3&nbsp;
+</span></td><td><span id="remark">
+Variables of primitive type are passed to methods by value:
+Only a copy of the value of the variable
+is passed to the method.  While the method works with a
+local copy of the variable, the original 
+variable remains unchanged by any actions performed 
+on the method parameter.
+For that reason, method 
+<span id="identifier">m1</span>
+does not change the contents of the variable
+<span id="identifier">y</span>
+in the 
+<span id="identifier">main</span>
+method or the class variable 
+<span id="identifier">x</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">2</td><td align="center">f&nbsp;
+</td><td><span id="answertext">None of the above&nbsp;
+</span></td><td><span id="remark">
+One answer option reads as follows: 
+"Accessor methods are used to prevent fields from being set with invalid data."
+The answer would be correct if the word "Accessor" were replaced by
+the word "Mutator".
+Accessor methods are used to read data members;
+mutator methods are used to set data members.
+The mutator methods can validate the parameter values before
+the values are used to change the state of the internal data model.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">3</td><td align="center">a&nbsp;
+e&nbsp;
+h&nbsp;
+</td><td><span id="answertext"><span id="identifier">join</span>&nbsp;
+</span><span id="answertext"><span id="identifier">sleep</span>&nbsp;
+</span><span id="answertext"><span id="identifier">wait</span>&nbsp;
+</span></td><td><span id="remark">&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">4</td><td align="center">a&nbsp;
+c&nbsp;
+d&nbsp;
+</td><td><span id="answertext"><span id="identifier">append</span>&nbsp;
+</span><span id="answertext"><span id="identifier">delete</span>&nbsp;
+</span><span id="answertext"><span id="identifier">insert</span>&nbsp;
+</span></td><td><span id="remark">
+The <span id="type">StringBuffer</span> class has methods named <span id="identifier">append</span>, 
+<span id="identifier">delete</span> and <span id="identifier">insert</span>, but the <span id="type">String</span> class does not.
+A typical trick question will attempt to invoke
+<span id="type">StringBuffer</span> methods on a <span id="type">String</span> instance.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">5</td><td align="center">d&nbsp;
+</td><td><span id="answertext">Prints: 1.0,2.0&nbsp;
+</span></td><td><span id="remark">
+The 
+<textBook:name>Math.ceil</textBook:name>
+method name is not overloaded. The 
+<textBook:name>Math.ceil</textBook:name>
+method accepts an argument of type
+<span id="type">double</span> 
+and returns a 
+<span id="type">double</span>.  
+The returned value
+is the smallest whole number that is
+greater than or equal to the argument.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">6</td><td align="center">b&nbsp;
+</td><td><span id="answertext">Prints: false,true&nbsp;
+</span></td><td><span id="remark">
+The expression 
+<span id="expression">b1==b2</span>
+compares the references of two instances of 
+<span id="type">Byte</span>.
+The result is 
+<span id="literal">false</span>,
+because the instances are distinct.
+The expression 
+<span id="expression">b1.equals(b2)</span>
+compares the contents of two instances of 
+<span id="type">Byte</span>.  
+The result is 
+<span id="literal">true</span>,
+because the two instances contain the same value.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">7</td><td align="center">k&nbsp;
+</td><td><span id="answertext">None of the above&nbsp;
+</span></td><td><span id="remark">
+The binary representation of 256 is one bit that is set to one
+followed by eight bits that are set to zero.
+When 256 is converted to an eight bit 
+<span id="type">byte</span>
+value, the bit that
+is set to one is lost and only the bits that are set to zero
+remain.
+When 256 is converted to a short, no information is lost; so
+the value remains 256.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">8</td><td align="center">a&nbsp;
+</td><td><span id="answertext">Prints: long&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="identifier">Long.parseLong</span> 
+method returns a primitive
+<span id="type">long</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">9</td><td align="center">h&nbsp;
+</td><td><span id="answertext">Prints: true,true,true&nbsp;
+</span></td><td><span id="remark">
+<span id="literal">NaN</span>
+is the only value that is not equal to itself. The
+<textBook:name>Double.isNaN</textBook:name> 
+method returns the result of the expression
+<span id="expression">(v != v)</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">10</td><td align="center">e&nbsp;
+</td><td><span id="answertext">Prints: true,false,false&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="type">Boolean</span>
+constructor is overloaded:
+one version accepts a primitive 
+<span id="type">boolean</span>
+argument; the other accepts a 
+<span id="type">String</span>.
+If the 
+<span id="type">String</span>
+value is the word
+<span id="literal">true</span>,
+then the new 
+<span id="type">Boolean</span> 
+instance will contain the value 
+<span id="literal">true</span>.
+Both upper and lower case letters are acceptable.
+If the 
+<span id="type">String</span>
+contains any word other than
+<span id="literal">true</span>
+or if the reference is 
+<span id="type">null</span>,
+then the new instance will contain the value
+<span id="literal">false</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">11</td><td align="center">a&nbsp;
+</td><td><span id="answertext">Compile-time error at 1&nbsp;
+</span></td><td><span id="remark">
+The 
+<textBook:name>Float.toString</textBook:name>
+method is overloaded: 
+one declares no parameters and returns the value wrapped by the 
+<span id="type">Float</span>
+instance; the other accepts a primitive of type 
+<span id="type">float</span>. 
+
+The literal, 1.0, is of type 
+<span id="type">double</span> 
+and can not be implicitly narrowed to type
+<span id="type">float</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">12</td><td align="center">d&nbsp;
+</td><td><span id="answertext">false,true,true&nbsp;
+</span></td><td><span id="remark">
+The equality expression 
+<span id="expression">s1==s2</span>
+compares the reference values of two distinct instances of type
+<span id="type">Short</span>. 
+Since the instance are distinct, the equality expression is 
+<span id="literal">false</span>.
+The expression 
+<span id="expression">s1.equals(s2)</span>
+compares the values of two instances of type
+<span id="type">Short</span>. 
+Since both instances
+contain the value 1, the returned value is 
+<span id="literal">true</span>.
+The expression
+<span id="expression">a1==b1</span>
+compares the hash codes of two instances of 
+<span id="type">Short</span>.  
+The result is 
+<span id="literal">true</span>,
+because the two instances contain the same value.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">13</td><td align="center">c&nbsp;
+</td><td><span id="answertext"><span id="type">LinkedList</span>&nbsp;
+</span></td><td><span id="remark">
+<span id="type">ArrayList</span> 
+and
+<span id="type">Vector</span> 
+both use an array to store the
+elements of the list. When an element is inserted into
+the middle of the list the elements that follow the
+insertion point must be shifted to make room for the
+new element. The 
+<span id="type">LinkedList</span> 
+is implemented using a
+doubly linked list; an insertion requires
+only the updating of the links at the point of insertion.
+Therefore, the
+<span id="type">LinkedList</span> 
+allows for fast insertions and deletions.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">14</td><td align="center">d&nbsp;
+</td><td><span id="answertext">Prints: true,true&nbsp;
+</span></td><td><span id="remark">
+<span id="type">TreeSet</span> 
+implements the 
+<span id="type">Set</span> 
+interface and the
+<span id="type">SortedSet</span>
+interface.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">15</td><td align="center">a&nbsp;
+</td><td><span id="answertext">Prints: 1026&nbsp;
+</span></td><td><span id="remark">
+The hash code is calculated using all three array elements.
+Since the object is immutable, the hash code is only 
+calculated the first time the 
+<span id="identifier">hashCode</span> 
+method is invoked.  
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">16</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Compile-time error at 3.&nbsp;
+</span></td><td><span id="remark">
+The compiler creates a constructor for class 
+<span id="type">C</span> 
+implicitly.
+The implicitly created constructor accepts no parameters
+and has no 
+<span id="keyWord">throws</span> clause.
+The constructors for class
+<span id="type">B</span> 
+and class
+<span id="type">C</span> 
+both invoke the constructor for
+<span id="type">A</span>.
+The constructor for class
+<span id="type">A</span>
+declares
+<span id="type">Exception</span> in the 
+<span id="keyWord">throws</span>
+clause.  Since the constructors
+for 
+<span id="type">B</span>
+and 
+<span id="type">C</span>
+invoke the constructor for
+<span id="type">A</span> 
+implicitly, both
+<span id="type">B</span> 
+and
+<span id="type">C</span>
+must declare 
+<span id="type">Exception</span>
+in their 
+<span id="keyWord">throws</span>
+clause.  A
+compile-time error is generated at marker 3, because
+the default constructor does not declare 
+<span id="type">Exception</span>
+in the 
+<span id="keyWord">throws</span>
+clause.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">17</td><td align="center">a&nbsp;
+b&nbsp;
+c&nbsp;
+d&nbsp;
+e&nbsp;
+f&nbsp;
+</td><td><span id="answertext">1&nbsp;
+</span><span id="answertext">2&nbsp;
+</span><span id="answertext">3&nbsp;
+</span><span id="answertext">4&nbsp;
+</span><span id="answertext">5&nbsp;
+</span><span id="answertext">6&nbsp;
+</span></td><td><span id="remark">
+A variable that is local to a method can not 
+be accessed from outside of the class, so the access 
+modifiers are not useful and not legal.
+A variable that is local to a method can not
+be part of the persistent state of an object,
+so the 
+<span id="keyWord">transient</span>
+modifier is not useful and not legal.
+Local variables can not be shared between
+threads, so the 
+<span id="keyWord">volatile</span>
+modifier is not useful and not legal.
+A local variable can be declared 
+<span id="keyWord">final</span>
+to prevent
+its value from being assigned more than once.  If
+the value of the variable needs to be accessed from
+a local class or an anonymous class, then the local
+variable or method parameter must be declared 
+<span id="keyWord">final</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">18</td><td align="center">d&nbsp;
+</td><td><span id="answertext">The keyword, <span id="keyWord">super</span>, may be used in the body of a <span id="keyWord">static</span> method.&nbsp;
+</span></td><td><span id="remark">
+The keyword, 
+<span id="keyWord">this</span>,
+refers to the instance on which the method has been invoked.
+A 
+<span id="keyWord">static</span>
+method--also known as a 
+<span id="keyTerm">class method</span>--
+is not invoked on a particular instance of an object,
+but is instead invoked on the class.
+Since a
+<span id="keyWord">static</span>
+method is not associated with a particular instance,
+an attempt to use the keyword, 
+<span id="keyWord">this</span>,
+within the body of a
+<span id="keyWord">static</span>
+method results in a
+Compile-time error.
+Similarly, the keyword,
+<span id="keyWord">super</span>,
+can not be used within the body of a 
+<span id="keyWord">static</span>
+method.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">19</td><td align="center">c&nbsp;
+</td><td><span id="answertext">3&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="identifier">length</span>
+member of the array type is an attribute.
+A compile-time error is generated as a result
+of the attempt to access
+<span id="identifier">length</span>
+as though it were a method.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">20</td><td align="center">b&nbsp;
+</td><td><span id="answertext">Prints: String&nbsp;
+</span></td><td><span id="remark">
+
+A method invocation conversion can widen an
+argument of type 
+<span id="type">String</span>
+to match a method parameter of type
+<span id="type">Object</span>,
+so any argument that can be passed to
+<span id="codeFragment">m(String x)</span>
+without generating a compile-time type error
+can also be passed to 
+<span id="type">m(Object x)</span>.
+For that reason, we can say that
+<span id="codeFragment">m(String x)</span>
+is more specific than
+<span id="codeFragment">m(Object x)</span>. 
+
+
+The argument of the method invocation expression,
+<span id="codeFragment">m(null)</span>,
+is of type
+<span id="type">null</span> 
+and can be converted to either type
+<span id="type">String</span>
+or
+<span id="type">Object</span>
+by method invocation conversion, so
+both methods,
+<span id="codeFragment">m(String x)</span>
+and
+<span id="codeFragment">m(Object x)</span>,
+are applicable.
+
+
+The more specific of the two,
+<span id="codeFragment">m(String x)</span>,
+is chosen over the less specific,
+<span id="codeFragment">m(Object x)</span>.
+
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">21</td><td align="center">b&nbsp;
+</td><td><span id="answertext">Prints: P.printS1 Q.printS2&nbsp;
+</span></td><td><span id="remark">
+
+Suppose a method
+<span id="identifier">m1</span>
+is invoked using the method invocation expression
+<span id="expression">m1()</span>.
+If 
+<span id="identifier">m1</span>
+is a
+<span id="keyWord">static</span>
+member of the class where the invocation expression occurs,
+then that is the 
+implementation of the method that is invoked at run-time regardless
+of the run-time type of the object.
+If
+<span id="identifier">m1</span>
+is non-static,
+then the selected implementation is determined at run-time
+based on the run-time type of the object.
+The program invokes method
+<span id="identifier">printS1S2</span>
+on an instance of class
+<span id="type">Q</span>.
+
+
+The body of method 
+<span id="identifier">printS1S2</span>
+contains two method invocation expressions,
+<span id="expression">printS1()</span>
+and
+<span id="expression">printS2()</span>.
+Since method
+<span id="identifier">printS1</span>
+is static, the implementation declared in class 
+<span id="type">P</span>
+is invoked.
+Since 
+<span id="identifier">printS2</span>
+is non-static and the run-time type of the object is
+<span id="type">Q</span>,
+the invoked method is the one declared in class
+<span id="type">Q</span>.
+
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">22</td><td align="center">f&nbsp;
+</td><td><span id="answertext">Compile-time error&nbsp;
+</span></td><td><span id="remark">
+An instance of class Z must be associated with an enclosing
+instance of class D.
+In a static context, an unqualified class instance creation expression of the form
+<span id="expression">new ClassType(ArgumentList</span><span id="subScript">opt</span><span id="expression">) ClassBody</span><span id="subScript">opt</span>
+can not be used to create an instance of an inner class.
+Instead, a qualified class instance creation expression of the form
+<span id="expression">Reference.new Identifier(ArgumentList</span><span id="subScript">opt</span><span id="expression">) ClassBody</span><span id="subScript">opt</span>
+is required to create an association between an instance of the
+enclosing class and the new instance of the inner class.
+The reference could be provided by
+a reference variable of the type of the enclosing class, or
+it could be provided by a class instance creation expression such as
+<span id="expression">new D()</span>.
+In a static context, the expression
+<span id="expression">new D().new Z()</span>
+can be used to create the new instance of the enclosing class D
+and the new instance of the inner class Z.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">23</td><td align="center">a&nbsp;
+</td><td><span id="answertext">Prints: A&nbsp;
+</span></td><td><span id="remark">
+
+The reference
+<span id="identifier">c1</span>
+is of the superclass type, 
+<span id="type">A</span>;
+so it can be used to invoke only the method
+<span id="identifier">m1</span>
+declared in class
+<span id="type">A</span>.  
+The methods that overload the method name
+<span id="identifier">m1</span>
+in the subclasses,
+<span id="type">B</span>
+and
+<span id="type">C</span>,
+can not be invoked using the reference 
+<span id="identifier">c1</span>.
+
+A method invocation conversion promotes the argument
+referenced by 
+<span id="identifier">c2</span>
+from type
+<span id="type">C</span>
+to type
+<span id="type">A</span>,
+and the method declared in class 
+<span id="type">A</span>
+is executed.
+
+
+Class
+<span id="type">A</span>
+declares only one method,
+<span id="identifier">m1</span>.
+The single parameter is of type
+<span id="type">A</span>.
+
+Class 
+<span id="type">B</span>
+inherits the method declared in class
+<span id="type">A</span>
+and overloads the method name with a new method that has 
+a single parameter of type
+<span id="type">B</span>.
+
+Both methods sharing the overloaded name, 
+<span id="identifier">m1</span>,
+can be invoked using a reference of type
+<span id="type">B</span>; however,
+a reference of type 
+<span id="type">A</span>
+can be used to invoke only the method declared in class
+<span id="type">A</span>.
+
+Class 
+<span id="type">C</span>
+inherits the methods declared in classes
+<span id="type">A</span>
+and 
+<span id="type">B</span>
+and overloads the method name with a new method that has 
+a single parameter of type
+<span id="type">C</span>.
+
+All three methods sharing the overloaded name, 
+<span id="identifier">m1</span>,
+can be invoked using a reference of type
+<span id="type">C</span>; however,
+a reference of type 
+<span id="type">B</span>
+can be used to invoke only the method declared in class
+<span id="type">B</span>
+and the method declared in the superclass
+<span id="type">A</span>.
+
+The method invocation expression
+<span id="expression">c1.m1(c2)</span>
+uses reference
+<span id="identifier">c1</span>
+of type
+<span id="type">A</span>
+to invoke method 
+<span id="identifier">m1</span>.
+Since the reference
+<span id="identifier">c1</span>
+is of type 
+<span id="type">A</span>,
+the search for an applicable implementation of 
+<span id="identifier">m1</span>
+is limited to class 
+<span id="type">A</span>.
+The subclasses,
+<span id="type">B</span>
+and 
+<span id="type">C</span>,
+will not be searched; so the
+overloading methods declared in the
+subclasses can not be invoked
+using a reference of the superclass type.
+
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">24</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Prints: true,false&nbsp;
+</span></td><td><span id="remark">
+The
+<span id="type">StringBuffer</span>
+class does not override the
+<span id="identifier">equals</span>
+and 
+<span id="identifier">hashCode</span>
+methods of the
+<span id="type">Object</span>
+class.
+
+The
+<textBook:name>Object.equals</textBook:name>
+method does not return the value
+<span id="literal">true</span>
+unless the argument is a reference to the
+same object on which the method is invoked.
+For example, the method invocation expression
+<span id="expression">obj1.equals(obj2)</span>
+only produces the value
+<span id="literal">true</span>
+when 
+<span id="expression">obj1 == obj2</span> 
+is also 
+<span id="literal">true</span>.
+
+The
+<textBook:name>Object.hashCode</textBook:name>
+method tends to return distinct hashcode values for
+distinct objects regardless of the internal
+contents of the object.
+Suppose that the reference variables
+<span id="identifier">sb1</span>
+and
+<span id="identifier">sb2</span>
+are of type 
+<span id="type">StringBuffer</span>.
+The expression
+<span id="expression">sb1.hashCode() == sb2.hashCode()</span>
+will not produce the value
+<span id="literal">true</span>
+unless the expression
+<span id="expression">sb1 == sb2</span>
+is also 
+<span id="literal">true</span>.
+
+The
+<span id="type">String</span>
+class does override the
+<span id="identifier">equals</span>
+and 
+<span id="identifier">hashCode</span>
+methods of the
+<span id="type">Object</span>
+class.
+The
+<textBook:name>String.hashCode</textBook:name>
+method returns a hashcode value that is computed
+based on the contents of the
+<span id="type">String</span>
+object.
+
+Suppose that the reference variables
+<span id="identifier">s1</span>
+and
+<span id="identifier">s2</span>
+are of type 
+<span id="type">String</span>.
+
+The expression
+<span id="expression">s1.hashCode() == s2.hashCode()</span>
+must produce the value
+<span id="literal">true</span>
+anytime the method invocation expression
+<span id="expression">s1.equals(s2)</span>
+produces the value
+<span id="literal">true</span>.
+
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">25</td><td align="center">e&nbsp;
+</td><td><span id="answertext">Compile-time error&nbsp;
+</span></td><td><span id="remark">
+Variable 
+<span id="identifier">b1</span>
+is initialized to
+<span id="literal">false</span>,
+because it is a class member.
+The array component
+<span id="codeFragment">array[0]</span>
+is initialized to the default value, 
+<span id="literal">false</span>,
+of the array type,
+<span id="type">boolean[]</span>,
+even though the array is declared locally.
+Local variable
+<span id="identifier">b2</span>
+is not initialized, because it is local.
+A compile-time error
+is generated by the 
+statement that attempts to print the value of
+<span id="identifier">b2</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">26</td><td align="center">a&nbsp;
+</td><td><span id="answertext">Prints: 2,3,4,0,&nbsp;
+</span></td><td><span id="remark">
+The array initializer,
+<span id="codeFragment">{{1,2},{3,4,5},{6,7,8,9},{}}</span>,
+creates an array containing four components, and
+each is a reference to an array of type
+<span id="type">int[]</span>.
+The size of the first subarray is 2, the second is 3,
+the third is 4, and the fourth is zero.
+While the components of the array referenced by
+<span id="identifier">a1</span>
+are of type
+<span id="type">int[]</span>,
+the elements of the array referenced by 
+<span id="identifier">a1</span>
+are of type
+<span id="type">int</span>.&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">27</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Compile-time error&nbsp;
+</span></td><td><span id="remark">
+An anonymous class declaration can not contain an explicit
+declaration of a constructor.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">28</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Prints: 3,1&nbsp;
+</span></td><td><span id="remark">
+Method
+<span id="identifier">m1</span>
+is not able to change the value of the local variables that are
+declared in the
+<span id="identifier">main</span> 
+method and serve as the arguments in the method invocation expression.
+However, method
+<span id="identifier">m1</span>
+is able to modify the contents of the arrays that are referenced by
+the method arguments.
+&nbsp;
+</span></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<center>
+<font size="-1"><em>
+    Copyright &copy; 2002-2003, Dan Chisholm<br>
+    All rights reserved.
+  </em></font>
+</center>
+</body>
+</html>
+<!-- text below generated by server. PLEASE REMOVE --><!-- Counter/Statistics data collection code --><script language="JavaScript" src="http://hostingprod.com/js_source/geov2.js"></script><script language="javascript">geovisit();</script><noscript><img src="http://visit.webhosting.yahoo.com/visit.gif?us1085419850" alt="setstats" border="0" width="1" height="1"></noscript>
+<IMG SRC="http://geo.yahoo.com/serv?s=76001404&t=1085419850" ALT=1 WIDTH=1 HEIGHT=1>

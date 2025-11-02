@@ -1,0 +1,64 @@
+public class atestrun implements  Comparator<atestrun> {
+  int dishsize;
+
+    public static void main(String[] args) {
+        atestrun[] va = { new atestrun(40), new atestrun(200), new atestrun(60) };
+        Arrays.sort(va,va[0]);
+        int index = Arrays.binarySearch(va, new atestrun(40), va[0]);
+        System.out.println(index + ""   ); ---------------//output is 2
+        index = Arrays.binarySearch(va, new atestrun(80), va[0]);
+        System.out.println(index); //-------------output is -2
+
+    }
+    public int compare(atestrun a , atestrun b) {
+        return b.dishsize - a.dishsize;
+    }
+    atestrun(int d) {dishsize = d;}
+}
+
+
+  static   int err() throws Exception {
+        try { throw new IOException("..");
+    } catch (RuntimeException e ) {
+            throw new RuntimeException(e);
+        }
+      finally {
+            return -1;
+        }
+        }
+
+-----output is      sample         for the followowing code. 
+package com.Home;
+import java.io.IOException;
+import java.util.*;
+public final class atestrun {
+    class Inner {
+        void test() {
+            if (atestrun.this.flag) {
+                sample();
+            }
+        }
+    }
+
+    private boolean flag = true;
+
+    public void sample() {
+        System.out.println("sample");
+    }
+
+    public atestrun() {
+        (new Inner()).test();
+    }
+
+    public static void main(String[] args) {
+        new atestrun();
+    }
+}
+
+----------------
+five thread are accessing a shared resource. The common variale accessed byh all of the is 'x' and the common code
+being execuated by all of the is . 
+Ans should be : The value may differ/vary each time across runs. 
+
+for (int i =0; i < 10000000; i++ ){
+x = x+1; }

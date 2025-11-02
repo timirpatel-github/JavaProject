@@ -1,0 +1,954 @@
+<html xmlns:textBook="http://www.danchisholm.net/textBook">
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Answers: Certified Java Programmer Mock Exam</title>
+<meta content="noindex" name="robots">
+<style>
+<!--
+#question {font-size: 125%;}
+pre  {font: Arial}
+#strong1 {font-weight: bold}
+#bold {font-weight: bold}
+#codeFragment {font-family: "Courier"}
+#keyWord {font-family: "Courier"}
+#identifier {font-family: "Courier"}
+#type {font-family: "Courier"}
+#literal {font-family: "Courier"}
+#reservedWord {font-family: "Courier"}
+#keyTerm {font-style: italic}
+#codeFragmentBlock {font-family: "Courier"}
+#commandLine {font-family: "Courier"}
+#codeBlock {font-family: "Courier"}
+#statement {font-family: "Courier"}
+#expression {font-family: "Courier"}
+#superScript {font-size: 65%}
+#subScript {font-size: 65%}
+#output {font-size: 65%}
+-->
+</style>
+</head>
+<body>
+<table width="100%" border="0" cellpadding="2" cellspacing="0">
+<tbody align="left">
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td title="Get your questions answered here"><b>Ask a Question</b></td>
+</tr>
+<tr>
+<td><a href="mailto:scjpexam2000@yahoo.com">Send an email to me.</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td title="Get your questions answered here"><b>Java Question and Answer Forums</b></td>
+</tr>
+<tr>
+<td align="left"><a title="Get your questions answered here" target="_blank" href="http://saloon.javaranch.com/">JavaRanch Big Moose Saloon</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Get your questions answered here" target="_blank" href="http://www.jchq.net/discus/">Marcus Green's Discussion Forum</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Get your questions answered here" target="_blank" href="http://developer.java.sun.com/developer/community/">java.sun.com Forums, Chat and User Groups</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td title="Useful reference material."><b>Other Resources</b></td>
+</tr>
+<tr>
+<td align="left"><a title="Look up the answer yourself here" target="_blank" href="http://java.sun.com/docs/books/jls/second_edition/html/j.title.doc.html">Java Language Specification</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Look up the answer yourself here" target="_blank" href="http://java.sun.com/docs/books/vmspec/2nd-edition/html/VMSpecTOC.doc.html">Java Virtual Machine Specification</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Look up JavaDocs here" target="_blank" href="http://java.sun.com/j2se/1.4/docs/api/">Java 2 Platform, Standard Edition, v 1.4.0 API Specification</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td><b>Tutorials</b></td>
+</tr>
+<tr>
+<td align="left"><a title="Sun's Java Language Tutorial" target="_blank" href="http://java.sun.com/docs/books/tutorial/java/index.html">Learning the Java Language</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Sun's Java Language Tutorial with an Operator Precedence Chart" target="_blank" href="http://java.sun.com/docs/books/tutorial/java/nutsandbolts/expressions.html">Operator Precedence Chart, Expressions, Statements, Blocks</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Assertions Tutorial" target="_blank" href="http://java.sun.com/j2se/1.4/docs/guide/lang/assert.html">Programming with Assertions</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+</tbody>
+</table>
+<table border="1" width="100%">
+<caption>Answers: Certified Java Programmer Mock Exam</caption>
+<thead>
+<tr>
+<th>No.</th><th colspan="2">Answer</th><th>Remark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">1</td><td align="center">b&nbsp;
+d&nbsp;
+f&nbsp;
+</td><td><span id="answertext">Encapsulation enhances the maintainability of the code.&nbsp;
+</span><span id="answertext">A tightly encapsulated class allows access to data only through accessor and mutator methods.&nbsp;
+</span><span id="answertext">A tightly encapsulated class might have mutator methods that validate data before it is loaded into the internal data model.&nbsp;
+</span></td><td><span id="remark">
+The data members of a tightly encapsulated class are declared private;
+so changes to the data model are less likely to impact external code. 
+Access to internal data can be provided by 
+public accessor (i.e. get) and mutator (i.e. set) methods.
+The mutator methods can be used to validate the data before it is loaded 
+into the internal data model.
+The use of accessor and mutator
+methods is likely to increase the size of the code and slow
+execution speed.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">2</td><td align="center">e&nbsp;
+g&nbsp;
+</td><td><span id="answertext"><span id="identifier">sleep</span>&nbsp;
+</span><span id="answertext"><span id="identifier">yield</span>&nbsp;
+</span></td><td><span id="remark">&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">3</td><td align="center">d&nbsp;
+</td><td><span id="answertext">Prints: 1,2&nbsp;
+</span></td><td><span id="remark">
+The 
+<textBook:name>Math.round</textBook:name>
+method returns the floor of the 
+argument value plus 0.5. 
+If the argument is of type
+<span id="type">float</span>,
+then the return type is
+<span id="type">int</span>.  
+If the argument is of type
+<span id="type">double</span>,
+then the return type is 
+<span id="type">long</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">4</td><td align="center">b&nbsp;
+c&nbsp;
+e&nbsp;
+</td><td><span id="answertext">Compile-time error at 1&nbsp;
+</span><span id="answertext">Compile-time error at 2&nbsp;
+</span><span id="answertext">Compile-time error at 4&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="type">Byte</span>
+class has only two constructors: one accepts a primitive
+<span id="type">byte</span>;
+the other accepts a 
+<span id="type">String</span>.  
+The argument that appears in the class instance creation expression
+<span id="expression">new Byte(1)</span>
+is of type
+<span id="type">int</span>,
+but the compiler will not implicitly narrow 
+it to type
+<span id="type">byte</span>.
+The argument that appears in the class instance creation expression
+<span id="expression">new Byte('2')</span>
+is of type 
+<span id="type">char</span>, 
+but the compiler will not implicitly narrow it to type 
+<span id="type">byte</span>.
+At line 4, the result of the additive expression
+is of type 
+<span id="type">int</span>,
+but the variable is of type 
+<span id="type">byte</span>.
+The assignment expression generates a
+compile-time error. 
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">5</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Compile-time error&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="type">Integer</span>
+class has only two constructors: one accepts a primitive
+<span id="type">int</span>,
+and the other accepts a 
+<span id="type">String</span>. 
+
+The class instance creation expression
+<span id="expression">new Integer(primitiveLong)</span>
+generates a compile-time error,
+because the compiler will not apply an
+implicit narrowing conversion to the argument.
+For the same reason, the class instance creation expression
+<span id="expression">new Integer(primitiveFloat)</span>
+generates a compile-time error.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">6</td><td align="center">e&nbsp;
+</td><td><span id="answertext">Compile-time error&nbsp;
+</span></td><td><span id="remark">
+<span id="type">Long</span>
+has two constructors: one accepts an argument
+of type primitive
+<span id="type">long</span>;
+the other accepts an argument of type 
+<span id="type">String</span>. 
+The class instance creation expression
+<span id="expression">new Long(i1)</span>
+generates a
+compile-time error, 
+because there is no constructor that accepts a reference to
+an instance of type
+<span id="type">Long</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">7</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Compile-time error&nbsp;
+</span></td><td><span id="remark">
+The
+<span id="type">Double</span>
+constructor is overloaded: one accepts an argument of type primitive 
+<span id="type">double</span>; 
+the other accepts an argument of type 
+<span id="type">String</span>.
+There is no constructor
+that accepts a reference to an instance of type 
+<span id="type">Double</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">8</td><td align="center">d&nbsp;
+</td><td><span id="answertext">Prints: false,true,true&nbsp;
+</span></td><td><span id="remark">
+Four instances of type 
+<span id="type">Boolean</span>
+containing the value 
+<span id="literal">true</span>
+are created. The equality expression
+<span id="expression">b1==b2</span>
+evaluates to 
+<span id="literal">false</span>,
+because the unique instances of type
+<span id="type">Boolean</span> 
+have different reference values.
+The instance method
+<textBook:name>Boolean.booleanValue</textBook:name>
+returns a copy of the primitive 
+<span id="type">boolean</span>
+value that is contained by the instance.
+Since the  
+<span id="type">boolean</span>
+values of 
+<span id="identifier">b1</span>
+and 
+<span id="identifier">b2</span>
+are the same, the result of the equality expression
+<span id="expression">b1.booleanValue()==b2.booleanValue()</span>
+is 
+<span id="literal">true</span>.
+The 
+<span id="identifier">equals</span>
+method compares the values of the primitives
+that are wrapped by the 
+<span id="type">Boolean</span> 
+instances.  Since the wrapped primitive values are the same,
+the result of the method invocation expression
+<span id="expression">b3.equals(b4)</span>
+is 
+<span id="literal">true</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">9</td><td align="center">n&nbsp;
+</td><td><span id="answertext">Prints: 1.0,8.0,16.0,1.0,1.0,1.0&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="type">Float</span>
+constructor is overloaded: one version accepts a primitive
+of type 
+<span id="type">float</span>; 
+one accepts a primitive of type 
+<span id="type">double</span>;
+one accepts a
+<span id="type">String</span>
+representation of a floating-point literal.
+
+All numeric values can be promoted to type
+<span id="type">double</span>;
+so all numeric values are accepted
+by the 
+<span id="type">float</span>
+constructor.  
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">10</td><td align="center">f&nbsp;
+</td><td><span id="answertext">None of the above&nbsp;
+</span></td><td><span id="remark">
+None of the 
+<span id="type">String</span> 
+arguments would generate a 
+compile-time error,
+but two would generate a 
+run-time error.
+The argument 
+<span id="literal">1.0</span>
+would generate a 
+run-time error,
+because a floating-point value is not acceptable.
+The argument 
+<span id="literal">0x1</span>
+would generate a
+run-time error,
+because a hexadecimal integer literal is not acceptable.
+The argument must be a decimal integer literal.
+The leading 
+<span id="literal">0</span>
+of the argument
+<span id="literal">011</span>
+is ignored and the argument is 
+interpreted as a decimal integer literal.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">11</td><td align="center">e&nbsp;
+</td><td><span id="answertext"><span id="type">HashSet</span>&nbsp;
+</span></td><td><span id="remark">
+The elements of a 
+<span id="type">Map</span>
+are key/value pairs; so a 
+<span id="type">Map</span>
+is not a good choice. A
+<span id="type">List</span> 
+generally accepts
+duplicate elements. A 
+<span id="type">Set</span>  
+stores a collection of
+unique elements. Any attempt to store a duplicate
+element in a 
+<span id="type">Set</span>  
+is rejected. Adding and removing 
+an element in a 
+<span id="type">TreeSet</span> 
+involves walking the
+tree to determine the location of the element.
+A 
+<span id="type">HashSet</span>
+stores the elements in a hashtable; so
+elements in a 
+<span id="type">HashSet</span> 
+can be accessed almost as
+quickly as elements in an array as long as the
+hash function disperses the elements properly.
+Although the 
+<span id="type">LinkedHashSet</span> 
+is not among the answer options it could
+arguably satisfy the requirements.  However, the <span id="identifier">put</span> and
+<span id="identifier">remove</span>
+methods of the 
+<span id="type">LinkedHashSet</span> 
+are a little
+slower than the same methods of the 
+<span id="type">HashSet</span> 
+due to the
+need to maintain the linked list through the elements of
+the 
+<span id="type">LinkedHashSet</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">12</td><td align="center">d&nbsp;
+</td><td><span id="answertext">Prints: false,true,true&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="type">Map</span>
+interface does not extend 
+<span id="type">Collection</span>.
+The reference variable
+<span id="identifier">a1</span>
+refers to an instance of 
+<span id="type">HashMap</span>;
+so the relational expression
+<span id="expression">a1 instanceof Collection</span>
+returns the value
+<span id="literal">false</span>.
+The 
+<span id="type">List</span>
+and 
+<span id="type">Set</span> 
+interfaces extend the 
+<span id="type">Collection</span> 
+interface; so both 
+<span id="type">List</span> 
+and
+<span id="type">Set</span> 
+could be cast to type
+<span id="type">Collection</span>
+without generating a 
+<span id="type">ClassCastException</span>.
+Therefore, the second and third relational expressions return 
+<span id="literal">true</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">13</td><td align="center">b&nbsp;
+</td><td><span id="answertext">true&nbsp;
+</span></td><td><span id="remark">
+If two objects are equal according to the 
+<span id="identifier">equals</span>
+method, then the hashcodes produced by the 
+<span id="identifier">hashCode</span>
+method must also be equal. 
+If two objects
+are not equal according to the 
+<span id="identifier">equals</span> 
+method, then the
+hashcodes may or may not be equal.  It is preferable
+that unequal objects have different hashcodes, but that
+is not always possible.  Since the hash code value is a
+32 bit primitive 
+<span id="type">int</span>,
+it is not possible to produce a
+unique hash code for each value of a primitive 
+<span id="type">long</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">14</td><td align="center">e&nbsp;
+</td><td><span id="answertext">Prints: 2,5,8&nbsp;
+</span></td><td><span id="remark">
+Arrays 
+<span id="identifier">a1</span>, 
+<span id="identifier">a2</span>
+and
+<span id="identifier">a3</span>
+all contain 3 integers.
+The first element of the array has an index of 0 so
+an index of one refers to the second element of
+each array.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">15</td><td align="center">a&nbsp;
+b&nbsp;
+c&nbsp;
+</td><td><span id="answertext">The compiler will create a default constructor if no other constructor is declared.&nbsp;
+</span><span id="answertext">The default constructor takes no arguments.&nbsp;
+</span><span id="answertext">If a class A has a direct superclass, then the default constructor of class A invokes the no-argument constructor of the superclass.&nbsp;
+</span></td><td><span id="remark">
+If no constructor is declared explicitly, then
+the compiler will implicitly insert a default constructor.
+The default constructor takes no arguments.  The
+primordial class 
+<span id="type">Object</span>
+has no superclass; so
+the default constructor of type Object does not
+invoke a superclass constructor.  If a
+class A has a direct superclass, then the 
+default constructor of class A will
+invoke the no-argument superclass constructor.
+It is unlikely that the real exam would try to trick you
+with a question that requires you to know that the
+constructor of type
+<span id="type">Object</span>
+does not invoke a superclass constructor.
+For the purposes of the real exam, it might be
+safer to overlook that particular unique feature of type
+<span id="type">Object</span>. 
+
+If a subclass constructor attempts to invoke the
+no-argument superclass constructor when none exists, 
+then a compile-time error
+is generated.  
+The access modifier implicitly assigned 
+to the default constructor is the same as that 
+assigned to the class.
+The default constructor does not have a 
+<span id="keyWord">throws</span>
+clause.  Consequently, a compile-time error
+is generated if the no-argument constructor of the superclass has a 
+<span id="keyWord">throws</span>
+clause.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">16</td><td align="center">d&nbsp;
+</td><td><span id="answertext"><span id="keyWord">transient</span>&nbsp;
+</span></td><td><span id="remark">
+A 
+<span id="keyWord">transient</span>
+field is not part of the persistent state of an
+object, so it is not serialized. 
+A 
+<span id="keyWord">static</span>
+field is also not part of the persistent state of an
+object, and also is not serialized. 
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">17</td><td align="center">a&nbsp;
+b&nbsp;
+e&nbsp;
+f&nbsp;
+g&nbsp;
+</td><td><span id="answertext"><span id="keyWord">final</span>&nbsp;
+</span><span id="answertext"><span id="keyWord">private</span>&nbsp;
+</span><span id="answertext"><span id="keyWord">static</span>&nbsp;
+</span><span id="answertext"><span id="keyWord">synchronized</span>&nbsp;
+</span><span id="answertext"><span id="keyWord">native</span>&nbsp;
+</span></td><td><span id="remark">
+A 
+<span id="keyWord">final</span>
+or 
+<span id="keyWord">private</span> 
+method can not be overridden, and can not be 
+<span id="keyWord">abstract</span>.
+An 
+<span id="keyWord">abstract</span>
+method declaration provides no implementation
+of the method, and all implementation details are left to
+the overriding method in the subclass.
+The
+<span id="keyWord">synchronized</span>
+modifier specifies an implementation detail
+that can be omitted from the declaration of 
+an overriding method of a subclass,
+so it makes no sense to allow the use of the 
+<span id="keyWord">synchronized</span>
+modifier in an 
+<span id="keyWord">abstract</span>
+method declaration.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">18</td><td align="center">e&nbsp;
+</td><td><span id="answertext">Compile-time error at 3.&nbsp;
+</span></td><td><span id="remark">
+
+There is a 
+compile-time error
+at line 3. The 
+<span id="type">long</span>
+type variable,
+<span id="identifier">l</span>,
+can not be assigned to type  
+<span id="type">int</span>
+without an explicit cast.
+
+
+The statement,
+"<span id="statement">return l;</span>",
+is a 
+<span id="keyWord">return</span>
+statement with an expression,
+<span id="identifier">l</span>.
+A compile-time error occurs if the
+type of the expression is not assignable to the
+declared result type of the method.
+The declared result type of the method,
+<span id="identifier">m3</span>,
+is 
+<span id="type">int</span>.
+The type of the variable, 
+<span id="identifier">l</span>,
+is 
+<span id="type">long</span>,
+so an explicit cast is needed to perform the narrowing primitive conversion,
+"<span id="statement">return (int)l;</span>".
+
+
+The declarations of methods
+<span id="identifier">m1</span>
+and
+<span id="identifier">m2</span>
+do not generate
+compile-time errors,
+because the types of the expressions contained in the 
+return statements are assignable to type
+<span id="type">int</span>.
+
+
+Widening conversions from types 
+<span id="type">byte</span>,
+<span id="type">char</span>,
+or
+<span id="type">short</span>
+to type
+<span id="type">int</span>
+do not require an explicit cast.
+ 
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">19</td><td align="center">a&nbsp;
+d&nbsp;
+e&nbsp;
+h&nbsp;
+</td><td><span id="answertext">class <span id="type">A</span> extends <span id="type">Object</span>.&nbsp;
+</span><span id="answertext">The compiler will insert a default constructor implicitly.&nbsp;
+</span><span id="answertext">The default constructor has no <span id="keyWord">throws</span> clause.&nbsp;
+</span><span id="answertext">The default constructor invokes the no-parameter constructor of the superclass.&nbsp;
+</span></td><td><span id="remark">
+Field 
+<span id="identifier">i1</span>
+and
+<span id="identifier">m1</span>
+both have package access.
+When no constructor is declared explicitly the compiler
+will insert one implicitly.
+The implicitly declared default constructor will have the same
+access privileges as the class.  In this case, the class is 
+<span id="keyWord">public</span>,
+so the default constructor is also 
+<span id="keyWord">public</span>.
+The default constructor accepts no parameters and throws
+no exceptions.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">20</td><td align="center">a&nbsp;
+c&nbsp;
+e&nbsp;
+f&nbsp;
+g&nbsp;
+h&nbsp;
+</td><td><span id="answertext">abstract&nbsp;
+</span><span id="answertext">final&nbsp;
+</span><span id="answertext">private&nbsp;
+</span><span id="answertext">protected&nbsp;
+</span><span id="answertext">public&nbsp;
+</span><span id="answertext">static&nbsp;
+</span></td><td><span id="remark">
+The access modifiers, public, protected and private, can not
+be applied to a local class.
+The  protected and private access modifiers can be applied
+to member classes, but not to a top level class.
+The public modifier can be applied to a top level class
+or a member class, but not a local class.
+The static modifier can be applied to a member class, but not to
+a local class or top level class.
+The keywords extends and implements are not modifiers.
+The synchronized modifier can be applied to a method, but not to a class.
+The modifiers, transient and volatile, can be applied to a field, but not to a 
+class.  
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">21</td><td align="center">e&nbsp;
+</td><td><span id="answertext">Compile-time error.&nbsp;
+</span></td><td><span id="remark">
+The keyword, 
+<span id="keyWord">case</span>,
+is missing from the
+<span id="keyWord">case</span>
+labels.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">22</td><td align="center">b&nbsp;
+</td><td><span id="answertext">Prints: 0,0,1,1,0,1&nbsp;
+</span></td><td><span id="remark">
+The nested 
+<span id="keyWord">catch</span>
+clause is able to catch a 
+<span id="type">Level2Exception</span>
+or any subclass of it.  
+The 
+<span id="keyWord">switch</span>
+statement throws a 
+<span id="type">Level1Exception</span>
+that can not be caught by the nested 
+<span id="keyWord">catch</span>
+clause; so the nested
+<span id="keyWord">finally</span>
+block is executed as control passes to the first of the
+two outer 
+<span id="keyWord">catch</span> 
+clauses.
+The outer 
+<span id="keyWord">finally</span> 
+block is executed as control passes out of the
+<span id="keyWord">try</span>
+statement.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">23</td><td align="center">b&nbsp;
+</td><td><span id="answertext">Prints: ABC&nbsp;
+</span></td><td><span id="remark">
+Three methods overload the method name 
+<span id="identifier">m1</span>.
+Each has a single parameter of type
+<span id="type">A</span>
+or
+<span id="type">B</span>
+or
+<span id="type">C</span>.
+For any method invocation expression of the form
+<span id="expression">m1(referenceArgument)</span>,
+the method is selected based on the
+declared type of the variable 
+<span id="identifier">referenceArgument</span>--not
+the run-time type of the referenced object.
+
+The method invocation expression
+<span id="expression">d1.m1(c1)</span>
+uses reference
+<span id="identifier">d1</span>
+of type
+<span id="type">D</span>
+to invoke method 
+<span id="identifier">m1</span>
+on an instance of type
+<span id="type">D</span>.
+The argument,
+<span id="identifier">c1</span>,
+is a reference of type 
+<span id="type">A</span>
+and the run-time type of the referenced object is
+<span id="type">C</span>.
+
+The argument type is determined by the declared type
+of the reference variable 
+<span id="identifier">c1</span>--not
+the run-time type of the object referenced by
+<span id="identifier">c1</span>.
+The declared type of 
+<span id="identifier">c1</span>
+is type
+<span id="type">A</span>;
+so the method
+<span id="expression">m1(A a)</span>
+is selected.
+
+The declared type of 
+<span id="identifier">c2</span>
+is type
+<span id="type">B</span>;
+so the method invocation expression
+<span id="expression">d1.m1(c2)</span>
+invokes method
+<span id="codeFragment">m1(B b)</span>.
+
+The declared type of 
+<span id="identifier">c3</span>
+is type
+<span id="type">C</span>;
+so the method invocation expression
+<span id="expression">d1.m1(c3)</span>
+invokes method
+<span id="codeFragment">m1(C c)</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">24</td><td align="center">f&nbsp;
+</td><td><span id="answertext">Prints: BDE&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="identifier">substring</span> 
+method returns a new 
+<span id="type">String</span>
+instance that is a substring of the original 
+<span id="type">String</span>
+instance.  
+The single parameter form of the
+<span id="identifier">substring</span>
+method creates a new
+<span id="type">String</span>
+that begins at the index specified by the
+argument value.  The two parameter form creates a substring
+that starts at the index of the first parameter and
+ends at the index of the second parameter.  The character
+at the start index is included in the substring, but the
+character at the end index is not.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">25</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Prints: true,false&nbsp;
+</span></td><td><span id="remark">
+<textBook:name>String.equals</textBook:name> 
+overrides 
+<textBook:name>Object.equals</textBook:name>.  The 
+<textBook:name>String.equals</textBook:name>
+method compares the contents of the String instances--not the references.
+Since the contents of 
+<span id="identifier">s1</span>
+and 
+<span id="identifier">s2</span>
+are the same, the method invocation expression
+<span id="expression">s1.equals(s2)</span>
+produces the value 
+<span id="literal">true</span>.
+The
+<textBook:name>StringBuffer.equals</textBook:name>
+method does not override 
+<textBook:name>Object.equals</textBook:name>.
+The 
+<textBook:name>StringBuffer.equals</textBook:name>
+method compares the reference values--not the contents of the 
+<span id="type">StringBuffer</span> 
+instances.  Since the reference values
+<span id="identifier">sb1</span>
+and 
+<span id="identifier">sb2</span>
+are different, the method invocation expression
+<span id="expression">sb1.equals(sb2)</span>
+produces the value 
+<span id="literal">false</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">26</td><td align="center">e&nbsp;
+</td><td><span id="answertext">Prints: 2,3,5&nbsp;
+</span></td><td><span id="remark">
+
+Each of the three array variable declarations,
+<span id="identifier">a1</span>, 
+<span id="identifier">a2</span> 
+and 
+<span id="identifier">a3</span>,
+is different
+in terms of the position of the square brackets,
+but each declares a variable of type
+<span id="type">int[][]</span>.
+Each of the three declarations contains an array initializer.
+In each case, the initializer could be simplified as follows:
+<span id="codeFragment">{{1,2},{3,4,5}}</span>.
+
+
+The initializer creates an array containing two components, and
+each is a reference to an array containing components of type
+<span id="type">int</span>.
+The size of each of the subarrays is different:
+The size of the first is 
+2 and the second is 3.
+The array access expression,
+<span id="codeFragment">a1[0][1]</span> =
+<span id="codeFragment">a[1st subarray][2nd component]</span> = 2.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">27</td><td align="center">a&nbsp;
+d&nbsp;
+</td><td><span id="answertext">Assertions should not be used to validate arguments passed to public methods.&nbsp;
+</span><span id="answertext">Assertions should not be used to perform processing that is required for the normal operation of the application.&nbsp;
+</span></td><td><span id="remark">
+Assertions may be enabled or disabled at run time.  Since
+assertions are not always enabled, they should not be
+used to validate the parameters of public methods.  Parameter
+checking is typically published in the API specification
+of a method and must be enforced even when assertions
+are not enabled.  Rather than use an assertion,
+an appropriate runtime exception should be thrown such as
+<span id="type">IllegalArgumentException</span>,
+<span id="type">IndexOutOfBoundsException</span>,
+or 
+<span id="type">NullPointerException</span>. 
+However, an assertion may be
+used to validate the parameters of a nonpublic method.
+Since assertions are not always enabled, an assertion should
+not be used to perform operations that are required for the
+normal operation of the program.  For example, the boolean
+expression of an assertion should not be used to produce the
+side effect of incrementing a variable that controls a
+loop statement.  If assertions are disabled then the loop
+is unlikely to function as intended.  Section 14.20 of the
+Java Language Specification defines "unreachable"
+statements.  If an assert statement is "unreachable"
+as defined by the JLS, then a 
+compile-time error is generated.
+In contrast, a programmer may believe that some points
+in the code will not be reached as a result of design
+assumptions.  For example, a programmer may believe that
+the default case of a switch statement will never be
+reached.  An assertion can be placed in the default
+case to verify the behavior of the switch statement.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">28</td><td align="center">e&nbsp;
+</td><td><span id="answertext">Indeterminate.&nbsp;
+</span></td><td><span id="remark">
+If method 
+<span id="identifier">m2</span>
+causes a reference to be saved 
+for each object that is passed in
+as an argument, then none of the objects are eligible for 
+garbage collection when line 3 begins.  Since
+we don't know what method 
+<span id="identifier">m2</span>
+might be doing, we can not know if the objects are
+eligible for garbage collection.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">29</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Compile-time error&nbsp;
+</span></td><td><span id="remark">
+When an anonymous class declaration is the last thing that
+appears in a statement, then a semicolon must follow the
+declaration.
+Anonymous class declarations provide an excellent opportunity
+for trick questions involving statements with missing 
+semicolons.
+&nbsp;
+</span></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<center>
+<font size="-1"><em>
+    Copyright &copy; 2002-2003, Dan Chisholm<br>
+    All rights reserved.
+  </em></font>
+</center>
+</body>
+</html>
+<!-- text below generated by server. PLEASE REMOVE --><!-- Counter/Statistics data collection code --><script language="JavaScript" src="http://hostingprod.com/js_source/geov2.js"></script><script language="javascript">geovisit();</script><noscript><img src="http://visit.webhosting.yahoo.com/visit.gif?us1085419802" alt="setstats" border="0" width="1" height="1"></noscript>
+<IMG SRC="http://geo.yahoo.com/serv?s=76001404&t=1085419802" ALT=1 WIDTH=1 HEIGHT=1>

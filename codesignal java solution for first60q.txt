@@ -1,0 +1,2183 @@
+
+Given a sorted array of integers a, your task is to determine which element of a is closest to all other values of a. In other words, find the element
+ x in a, which minimizes the following sum:
+
+abs(a[0] - x) + abs(a[1] - x) + ... + abs(a[a.length - 1] - x) (where abs denotes the absolute value)
+
+If there are several possible answers, output the smallest one.ExampleFor a = [2, 4, 7], the output should be solution(a) = 4.
+int solution(int[] A) {
+    return A[(A.length-1)/2]; 
+}
+
+int absoluteValuesSumMinimization(int[] a) {
+    int absMin = -1;
+    int absSum = (int)Math.pow(10, 7);
+    for (int i = 0; i < a.length; i++){
+        int sum = 0;
+        for (int j = 0; j < a.length; j++){
+            sum += Math.abs(a[j] - a[i]);
+        }
+        if (sum < absSum) {
+            absMin = a[i];
+            absSum = sum;
+        }
+    }
+    return absMin;
+}
+--------------------------------------------
+Write a function that returns the sum of two numbers.
+int add(int param1, int param2) {
+    return param1 + param2;
+}
+--------------------------------------------
+Given a rectangular matrix of characters, add a border of asterisks(*) to it.ExampleFor
+
+picture = ["abc",
+           "ded"]
+the output should be
+
+solution(picture) = ["*****",
+                      "*abc*",
+                      "*ded*",
+                      "*****"]
+String[] addBorder(String[] picture) {
+    
+    String[] result = new String[picture.length+2];
+    result[0] = result[result.length-1] = "";
+    
+    for (int i = 0; i < result.length; i++) {
+        if (i == 0 || i == result.length-1) {
+            for (int j = 0; j < picture[0].length() + 2; j++){
+                result[i]  += "*" ;  
+            }
+        }
+        else {
+            result[i] = "*" + picture[i-1] + "*";
+        }
+    }
+    return result;
+}
+--------------------------------------------
+Given an array of integers, find the pair of adjacent elements that has the largest product and return that product.
+Example
+For inputArray = [3, 6, -2, -5, 7, 3], the output should be solution(inputArray) = 21.
+7 and 3 produce the largest product.
+int adjacentElementsProduct(int[] inputArray) {
+    int max = inputArray[0] * inputArray[1];
+    for(int i =1; i <= inputArray.length - 2; i++){
+        int product = inputArray[i] * inputArray[i+1];
+        if(product > max){
+            max = product;
+        }
+    }
+    return max;
+}
+-------------------------------------------------
+Given an array of strings, return another array containing all of its longest strings.
+For inputArray = ["aba", "aa", "ad", "vcd", "aba"], the output should be solution(inputArray) = ["aba", "vcd", "aba"].
+String[] allLongestStrings(String[] inputArray) {
+    int maxLength = 0;
+    ArrayList<String> longest = new ArrayList<>();
+    for(String s: inputArray){
+        if(s.length() == maxLength){
+            longest.add(s);
+        }
+        if(s.length() > maxLength){
+            maxLength = s.length();
+            longest.clear();
+            longest.add(s);
+        }
+    }
+    String [] result = longest.toArray(new String[longest.size()]);
+    return result;
+}
+---------------------------------------
+Given a sequence of integers as an array, determine whether it is possible to obtain a strictly increasing sequence by removing no more than one element from the array
+For sequence = [1, 3, 2, 1], the output should be
+solution(sequence) = false.
+
+There is no one element in this array that can be removed in order to get a strictly increasing sequence.
+For sequence = [1, 3, 2], the output should be solution(sequence) = true.
+
+You can remove 3 from the array to get the strictly increasing sequence [1, 2]. Alternately, you can remove 2 to get the strictly increasing sequence [1, 3].
+boolean almostIncreasingSequence(int[] sequence) {
+
+    if(LongestIncreasingSubsequenceLength(sequence,sequence.length) == sequence.length - 1){
+        return true;
+    }
+    return false;
+}
+
+int CeilIndex(int A[], int l, int r, int key){
+
+    while (r - l > 1){
+        int m = l + (r - l)/2;
+        if (A[m]>=key)
+            r = m;
+        else
+            l = m;
+    }
+    return r;
+}
+
+int LongestIncreasingSubsequenceLength(int A[], int size){
+
+    int[] tailTable   = new int[size];
+    int len; 
+    tailTable[0] = A[0];
+    len = 1;
+        
+    for (int i = 1; i < size; i++){
+        if (A[i] < tailTable[0])
+            tailTable[0] = A[i];
+        else if (A[i] > tailTable[len-1])
+            tailTable[len++] = A[i];
+        else
+            tailTable[CeilIndex(tailTable, -1, len-1, A[i])] = A[i];
+    }
+    return len;
+}
+-------------------------------------------------------------------
+Given a string, your task is to replace each of its characters by the next one in the English alphabet; i.e. replace a with b, replace b with c, etc (z would be replaced by a).
+
+Example For inputString = "crazy", the output should be solution(inputString) = "dsbaz".
+----
+String solution(String inputString)
+{
+    return new String(inputString.chars().map(x -> (x - 'a' + 1) % 26 + 'a').toArray(), 0, inputString.length());
+}
+String solution(String inputString) {
+    char[] ss = inputString.toCharArray();
+    for (int i = 0; i < ss.length; ++i) {
+        ss[i]++;
+        if (ss[i] > 'z')
+            ss[i] = 'a';
+    }
+    return new String(ss);
+}
+
+String alphabeticShift(String inputString) {
+    char[] tempCharArray  = inputString.toCharArray();
+    for (int i = 0; i < tempCharArray.length; i++){
+        if (tempCharArray[i] == 'z'){
+            tempCharArray[i] = 'a';
+        }
+         else {
+             tempCharArray[i]++;
+        }      
+    }
+    return String.copyValueOf(tempCharArray);
+}
+-------------------------------------------------------------------
+ String alphabeticShift(String inputString) {
+    char[] tempCharArray  = inputString.toCharArray();
+    for (int i = 0; i < tempCharArray.length; i++){
+        if (tempCharArray[i] == 'z'){
+            tempCharArray[i] = 'a';
+        }
+         else {
+             tempCharArray[i]++;
+        }      
+    }
+    return String.copyValueOf(tempCharArray);
+}
+-----------------------------------------------------------------------------------
+Several people are standing in a row and need to be divided into two teams. The first person goes into team 1, the second goes into team 2,
+ the third goes into team 1 again, the fourth into team 2, and so on.
+
+You are given an array of positive integers - the weights of the people. Return an array of two integers, where the first element is the total 
+weight of team 1, and the second element is the total weight of team 2 after the division is complete.
+int[] alternatingSums(int[] a) {
+    int[] result = new int[2];
+    for(int i = 0; i < a.length; i++){
+        result[i % 2] += a[i];
+    }
+    return result;
+}
+---------------------------------------------------------------------
+Call two arms equally strong if the heaviest weights they each are able to lift are equal.
+Call two people equally strong if their strongest arms are equally strong (the strongest arm can be both the right and the left), and so are their weakest arms.
+Given your and your friend's arms' lifting capabilities find out if you two are equally strong.
+For yourLeft = 10, yourRight = 15, friendsLeft = 15, and friendsRight = 10, the output should be
+solution(yourLeft, yourRight, friendsLeft, friendsRight) = true;
+
+boolean areEquallyStrong(int yourLeft, int yourRight, int friendsLeft, int friendsRight) {
+    return (yourLeft == friendsRight && yourRight == friendsLeft) || (yourLeft == friendsLeft && yourRight == friendsRight);
+}
+boolean solution(int yourLeft, int yourRight, int friendsLeft, int friendsRight) {
+if (
+    (Math.max(yourLeft,yourRight) == Math.max(friendsLeft,friendsRight)) 
+&&  (Math.min(yourLeft,yourRight) == Math.min(friendsLeft,friendsRight))
+)
+return true;
+else
+ return false;
+}
+-----------------------------------------------------------------------------
+Given an array of integers, replace all the occurrences of elemToReplace with substitutionElem.
+For inputArray = [1, 2, 1], elemToReplace = 1, and substitutionElem = 3, the output should be
+solution(inputArray, elemToReplace, substitutionElem) = [3, 2, 3]. called arrayReplace
+
+int[] solution(int[] inputArray, int elemToReplace, int substitutionElem) {
+
+    for ( int i = 0 ; i < inputArray.length ; i ++ )  {
+        if (inputArray[i] == elemToReplace){
+            inputArray[i] = substitutionElem;
+        }
+    
+}return inputArray;
+}
+
+int[] solution(int[] inputArray, int elemToReplace, int substitutionElem) {
+    return Arrays.stream(inputArray)
+    .map(o -> o == elemToReplace ? substitutionElem : o)
+       .toArray();
+}
+-----------------------------------------------------------------------------
+-----------------------------------------------------------------------------
+Two arrays are called similar if one can be obtained from another by swapping at most one pair of elements in one of the arrays.
+Given two arrays a and b, check whether they are similar. Example
+
+For a = [1, 2, 3] and b = [1, 2, 3], the output should be solution(a, b) = true.
+
+The arrays are equal, no need to swap any elements. 
+For a = [1, 2, 3] and b = [2, 1, 3], the output should be solution(a, b) = true.
+boolean areSimilar(int[] a, int[] b) {
+    int firstNonmatchIndex = - 1;
+    int nonMatchCount = 0;
+    for (int i = 0; i < a.length; i++){
+        if(a[i] != b[i]){
+            nonMatchCount++;
+            if (firstNonmatchIndex < 0){
+                firstNonmatchIndex = i; 
+            }
+            else if (a[firstNonmatchIndex] != b[i] || a[i] != b[firstNonmatchIndex] || nonMatchCount > 2){
+                return false;
+            }      
+        }
+    } 
+    return true;
+}
+--------------------------------------------
+You are given an array of integers. On each move you are allowed to increase exactly one of its element by one. Find the minimal number of moves 
+required to obtain a strictly increasing sequence from the input.
+
+Example For inputArray = [1, 1, 1], the output should be solution(inputArray) = 3.
+int arrayChange(int[] inputArray) {
+    int sum = 0;
+    for(int i = 0; i < inputArray.length - 1; i++){
+        if(inputArray[i + 1] <= inputArray[i]){
+            int temp = inputArray[i] - inputArray[i + 1]  + 1;
+            sum += temp;
+            inputArray[i + 1] = temp + inputArray[i + 1];
+        }
+    } 
+    return sum;
+}
+--------------------------------------------------------
+Caring for a plant can be hard work, but since you tend to it regularly, you have a plant that grows consistently. Each day, its height increases by a fixed amount represented by the integer upSpeed. But due to lack of sunlight, the plant decreases in height every night, by an amount represented by downSpeed.
+
+Since you grew the plant from a seed, it started at height 0 initially. Given an integer desiredHeight, your task is to find how many days it'll take for the plant to reach this height.
+For upSpeed = 100, downSpeed = 10, and desiredHeight = 910, the output should be solution(upSpeed, downSpeed, desiredHeight) = 10.
+int solution(int upSpeed, int downSpeed, int desiredHeight) {
+  int curhgt = 0;
+  int cntday = 0;
+  while(true) {
+      curhgt += upSpeed;
+      cntday += 1;
+      if (curhgt >= desiredHeight) break;
+      curhgt -= downSpeed;
+      
+  }
+    return cntday;
+}
+
+  
+--------------------------------------------------------
+int solution(int upSpeed, int downSpeed, int desiredHeight)
+{
+    // The height after x days (up - down) * (x - 1) + up
+    // We want dh <= (u - d) * (x - 1) + u
+    // (dh - u) / (u - d) + 1 <= x
+    return Math.max(0, (int) Math.ceil((double) (desiredHeight - upSpeed) / (upSpeed - downSpeed))) + 1;
+}
+
+--------------------------------------------------------
+int solution(int u, int d, int h) {
+    return h<=u?1:(int)(h-u-1)/(u-d)+2;}
+----------------------------------------------------------
+Given array of integers, find the maximal possible sum of some of its k consecutive elements.
+
+Example
+
+For inputArray = [2, 3, 5, 1, 6] and k = 2, the output should be
+solution(inputArray, k) = 8.
+All possible sums of 2 consecutive elements are:
+
+2 + 3 = 5;
+3 + 5 = 8;
+5 + 1 = 6;
+1 + 6 = 7.
+Thus, the answer is 8.
+int solution(int[] inputArray, int k) {
+    int largestSum = 0, currSum = 0;
+    // use a for loop with an elegant algorithm to avoid nested-loops
+    for (int i = 0; i < inputArray.length; i++) {
+        if ((i - k) >= 0) currSum -= inputArray[i - k]; // start deleting unnecessary elements
+        currSum += inputArray[i]; // add the element to be added
+        if (currSum > largestSum) largestSum = currSum; // check for the largest sum
+    }
+    return largestSum;
+}
+
+int arrayMaxConsecutiveSum(int[] inputArray, int k) {
+    int max = 0;
+    for (int i = 0; i < inputArray.length-k+1; i++){
+        int sum = 0;
+        for(int j = 0; j < k; j++){
+            sum += inputArray[i+j];
+        }
+        max = Math.max(max, sum);
+    }
+    return max;
+}---------------------------------------------------------
+Given an array of integers, find the maximal absolute difference between any two of its adjacent elements.
+
+Example, For inputArray = [2, 4, 1, 0], the output should be solution(inputArray) = 3.
+
+int solution(int[] inputArray) {
+    int count = 0;
+for (int i = 0; i< inputArray.length; i++) 
+       if (i == 0 )  count = 0;
+    else if ((Math.abs(inputArray[i] - inputArray[i-1])) >= count)
+     count = (Math.abs(inputArray[i] - inputArray[i-1])); 
+     return count;
+
+}
+
+
+int arrayMaximalAdjacentDifference(int[] inputArray) {
+    int max = 0;
+    for (int i = 0 ; i < inputArray.length - 1; i++){
+        int diff = Math.abs(inputArray[i]  - inint[] arrayReplace(int[] inputArray, int elemToReplace, int substitutionElem) {
+    for (int i = 0; i < inputArray.length; i++){
+        if (inputArray[i] == elemToReplace){
+            inputArray[i] = substitutionElem;
+        }
+    }
+    return inputArray;
+}putArray[i+1]);
+        if (diff > max) { max = diff; }
+    }
+    return max;
+}
+--------------------------------------------------
+Given the positions of a white bishop and a black pawn on the standard chess board, determine whether the bishop can capture the pawn in one move.
+
+The bishop has no restrictions in distance for each move, but is limited to diagonal movement. Check out the example below to see how it can move:
+For bishop = "a1" and pawn = "c3", the output should be solution(bishop, pawn) = true.
+boolean solution(String bishop, String pawn) {
+    return(Math.abs(bishop.charAt(0) - pawn.charAt(0))) == (Math.abs(bishop.charAt(1) - pawn.charAt(1)));
+ }
+
+boolean bishopAndPawn(String bishop, String pawn) {
+        return Math.abs(bishop.charAt(0) - pawn.charAt(0)) == Math.abs(bishop.charAt(1) - pawn.charAt(1));
+}
+----------------------------------------------
+Last night you partied a little too hard. Now there's a black and white photo of you that's about to go viral! You can't let this ruin your reputation, so you want to apply the box blur algorithm to the photo to hide its content.
+The pixels in the input image are represented as integers. The algorithm distorts the input image in the following way: Every pixel x in the output image has a value equal to the average value of the pixel values from the 3 × 3 square that has its center at x, including x itself. All the pixels on the border of x are then removed.
+Return the blurred image as an integer, with the fractions rounded down.
+Example image = [[1, 1, 1], 
+                 [1, 7, 1], 
+                 [1, 1, 1]] the output should be solution(image) = [[1]].
+int[][] solution(int[][] image) {
+    int[][] result = new int[image.length-2][image[0].length-2];
+    for (int i = 1; i < image.length-1; i++) {
+        for (int j = 1; j < image[i].length-1; j++) {
+            result[i-1][j-1] = avg(image, i, j);
+        }
+    }
+    return result;
+}
+
+int avg(int[][] image, int x, int y) {
+    int sum = 0;
+    for (int i = x-1; i <= x+1; i++) {
+        for (int j = y-1; j <= y+1; j++) {
+            sum += image[i][j];
+        }
+    }
+    return sum / 9;
+}
+----
+int[][] boxBlur(int[][] image) {
+    int blurredImage[][] = new int[image.length - 2][image[0].length-2];
+
+    for (int i = blurredImage.length; i > 0; i--){
+        for (int j = blurredImage[0].length; j > 0; j--){
+            blurredImage[i-1][j-1] = (image[i-1][j-1] 
+                                      + image[i-1][j]
+                                      + image[i-1][j+1] 
+                                      + image[i][j-1]
+                                      + image[i][j]
+                                      + image[i][j+1]
+                                      + image[i+1][j-1] 
+                                      + image[i+1][j]
+                                      + image[i+1][j+1]
+                                     )/9;
+        }
+    }
+    return blurredImage; 
+}
+---------------------------------------------------------------------------
+Given a year, return the century it is in. The first century spans from the year 1 up to and including the year 100, the second - from the year 101 up to and including the year 200, etc.
+int centuryFromYear(int year) {
+    int century = year / 100;
+    if ((year % 100) > 0)
+        century++;
+    return century;
+}
+--------------------------------------------
+Given a string, find the shortest possible string which can be achieved by adding characters to the end of initial string to make it a palindrome.
+
+Example
+
+For st = "abcdc", the output should be solution(st) = "abcdcba".
+
+String buildPalindrome(String st) {
+    String palindrome = "";
+    String leftString = "";
+    int i;
+    for (i = 0; i < st.length(); i++){
+        String potentialPalindrome = st.substring(i, st.length());
+        if(isPalindrome(potentialPalindrome)){
+            palindrome = potentialPalindrome;
+            if (st.length() == palindrome.length()) return palindrome;
+            break;
+        }
+    }
+    return st + new StringBuilder(st.substring(0, i)).reverse();
+}
+---
+String solution(String st) {
+
+        String rs = new StringBuffer(st).reverse().toString();
+
+        for (int i = 0; i < st.length(); i++) {
+			
+		if (rs.startsWith(st.substring(i))) {
+			//System.out.println(rs + " :: " + st.substring(i));
+			return st.substring(0, i) + rs;
+		}
+	}
+		
+	return "?";
+}
+--------------------
+public static boolean isPalindrome(String s){
+    return s.equals(new StringBuilder(s).reverse().toString());
+}
+----------------------------------------------
+Given the string, check if it is a palindrome.
+boolean checkPalindrome(String inputString) {
+	StringBuilder sBuilder = new StringBuilder(inputString);
+	return inputString.equals(sBuilder.reverse().toString());
+}
+-----------------------------------------------
+        String rs = new StringBuffer(st).reverse().toString();
+        for (int i = 0; i < st.length(); i++) {
+	if (rs.startsWith(st.substring(i))) {
+	//System.out.println(rs + " :: " + st.substring(i));
+	return st.substring(0, i) + rs;
+	 }
+	}
+		
+	return "?";
+--------------------
+Given two cells on the standard chess board, determine whether they have the same color or not.
+
+Example For cell1 = "A1" and cell2 = "C3", the output should be solution(cell1, cell2) = true.
+----
+boolean solution(String cell1, String cell2) {
+    return Math.abs(cell1.charAt(0) - cell2.charAt(0)) % 2 == Math.abs(cell1.charAt(1) - cell2.charAt(1)) % 2;
+}
+
+boolean chessBoardCellColor(String cell1, String cell2) {
+    boolean firstCharIsEven = cell1.charAt(0) % 2 == 0;
+    boolean firstNumIsEven = cell1.charAt(1) % 2 == 0;
+    boolean secondCharIsEven = cell2.charAt(0) % 2 == 0;
+    boolean secondNumIsEven = cell2.charAt(1) % 2 == 0;
+        
+    return ((firstCharIsEven == firstNumIsEven) && (secondCharIsEven == secondNumIsEven)) 
+            || ((firstCharIsEven == secondNumIsEven) && (firstNumIsEven == secondCharIsEven))
+            || cell1.compareTo(cell2) == 0;
+}
+-----------------------------------------------------------------------
+Given a position of a knight on the standard chessboard, find the number of different moves the knight can perform.
+The knight can move to a square that is two squares horizontally and one square vertically, or two squares vertically and one square horizontally away from it. The complete move therefore looks like the letter L. Check out the image below to see all valid moves for a knight piece that is placed on one of the central squares
+For cell = "a1", the output should be solution(cell) = 2
+int chessKnight(String cell) {
+    int[][] passCells = {{ 1, 2},{ 2, 1},
+                         {-1, 2},{ 1,-2},
+                         {-2, 1},{ 2,-1},
+                         {-1,-2},{-2,-1}};
+    int count = 0;
+    for (int i = 0; i < passCells.length; i++){
+        int distanceColumn = cell.charAt(0) + passCells[i][0];
+        int distanceRow = cell.charAt(1) + passCells[i][1];
+        if (distanceColumn > 96 && distanceColumn < 105 &&
+            distanceRow > 48 && distanceRow < 57){
+            count++;
+        }
+    }
+    return count;
+}
+-------------------------------------------
+int solution(String cell) {
+    int moves = 8;
+    if (cell.charAt(0) == 'b' || cell.charAt(0) == 'g') {
+        moves -= 2;
+    }
+    if (cell.charAt(1) == '2' || cell.charAt(1) == '7') {
+        moves -= 2;
+    }
+    if (cell.charAt(0) == 'a' || cell.charAt(0) == 'h') {
+        moves /= 2;
+    }
+    if (cell.charAt(1) == '1' || cell.charAt(1) == '8') {
+        moves /= 2;
+    }
+    return moves;
+}
+------------------------------------------
+Consider integer numbers from 0 to n - 1 written down along the circle in such a way that the distance between any two neighboring numbers is equal (note that 0 and n - 1 are neighboring, too).
+
+Given n and firstNumber, find the number which is written in the radially opposite position to firstNumber.
+
+Example
+
+For n = 10 and firstNumber = 2, the output should be solution(n, firstNumber) = 7.
+int solution(int n, int firstNumber) {
+
+    return (firstNumber+n/2)%n;
+}
+
+int circleOfNumbers(int n, int firstNumber) {
+    int mid = n / 2;
+    if (firstNumber >= mid) {
+        return Math.abs(mid - firstNumber);
+    }
+    return mid + firstNumber;
+}
+----------------------------------------------
+Given two strings, find the number of common characters between them.
+For s1 = "aabcc" and s2 = "adcaa", the output should be
+solution(s1, s2) = 3. Strings have 3 common characters - 2 "a"s and 1 "c".
+int commonCharacterCount(String s1, String s2) {
+    int sum = 0;
+    int[] s1Count = new int[26];
+    int[] s2Count = new int[26];
+    for(int i = 0; i < s1.length(); i++){
+        s1Count[s1.charAt(i) - 'a']++;
+    }
+    for(int j = 0; j < s2.length(); j++){
+        s2Count[s2.charAt(j) - 'a']++;
+    }
+    for(int k = 0; k < s1Count.length; k++){
+            sum += Math.min(s1Count[k], s2Count[k]);
+    }
+    return sum;
+}
+-----------------------------------------------
+Given some integer, find the maximal number you can obtain by deleting exactly one digit of the given number.
+
+Example
+
+For n = 152, the output should be solution(n) = 52;
+For n = 1001, the output should be solution(n) = 101.
+int deleteDigit(int n) {
+    String nums = String.valueOf(n);
+    int max = Integer.valueOf(nums.substring(1, nums.length()));
+    for (int i = 1; i < nums.length() ; i++){
+        int newNum;
+        if (i != nums.length()){
+            String numLessI = nums.substring(0,i) + nums.substring(i + 1, nums.length());
+            newNum = Integer.valueOf(numLessI);
+            }
+        else{
+            newNum = Integer.valueOf(nums.substring(0, nums.length() - 1));
+            }
+        if (newNum > max){
+                max =newNum;
+            }
+    }
+    return max;
+}
+---------------------------------------------------------
+int solution(int n)
+{
+    int max = 0;
+    for (int t = 1; t < n; t *= 10)
+        max = Math.max(n / 10 / t * t + n % t, max);
+    return max;
+}
+
+ -----------------------------------------------
+  int max = 0;
+        String num = String.valueOf(n);
+        StringBuilder sb;
+
+        for (int i = 0; i < num.length(); i++) {
+            sb = new StringBuilder(num);
+            max = Math.max(max, Integer.parseInt(sb.deleteCharAt(i).toString()));
+        }
+
+        return max;
+-----------------------------------------------------------
+Check if all digits of the given integer are even.
+ 
+For n = 248622, the output should be solution(n) = true;
+For n = 642386, the output should be solution(n) = false.
+-----
+boolean solution(int n) {
+    return Integer.toString(n).matches("(0|2|4|6|8)*");
+}
+----
+boolean solution(int n) {
+    return (n + "").matches("[02468]+");
+}
+------
+boolean solution(int n) {
+    if (n == 0) {
+            return true;
+        }
+        if (n % 2 != 0) {
+            return false;
+        }
+        return solution(n / 10);
+}
+-----
+boolean solution(int N) {
+      // Find the last digit
+        int digit = N % 10;
+         while (N != 0) {
+             // Find the current last digit
+            int current_digit = N % 10;
+             // Update the value of N
+            N = N / 10;
+ 
+            // If there exists module of 2    // digit, then return No
+            if (current_digit %2 == 1) {
+                return false;
+            }
+        }
+ 
+        // Otherwise, return Yes
+        return true;
+}
+-----------------------------------------------------------
+You have deposited a specific amount of money into your bank account. Each year your balance increases at the same growth rate. With the assumption that you don't make any additional deposits, find out how long it would take for your balance to pass a specific threshold.
+
+Example
+For deposit = 100, rate = 20, and threshold = 170, the output should be solution(deposit, rate, threshold) = 3.
+
+int solution(int deposit, int rate, int threshold) {
+    return (int)Math.ceil(Math.log((double)threshold / deposit) / Math.log(1 + (rate / 100.0)));
+}
+int depositProfit(int deposit, int rate, int threshold) {
+    int year = 0;
+    double dDeposit = (double) deposit;
+    while (dDeposit < threshold){
+        dDeposit *= 1 + (double)rate/100;
+        year++;
+    }
+    return year;
+}
+------------------------------------------------
+int solution(int deposit, int rate, int threshold) {
+    return (int)Math.ceil(Math.log((double)threshold / deposit) / Math.log(1 + (rate / 100.0)));
+}
+--------------------------------------------------
+Given a rectangular matrix containing only digits, calculate the number of different 2 × 2 squares in it.
+
+matrix = [[1, 2, 1],
+          [2, 2, 2],
+          [2, 2, 2],
+          [1, 2, 3],
+          [2, 2, 1]] the output should be solution(matrix) = 6. 
+
+int differentSquares(int[][] matrix) {
+    HashSet<String> set = new HashSet<>();;
+        for (int i = 0; i < matrix.length - 1; i++){
+            for (int j = 0; j < matrix[0].length - 1; j++){
+                String temp = String.valueOf(matrix[i][j]) + 
+                              String.valueOf(matrix[i][j+1]) +
+                              String.valueOf(matrix[i+1][j]) +
+                              String.valueOf(matrix[i+1][j+1]);
+                set.add(temp);
+            }
+        }
+        return set.size();
+}
+int solution(int[][] matrix) {
+    Set<String> squaresSet = new HashSet<String>();
+    
+    for(int i = 0; i < matrix.length - 1; i++) {
+        for(int j = 0; j < matrix[0].length - 1; j++) {
+            squaresSet.add(String.format("%d%d%d%d", matrix[i][j], matrix[i+1][j], matrix[i][j+1], matrix[i+1][j+1]));
+        }
+    }
+    return squaresSet.size();
+}
+
+------------------------------------------
+int solution(int[][] matrix) {
+    Set<String> squaresSet = new HashSet<String>();
+    
+    for(int i = 0; i < matrix.length - 1; i++) {
+        for(int j = 0; j < matrix[0].length - 1; j++) {
+            squaresSet.add(String.format("%d%d%d%d", matrix[i][j], matrix[i+1][j], matrix[i][j+1], matrix[i+1][j+1]));
+        }
+    }
+    return squaresSet.size();
+}
+
+------------------------------------------
+Given a string, find the number of different characters in it.
+
+Example
+
+For s = "cabca", the output should be solution(s) = 3.  There are 3 different characters a, b and c.
+int solution(String s)
+{
+    return (int) s.chars().distinct().count();
+}
+
+int differentSymbolsNaive(String s) {
+    String distinct = String.valueOf(s.charAt(0));
+    for(int i = 1; i < s.length(); i++){
+        if(distinct.indexOf(s.charAt(i)) == -1){
+            distinct += s.charAt(i);
+        }
+    }
+    return distinct.length();
+}
+-------------------------------------------------
+int solution(String s)
+{    return (int) s.chars().distinct().count(); }
+int solution(String s) {
+    HashSet h = new HashSet();
+    for (char c : s.toCharArray()) {h.add(c);}
+    return h.size();}
+-----------------------------------------------------
+Let's define digit degree of some positive integer as the number of times we need to replace this number with the sum of its digits until we get to a one digit number.
+
+Given an integer, find its digit degree.
+
+Example
+
+For n = 5, the output should be solution(n) = 0;
+For n = 100, the output should be solution(n) = 1. 1 + 0 + 0 = 1.
+For n = 91, the output should be solution(n) = 2. 9 + 1 = 10 -> 1 + 0 = 1.
+int solution(int n) {
+        if(n/10==0)
+            return 0;
+        int num =0;
+        while (n!=0){
+            num+=n%10;
+            n/=10;
+        }
+        return 1 + solution(num);
+    }
+
+int digitDegree(int n) {
+    if (n < 10) return 0;
+    else{
+        int i;
+        for (i = 0; n >= 10; i++){
+            int sum = 0;
+            String temp = String.valueOf(n);
+            for (int j = 0; j < temp.length(); j++){
+                sum += Integer.parseInt(String.valueOf(temp.charAt(j)));
+            }
+            n = sum;
+        }
+        return i; 
+    }
+}
+----------------------------------------- recursive
+int solution(int n) {
+        if(n/10==0)  return 0;
+        int num =0;
+        while (n!=0){
+            num+=n%10;
+            n/=10;
+        }
+        return 1 + solution(num); }
+------------------------------------------
+int count = 0;
+		while(n>=10){
+			int sum = 0;
+			while (n>0) { 	sum +=n%10; n /=10; 	}
+			n = sum;
+			sum = 0;
+			count++;
+		}
+    return count;
+----------------------------------------------------------
+Given an integer product, find the smallest positive (i.e. greater than 0) integer the product of whose digits is equal to product. If there is no such integer, return -1 instead.
+For product = 12, the output should be solution(product) = 26;
+For product = 19, the output should be solution(product) = -1.
+
+int digitsProduct(int product) {
+    if (product < 9 && product > 0) return product;
+    if (product == 0) return 10;
+    String s =  "";
+    for (int i = 9; i > 1; i--){
+        if (product % i == 0){
+            s += String.valueOf(i);
+            product /= i;
+            if (product % i == 0){
+                i++;
+            }
+        }
+    } 
+    if (product < 2) return Integer.valueOf(new StringBuilder(s).reverse().toString());
+    else return -1;
+}
+------------------------------------------
+int solution(int product)
+{
+    if (product == 0)
+        return 10;
+    if (product < 10)
+        return product;
+
+    String r = "";
+    for (int d = 9; d > 1; d--)
+        for (; product % d == 0; product /= d)
+            r = d + r;
+    return product == 1 ? new Integer(r) : -1;
+}
+
+---------------------------------
+Elections are in progress!
+
+Given an array of the numbers of votes given to each of the candidates so far, and an integer k equal to the number of voters who haven't cast their vote yet, find the number of candidates who still have a chance to win the election.
+
+The winner of the election must secure strictly more votes than any other candidate. If two or more candidates receive the same (maximum) number of votes, assume there is no winner at all.
+
+Example
+
+For votes = [2, 3, 5, 2] and k = 3, the output should be solution(votes, k) = 2.
+
+int electionsWinners(int[] votes, int k) {
+    int max = 0;
+    int count = 0;
+    for (int i = 0; i < votes.length; i++){
+        max = Math.max(max, votes[i]);
+    }
+    int lead = 0;
+    for (int candidate: votes){
+        if (candidate == max)  lead++;
+        if (candidate + k > max)
+            count++;
+    }
+    if (lead == 1 && count == 0){
+        return 1;
+    }
+    return count;
+}
+int solution(int[] votes, int k)
+{
+    int max = Arrays.stream(votes).max().getAsInt();
+    return k == 0 ? Arrays.stream(votes).filter(x -> x == max).count() == 1 ? 1 : 0 : (int) Arrays.stream(votes).filter(x -> x + k > max).count();
+}
+
+---------------------------------
+int solution(int[] votes, int k)
+{
+    int max = Arrays.stream(votes).max().getAsInt();
+    return k == 0 ? Arrays.stream(votes).filter(x -> x == max).count() == 1 ? 1 : 0 : (int) Arrays.stream(votes).filter(x -> x + k > max).count();
+}
+
+--------------------------------
+boolean evenDigitsOnly(int n) {
+    String temp = String.valueOf(n);
+    for  (int i = 0; i < temp.length(); i++){
+        if (Integer.valueOf(String.valueOf(temp.charAt(i))) % 2 != 0)         { 
+            return false;
+        }
+    }
+    return true;
+}-----------------------------------------------------
+Given array of integers, remove each kth element from it.
+
+Example
+
+For inputArray = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] and k = 3, the output should be solution(inputArray, k) = [1, 2, 4, 5, 7, 8, 10].
+int[] solution(int[] inputArray, int k) {
+    return IntStream.range(0, inputArray.length).filter(i -> ((i + 1) % k) != 0).map(i -> inputArray[i]).toArray();
+}
+---
+int[] solution(int[] inputArray, int k) {
+    int index = 0;
+    int n = inputArray.length;
+    int[] a = new int[n - n / k ];
+    for (int i = 0; i < n ;i++){
+        if ( (i + 1) % k != 0){
+            a[index++] = inputArray[i];
+        }
+    }
+    return a;
+}
+
+---
+int[] extractEachKth(int[] inputArray, int k) {
+    if( k == 1) { return new int[0]; }
+    int len = inputArray.length;
+    int[] result  = new int[len - (len/k)];
+    int resultPointer = 0;
+    int reject = k-1;
+    for (int i = 0; i < len ; i++){
+        if(!(i == reject)){
+            result[resultPointer++] = inputArray[i];
+        }
+        else{
+            reject += k;
+        }
+    }   
+    return  result;
+}
+--------------------------------------------------------
+You are given an array of desired filenames in the order of their creation. Since two files cannot have equal names, 
+the one which comes later will have an addition to its name in a form of (k), where k is the smallest positive integer such that the
+ obtained name is not used yet.
+Return an array of names that will be given to the files.
+
+For names = ["doc", "doc", "image", "doc(1)", "doc"], the output should be
+solution(names) = ["doc", "doc(1)", "image", "doc(1)(1)", "doc(2)"].
+----------------------------------------------------------
+Object solution(String[] names) {
+    List<String> input = Arrays.asList(names);
+    List<String> result = new ArrayList<>();
+    for( String s : names ){
+        if(result.contains(s)){
+            int i = 1;
+            for(; result.contains(s+"("+i+")") ;i++){
+
+            }
+            s+="("+i+")";
+        }
+        result.add(s);
+    }
+    return result;
+}
+
+
+---------------------------------------------------------- 
+String[] solution(String[] names) {
+    Map<String, Integer> known = new LinkedHashMap<>();
+    for (String name : names) {
+        String filename = name;
+        while (known.keySet().contains(filename)) {
+            filename = name + String.format("(%s)", known.compute(name, (k, v) -> v + 1));
+        }
+        known.put(filename, 0);
+    }
+    return known.keySet().toArray(new String[0]);
+}
+-------------------------------------------------
+String[] solution(String[] names) {
+		HashSet<String> set = new HashSet<>();
+		String[] str = new String[names.length];
+		int c = 0;
+		boolean result = false;
+		int count = 0;
+		for (int i = 0; i < names.length; i++) {
+			result = set.add(names[i]);
+			if (result == true) {
+				str[c] = names[i];
+				c++;
+			}
+			while (result != true) {
+				count++;
+				result = set.add(names[i] + "(" + count + ")");
+				if (result == true) {
+					str[c] = names[i] + "(" + count + ")";
+					c++;
+				}
+			}
+
+			count = 0;
+		}
+		return str;
+	}
+------------------------------------------------------
+Find the leftmost digit that occurs in a given string.
+
+Example
+
+For inputString = "var_1__Int", the output should be solution(inputString) = '1';
+For inputString = "q2q-q", the output should be solution(inputString) = '2';
+For inputString = "0ss", the output should be solution(inputString) = '0'.
+char solution(String inputString) {
+    return inputString.replaceAll("[^0-9]","").charAt(0);
+}
+
+char firstDigit(String inputString) {
+    char c = inputString.charAt(0);
+    for (int i = 0; i < inputString.length(); i++){
+        c = inputString.charAt(i);
+        if (Character.isDigit(c)){
+            break;
+        }
+    }
+    return c;
+}
+-------------------------------------------------------------
+char solution(String inputString) {
+    return inputString.replaceAll("[^0-9]","").charAt(0);}
+char solution(String inputString) {
+for (char c : inputString.toCharArray()) {
+            if (Character.isDigit(c)) {
+                return c;
+            }
+        }
+        return 0;
+}
+-----------------------------------------------------------
+int solution(int upSpeed, int downSpeed, int desiredHeight) {
+  int curhgt = 0;
+  int cntday = 0;
+  while(true) {
+      curhgt += upSpeed;
+      cntday += 1;
+      if (curhgt >= desiredHeight) break;
+      curhgt -= downSpeed;
+      
+  }
+    return cntday;
+}
+------------------------------------------------
+{
+    // The height after x days (up - down) * (x - 1) + up
+    // We want dh <= (u - d) * (x - 1) + u
+    // (dh - u) / (u - d) + 1 <= x
+    return Math.max(0, (int) Math.ceil((double) (desiredHeight - upSpeed) / (upSpeed - downSpeed))) + 1;
+}
+int solution(int u, int d, int h) {
+    return h<=u?1:(int)(h-u-1)/(u-d)+2;}
+------------------------------------------------
+A string is said to be beautiful if each letter in the string appears at most as many times as the previous letter in the alphabet within the string; ie: b occurs no more times than a; c occurs no more times than b; etc. Note that letter a has no previous letter.
+
+Given a string, check whether it is beautiful.Example
+For inputString = "bbbaacdafe", the output should be solution(inputString) = true.
+
+This string contains 3 as, 3 bs, 1 c, 1 d, 1 e, and 1 f (and 0 of every other letter), so since there aren't any letters that appear more frequently than the previous letter, this string qualifies as beautiful.
+boolean solution(String s) {
+    int [] c = new int[26];
+    for (int i : s.getBytes()) c[i-'a'] ++;
+     for (int i = 1; i < 26; i ++)
+        if (c[i] > c[i-1]) return false;
+    
+    return true;
+}
+
+--
+boolean isBeautifulString(String inputString) {
+    int[] alphabet= new int[26];
+    for (int i = 0; i < inputString.length(); i++){
+        alphabet[inputString.charAt(i) - 97]++;
+    }
+    for (int j = 1; j < alphabet.length; j++){
+        if (alphabet[j] > alphabet[j-1]){
+            return false;
+        }
+    }
+    return true;
+}
+----------------------------------------------------
+boolean solution(String s) {
+    int [] c = new int[26];
+        for (int i : s.getBytes()) c[i-'a'] ++;
+        for (int i = 1; i < 26; i ++)
+        if (c[i] > c[i-1]) return false;
+    
+    return true;
+}
+
+
+----------------------------------------------------
+Determine if the given character is a digit or not.
+
+Example For symbol = '0', the output should be solution(symbol) = true;
+For symbol = '-', the output should be solution(symbol) = false.
+
+boolean isDigit(char symbol) {
+    return Character.isDigit(symbol);
+}
+---------------------------
+boolean solution(char c) {
+    int ascii = c;
+    int castasci = (int) c;
+      return (castasci >= 48 && castasci <= 57) ; }
+
+   boolean solution(char symbol) {
+    return Character.solution(symbol);}
+
+boolean solution(char symbol) {
+		if(symbol>47 && symbol < 58) {
+			return true;
+		}
+		return false;
+	}
+-------------------------
+An IP address is a numerical label assigned to each device (e.g., computer, printer) participating in a computer network that uses the Internet Protocol for communication. There are two versions of the Internet protocol, and thus two versions of addresses. One of them is the IPv4 address.
+Given a string, find out if it satisfies the IPv4 address naming rules.
+
+Example For inputString = "172.16.254.1", the output should be solution(inputString) = true;
+boolean solution(String inputString) {
+   String[] splitparts = inputString.split("[.]");
+        if(splitparts.length != 4){     return false;         }
+        for(String part : splitparts){
+            if(part.isEmpty()  )    return false;
+           if (part.matches("01") )  return false;
+           if (part.matches("00") )  return false;
+           if (!part.matches("^[0-9]{1,3}$") ) return false;
+            if(!(Integer.parseInt(part)>=0 && Integer.parseInt(part)<=255))    
+              return false;
+        }
+
+        return true;
+}
+--------------------
+boolean isIPv4Address(String inputString) {
+         
+    String[] pieces = inputString.split("\\.");
+    for (int i = 0; i < pieces.length; i++){
+        try{
+            int num = Integer.parseInt(pieces[i]);
+            if (pieces.length != 4 || num > 255) return false;
+        }
+        catch (NumberFormatException e){
+            return false;
+        }
+    }
+        return true;
+}
+------------------------------------------
+You are given an array of integers representing coordinates of obstacles situated on a straight line.
+Assume that yo are jumping from the point with coordinate 0 to the right. You are allowed only to make jumps of the same length represented by some integer.
+Find the minimal length of the jump enough to avoid all the obstacles.
+ 
+Example For inputArray = [5, 3, 6, 7, 9], the output should besolution(inputArray) = 4.
+
+-----------------------
+int solution(int[] inputArray) {
+
+    int jump = 1;
+    boolean fail = true;
+    
+    while(fail) {
+        jump++;
+        fail = false;
+        for(int i=0; i<inputArray.length; i++)
+            if(inputArray[i]%jump==0) {
+                fail = true;
+                break;
+            }
+    }
+    
+    return jump;
+}
+
+int solution(int[] inputArray) {
+     HashSet<Integer> hs = new HashSet<Integer>();
+        int max = inputArray[0];
+        for (int i=0; i<inputArray.length; i++)
+        {
+            hs.add(inputArray[i]);
+            max = Math.max(max, inputArray[i]);
+        }
+ 
+        // checking for every possible length which
+        // yield us solution
+        for (int i = 1; i <= max; i++) {
+            int j;
+            for (j = i; j <= max; j = j + i) {
+ 
+                // if there is obstacle, break the loop.
+                if (hs.contains(j))
+                    break;
+            }
+ 
+            // If above loop did not break
+            if (j > max)
+                return i;        
+        }
+ 
+        return max+1;
+}
+---------------------------
+
+Ticket numbers usually consist of an even number of digits. A ticket number is considered lucky if the sum of the first half of the digits is equal to the sum of the second half.
+For n = 1230, the output should be solution(n) = true;
+boolean isLucky(int n) {
+    
+    char[] digits = String.valueOf(n).toCharArray();
+    int sumLeft = 0;
+    int sumRight = 0;
+    int i = 0;
+    int j = digits.length - 1;
+    
+    while(i < j){
+        sumLeft += digits[i] - '0';
+        sumRight += digits[j] - '0';
+        i++;
+        j--;
+    }
+     return sumLeft == sumRight;
+}
+---------------------------------------------
+A media access control address (MAC address) is a unique identifier assigned to network interfaces for communications on the physical network segment.
+
+The standard (IEEE 802) format for printing MAC-48 addresses in human-friendly form is six groups of two hexadecimal digits (0 to 9 or A to F), separated by hyphens (e.g. 01-23-45-67-89-AB).
+
+Your task is to check by given string inputString whether it corresponds to MAC-48 address or not.
+
+Example
+
+For inputString = "00-1B-63-84-45-E6", the output should be solution(inputString) = true
+boolean solution(String inputString) {
+    
+    return inputString.matches("^([0-9A-F][0-9A-F]-){5}[0-9A-F][0-9A-F]$");
+}
+
+
+boolean isMAC48Address(String inputString) {
+    if (inputString.charAt(0) == '-' || inputString.charAt(inputString.length()-1) == '-'){
+        return false;
+    }
+    String[] inputStrings = inputString.split("-");
+    try { 
+        Arrays.stream(inputStrings).forEach(group -> Integer.parseInt(group, 16));
+        return inputStrings.length == 6 && Arrays.stream(inputStrings)
+                                            .allMatch(group -> group.length() == 2);
+        }
+    catch (NumberFormatException e){
+            return false;
+        }
+}
+-------------------------------------------------
+boolean solution(String inputString) {
+    String[] arr = inputString.split("-", -1);
+    
+    if(arr.length != 6) return false;
+    
+    for(String s:arr) {
+        if(s.length() != 2) return false;
+        for(char c:s.toCharArray()) 
+            if(c<'0' || (c>'9' && c<'A') || c>'F') return false;
+    }
+    
+    return true;
+}
+-----------------------------------------------------------------------
+boolean solution(String s) {
+    return (s + "-").matches("([A-F0-9]{2}-){6}");
+}
+----------------------------------------------------------------------
+You found two items in a treasure chest! The first item weighs weight1 and is worth value1, and the second item weighs weight2 and is worth value2. What is the total maximum value of the items you can take with you, assuming that your max weight capacity is maxW and you can't come back for the items later?
+
+Note that there are only two items and you can't bring more than one item of each type, i.e. you can't take two first items or two second items.
+
+Example
+
+For value1 = 10, weight1 = 5, value2 = 6, weight2 = 4, and maxW = 8, the output should be
+solution(value1, weight1, value2, weight2, maxW) = 10.
+
+int knapsackLight(int value1, int weight1, int value2, int weight2, int maxW) {
+    if (weight1 > maxW && weight2 > maxW) { return 0;}
+    if (weight1 + weight2 <= maxW) { return value1 + value2;}
+    if (weight2 > maxW) {return value1;}
+    if (weight1 > maxW) {return value2;}
+    else return Math.max(value1, value2);
+}
+
+------------------------------------------------------
+Given a string, return its encoding defined as follows:
+First, the string is divided into the least possible number of disjoint substrings consisting of identical characters
+for example, "aabbbc" is divided into ["aa", "bbb", "c"]
+Next, each substring with length greater than one is replaced with a concatenation of its length and the repeating character
+for example, substring "bbb" is replaced by "3b"
+Finally, all the new strings are concatenated together in the same order and a new string is returned.
+For s = "aabbbc", the output should be  solution(s) = "2a3bc".
+
+String solution(String s) {
+    StringBuilder result = new StringBuilder();
+    int count = 1;
+    s+=' ';
+    for(int i = 1;i<s.length();i++){
+        if(s.charAt(i-1)==s.charAt(i)) count++;
+        else{
+            if(count>1){
+                result.append(count);
+            }
+            result.append(s.charAt(i-1));
+            count=1;
+        }
+    }
+    return result.toString();
+}
+
+String lineEncoding(String s) {
+    String result = "";
+    char current = s.charAt(0);
+    int count = 1;
+    for (int i = 1; i < s.length(); i++){
+        if (s.charAt(i) == current) count++;
+        else{
+            if (count == 1)
+                result += String.valueOf(current);
+            else result += String.valueOf(count) + String.valueOf(current);
+            count = 1;
+            current = s.charAt(i);
+            }
+        }
+    if (s.substring(s.length() - 2, s.length()) != String.valueOf(count) + current)
+        if (count == 1) return result + String.valueOf(current);
+        else return result + String.valueOf(count) + String.valueOf(current);
+    else return result;
+-----------------------------------------------------------
+String solution(String s) {
+    Matcher m = Pattern.compile("([a-z])\\1*").matcher(s);
+    String result = "";
+    while(m.find()){
+        int len = m.group(0).length();
+        char cha = m.group(0).charAt(0);
+        result += (len==1?"":len) + "" + cha;
+    }
+    return result;
+}
+--------------------------------------
+String solution(String s) {
+    StringBuilder result = new StringBuilder();
+    int count = 1;
+    s+=' ';
+    for(int i = 1;i<s.length();i++){
+        if(s.charAt(i-1)==s.charAt(i)) count++;
+        else{
+            if(count>1){
+                result.append(count);
+            }
+            result.append(s.charAt(i-1));
+            count=1;
+        }
+    }
+    return result.toString();
+}
+
+---------------------------------------------------------
+Define a word as a sequence of consecutive English letters. Find the longest word from the given string.
+Example For text = "Ready, steady, go!", the output should be solution(text) = "steady".
+String longestWord(String text) {
+        return Arrays.stream(text.split("\\P{Alpha}+")).max(Comparator.comparing(String::length)).get();
+}
+-------------------------------
+return Arrays.stream(text.split("\\W+")).max((a, b) -> a.length() - b.length()).get();
+-------------------------------------
+  var s = text.split("[^a-zA-Z]");
+    String t = "";
+    for(int i = 0; i < s.length;i++){
+        if(s[i].length() > t.length() )
+            t = s[i];
+    }
+    return t;
+--------------------------------
+String solution(String inputString) {
+    return inputString.replaceAll("^(\\d*).*","$1");
+}
+--------------------------------------------------
+Given a string, output its longest prefix which contains only digits.
+
+Example
+
+For inputString = "123aa1", the output should be solution(inputString) = "123".
+String solution(String inputString) {
+    return inputString.replaceAll("^(\\d*).*","$1");
+}
+----------
+String solution(String inputString) {
+String s = "";
+String temp = "";
+    for (int i = 0; i < inputString.length(); i++){
+        char c = inputString.charAt(i);
+        if (Character.isWhitespace(c)) { return "";}
+        if (Character.isDigit(c)){
+            temp += String.valueOf(c);
+        }  else break;
+    }
+     return temp;
+
+}
+String longestDigitsPrefix(String inputString) {
+
+    String s = "";
+    String temp = "";
+    for (int i = 0; i < inputString.length(); i++){
+        char c = inputString.charAt(i);
+        if (Character.isWhitespace(c)) { return "";}
+        if (Character.isDigit(c)){
+            temp += String.valueOf(c);
+        } 
+        else{
+            if (temp.length() > s.length()) { s = temp;}
+            temp = "";
+        }
+    }
+    if (temp.equals(inputString)) {return temp;}
+    else return s;
+}
+-----------------
+String s = "";
+String temp = "";
+    for (int i = 0; i < inputString.length(); i++){
+        char c = inputString.charAt(i);
+        if (Character.isWhitespace(c)) { return "";}
+        if (Character.isDigit(c)){
+            temp += String.valueOf(c);
+        }  else break;
+    }
+     return temp;
+
+}
+----------------------------------------------
+Ratiorg got statues of different sizes as a present from CodeMaster for his birthday, each statue having an non-negative integer size. 
+Since he likes to make things perfect, he wants to arrange them from smallest to largest so that each statue will be bigger than the previous 
+one exactly by 1. He may need some additional statues to be able to accomplish that. Help him figure out the minimum number of additional statues needed.
+int makeArrayConsecutive2(int[] statues) {
+       int min = statues[0];
+       int max = statues[0];
+       for(int i = 1; i < statues.length; i++){
+           if (statues[i] > max) {max = statues[i];}
+           if (statues[i] < min) {min = statues[i];}
+       }
+       return max - min - statues.length + 1;
+}
+--------------------------------------------------
+int matrixElementsSum(int[][] matrix) {
+    int sum = 0;
+    for(int i = 0; i < matrix.length; i++){
+         for(int j = 0; j < matrix[i].length; j++){
+             if(matrix[i][j] == 0 && i + 1 < matrix.length){
+                matrix[i+1][j] = 0;
+             }
+             if(matrix[i][j] > 0)
+                 sum += matrix[i][j];
+         }
+    }
+    return sum;
+}
+-------------------------------------------
+You are taking part in an Escape Room challenge designed specifically for programmers. In your efforts to find a clue, you've found a binary code written on the wall behind a vase, and realized that it must be an encrypted message. After some thought, your first guess is that each consecutive 8 bits of the code stand for the character with the corresponding extended ASCII code.
+Assuming that your hunch is correct, decode the message.
+For code = "010010000110010101101100011011000110111100100001", the output should be solution(code) = "Hello!".
+The first 8 characters of the code are 01001000, which is 72 in the binary numeral system. 72 stands for H in the ASCII-table, so the first letter is H.
+Other letters can be obtained in the same manner.
+-----------------------------------------------
+String solution(String code) {
+    return new String(new BigInteger(code, 2).toByteArray());
+}
+------------------------------------------
+You are taking part in an Escape Room challenge designed specifically for programmers. In your efforts to find a clue, you've found a binary code written on the wall behind a vase, and realized that it must be an encrypted message. After some thought, your first guess is that each consecutive 8 bits of the code stand for the character with the corresponding extended ASCII code.
+
+Assuming that your hunch is correct, decode the message.
+
+Example
+
+For code = "010010000110010101101100011011000110111100100001", the output should be solution(code) = "Hello!".
+
+The first 8 characters of the code are 01001000, which is 72 in the binary numeral system. 72 stands for H in the ASCII-table, so the first letter is H.
+Other letters can be obtained in the same manner.
+String solution(String code) {
+    return new String(new BigInteger(code, 2).toByteArray());
+}
+
+String messageFromBinaryCode(String code) {
+    String result = "";
+    int current = 8;
+    int previous = 0;
+    while (current <= code.length()){
+        String eightBits = code.substring(previous, current);
+        char c = (char)Integer.parseInt(eightBits, 2);
+        result += c;
+        previous = current;
+        current += 8;
+    }
+    return result;
+}
+--------------------------------------
+// This was a really lazy solution but it works  // Will improve on it later
+In the popular Minesweeper game you have a board with some mines and those cells that don't contain a mine have a number in it that indicates the total number of mines in the neighboring cells. Starting off with some arrangement of mines we want to create a Minesweeper game setup.
+matrix =  [[true, false, false],
+          [false, true, false],
+          [false, false, false]] the output should be
+
+solution(matrix) =    [[1, 2, 1],
+                       [2, 1, 1],
+                       [1, 1, 1]]
+----------------
+int[][] solution(boolean[][] matrix) {
+int rows = matrix.length;
+int cols = matrix[0].length;
+int [][] Mmatrix = new int[rows][cols];
+for (int r = 0; r < rows; r++){
+    for (int c=0; c < cols; c++) {
+        Mmatrix[r][c] = check(matrix, r, c);
+      }
+   }
+   return Mmatrix;
+  }
+  
+public int check(boolean[][] mat, int rw, int cl){
+    int mn =0;
+    int u = rw -1 >=0 ? rw -1 :0;
+    int d = rw +1 < mat.length ? rw +1 : mat.length-1;
+    int l = cl -1 >=0 ? cl -1 :0;
+    int r = cl +1 < mat[0].length ? cl +1 : mat[0].length -1;
+    for (int i = u; i <= d; i++){
+        for ( int j = l ; j <= r; j++) {
+            if(mat[i][j] && (!(rw == i  && cl == j)))
+            { mn++ ;}
+        }
+    }
+return mn;
+}
+-------------------
+
+int[][] minesweeper(boolean[][] matrix) {
+        int[][] mineSweeperMatrix = new int[matrix.length][matrix[0].length];
+        for (int i = 0; i < matrix.length; i++){
+            for (int j = 0; j < matrix[0].length; j++){
+               try {
+                    if (matrix[i-1][j-1] == true) { mineSweeperMatrix[i][j]++; }
+               }
+               catch (IndexOutOfBoundsException e) {}
+               try {
+                    if (matrix[i-1][j]   == true) { mineSweeperMatrix[i][j]++; }
+               }
+               catch (IndexOutOfBoundsException e) {}
+               try {
+                   if (matrix[i-1][j+1] == true) { mineSweeperMatrix[i][j]++; } 
+               }
+               catch (IndexOutOfBoundsException e) {}
+               try {
+                   if (matrix[i][j-1]   == true) { mineSweeperMatrix[i][j]++; }
+               }
+               catch (IndexOutOfBoundsException e) {}
+               try { 
+                   if (matrix[i][j+1]   == true) { mineSweeperMatrix[i][j]++; }
+               }
+               catch (IndexOutOfBoundsException e) {}
+               try { 
+                   if (matrix[i+1][j-1] == true) { mineSweeperMatrix[i][j]++; }
+               }
+               catch (IndexOutOfBoundsException e) {}
+               try { 
+                    if (matrix[i+1][j]   == true) { mineSweeperMatrix[i][j]++; } 
+               }
+              catch (IndexOutOfBoundsException e) {}
+               try { 
+                   if (matrix[i+1][j+1] == true) { mineSweeperMatrix[i][j]++; } 
+               }
+               catch (IndexOutOfBoundsException e) {}
+            }
+        }
+        return mineSweeperMatrix;
+    }
+----------------------------------------------------------
+Given a string, find out if its characters can be rearranged to form a palindrome.
+
+Example For inputString = "aabb", the output should be solution(inputString) = true.
+We can rearrange "aabb" to make "abba", which is a palindrome.
+------------------------------------------------------------
+boolean solution(String inputString) {
+List<Character> list = new ArrayList<Character>();
+ 
+          for (int i = 0; i < inputString.length(); i++)
+        {
+            if (list.contains(inputString.charAt(i)))
+                list.remove((Character)inputString.charAt(i));
+            else
+                list.add(inputString.charAt(i));
+        }
+ 
+         
+        if (inputString.length() % 2 == 0
+                && list.isEmpty()
+            || (inputString.length() % 2 == 1
+                && list.size()
+                       == 1))
+            return true;
+       
+        
+        else
+            return false;
+}
+
+-------------------------------------
+boolean palindromeRearranging(String inputString){
+    
+    int[] alphaCount = new int[26];
+    
+    for (int i = 0; i < inputString.length(); i++){
+        alphaCount[(int) inputString.charAt(i) - 97]++;
+    }
+    
+    int oddCount = 0;
+    for (int j = 0; j < alphaCount.length && oddCount <= 1; j ++){
+        if (alphaCount[j] % 2 == 1){
+            oddCount++;
+        }
+    }
+    return oddCount <= 1;
+}
+----------------------------------------------------
+Write a function that reverses characters in (possibly nested) parentheses in the input string.
+
+Input strings will always be well-formed with matching ()s.
+
+Example
+
+For inputString = "(bar)", the output should be
+solution(inputString) = "rab";
+For inputString = "foo(bar)baz", the output should be
+solution(inputString) = "foorabbaz";
+For inputString = "foo(bar)baz(blim)", the output should be
+solution(inputString) = "foorabbazmilb";
+For inputString = "foo(bar(baz))blim", the output should be
+solution(inputString) = "foobazrabblim".
+Because "foo(bar(baz))blim" becomes "foo(barzab)blim" and then "foobazrabblim
+String reverseParentheses(String s) {
+    if(!s.contains("(")){
+        return s;
+    }
+  
+    ArrayList<Character> list = new ArrayList<>();
+    for(int i = 0; i < s.length(); i++){
+            list.add(s.charAt(i));
+    }
+
+    while(list.contains('(')){
+        int lastOfLeft = list.lastIndexOf('(');
+        int firstFollowingRight = - 1;
+        for(int i = lastOfLeft;  i < list.size() && firstFollowingRight < 0; i++){
+            char temp = list.get(i);
+            if(temp == ')'){
+                firstFollowingRight = i;
+            }
+        }
+        int front = lastOfLeft;
+        int end = firstFollowingRight;
+        while(front < end){
+            char t = list.get(front);
+            list.set(front, list.get(end));
+            list.set(end, t);
+            front++;
+            end--;
+        }
+        list.remove(lastOfLeft);
+        list.remove(firstFollowingRight-1);
+    }   
+    String result =  "";
+    for(int k = 0; k < list.size(); k++){
+        result += list.get(k);
+    }
+    return result;
+}
+---------------------------------------------------------------------
+String solution(String inputString) {
+  StringBuilder str = new StringBuilder();
+    int start = 0;
+    int end = inputString.length() - 1;
+    str.setLength(0);
+    if (inputString.contains("(")) {
+        start = inputString.lastIndexOf("(");
+        end = inputString.indexOf(")", start);
+        str.append(inputString, start+1, end);
+        return solution(inputString.substring(0, start) + str.reverse().toString() + inputString.substring(end+1));
+    }
+    return inputString;
+---------------------------------------------------------------------
+Below we will define an n-interesting polygon. Your task is to find the area of a polygon for a given n.
+
+A 1-interesting polygon is just a square with a side of length 1. An n-interesting polygon is obtained by taking the n - 1-interesting polygon and appending 1-interesting polygons to its rim, side by side. You can see the 1-, 2-, 3- and 4-interesting polygons in the picture below.
+int shapeArea(int n) {
+    if(n==1) return 1;
+    else return shapeArea(n-1) + 4 * (n-1);
+}
+-------------------------------------
+Some people are standing in a row in a park. There are trees between them which cannot be moved. Your task is to rearrange the people by their heights in a non-descending order without moving the trees. People can be very tall!
+Example
+For a = [-1, 150, 190, 170, -1, -1, 160, 180], the output should be
+solution(a) = [-1, 150, 160, 170, -1, -1, 180, 190].
+int[] sortByHeight(int[] a) {
+    
+    int i = 0;
+    List<Integer> result = new ArrayList<>();
+    
+    for(int j = 0; j < a.length; j++){  
+        if(a[j] != -1){
+            result.add(a[j]);
+        }
+    }
+    result.sort(null);
+   
+    for(int k = 0; k < a.length; k++){
+        if(a[k] != -1){
+            a[k] = result.get(i++);
+        }
+    }
+    return a;
+}
+--------------------------------------------
+Construct a square matrix with a size N × N containing integers from 1 to N * N in a spiral order, starting from top-left and in clockwise direction.
+Example For n = 3, the output should be
+solution(n) = [[1, 2, 3],
+                    [8, 9, 4],
+                    [7, 6, 5]]
+------------------------------------------
+int[][] solution(int n) {
+    int[][] array = new int[n][n];
+    
+    int left = 0;
+    int right = n - 1;
+    int top = 0;
+    int down = n - 1;
+    
+    for (int counter = 1; counter <= n * n; )
+    {
+        for (int x = left; x <= right; x++)
+            array[top][x] = counter++;
+        top++;
+        
+        for (int y = top; y <= down; y++)
+            array[y][right] = counter++;
+        right--;
+        
+        for (int x = right; x >= left; x--)
+            array[down][x] = counter++;
+        down--;
+        
+        for (int y = down; y >= top; y--)
+            array[y][left] = counter++;
+        left++;
+    }
+    
+    return array;
+}
+
+--------------------------------------------
+Construct a square matrix with a size N × N containing integers from 1 to N * N in a spiral order, starting from top-left and in clockwise direction.
+
+Example For n = 3, the output should be
+solution(n) =      [[1, 2, 3],
+                    [8, 9, 4],
+                    [7, 6, 5]]
+
+int[][] spiralNumbers(int n) {
+    int[][] moves = {{0,1},{1,0},{0,-1},{-1,0}};
+    int[][] matrix = new int[n][n];
+    Stack<Integer> s = getNumberToMove(n);
+    int acc = 1;
+    int x = 0;
+    int y = 0;
+    int movesIndexFinder = 0;
+    while (s.isEmpty() == false){
+        int numToMove = s.pop();
+        int[] dirToMove = {0,0};
+        for (int i = 0; i < numToMove; i++){
+            dirToMove =  moves[movesIndexFinder%4];
+            matrix[x][y] = acc++; 
+            x += dirToMove[0];
+            y += dirToMove[1];
+        }
+        movesIndexFinder++;
+        x -= dirToMove[0];
+        y -= dirToMove[1];
+        dirToMove =  moves[movesIndexFinder%4];
+        x += dirToMove[0];
+        y += dirToMove[1];  
+    }
+    return matrix;
+}
+Stack getNumberToMove(int n){
+    Stack<Integer> s = new Stack<>();
+    for (int i = 1; i < n; i++){
+        s.push(i);
+        s.push(i);
+    } 
+    s.push(n);
+    return s;
+}
+-----
+int[][] solution(int n) {
+    int[][] array = new int[n][n];
+    
+    int left = 0;
+    int right = n - 1;
+    int top = 0;
+    int down = n - 1;
+    
+    for (int counter = 1; counter <= n * n; )
+    {
+        for (int x = left; x <= right; x++)
+            array[top][x] = counter++;
+        top++;
+        
+        for (int y = top; y <= down; y++)
+            array[y][right] = counter++;
+        right--;
+        
+        for (int x = right; x >= left; x--)
+            array[down][x] = counter++;
+        down--;
+        
+        for (int y = down; y >= top; y--)
+            array[y][left] = counter++;
+        left++;
+    }
+    
+    return array;
+}
+
+--------------------------------
+// See https://www.hackerearth.com/practice/algorithms/graphs/hamiltonian-path/tutorial/
+Given an array of equal-length strings, you'd like to know if it's possible to rearrange the order of the elements in such a way that each consecutive pair of strings differ by exactly one character. Return true if it's possible, and false if not.
+Note: You're only rearranging the order of the strings, not the order of the letters within the strings!
+
+Example For inputArray = ["aba", "bbb", "bab"], the output should be solution(inputArray) = false.
+There are 6 possible arrangements for these strings:
+
+["aba", "bbb", "bab"]
+["aba", "bab", "bbb"]
+["bbb", "aba", "bab"]
+["bbb", "bab", "aba"]
+["bab", "bbb", "aba"]
+["bab", "aba", "bbb"]
+None of these satisfy the condition of consecutive strings differing by 1 character, so the answer is false
+--------------
+boolean solution(String[] inputArray) {
+   
+    boolean[] used = new boolean[inputArray.length];
+    findSequence(inputArray, null, used, 0);
+    return success;
+}
+
+boolean success = false; // modified by findSequence
+
+// recursive backtracking procedure to find admissible
+// sequence of strings in the array. String prev is the
+// previous string in the sequence, used[] keeps track 
+// of which strings have been used so far, and n is the
+// current length of the sequence.
+void findSequence(String[] a, String prev, boolean[] used, int n) {
+    if (n == a.length) {
+        success = true;
+        return;
+    }
+    for (int i = 0; i < a.length; i++) {
+        if (!used[i] && (prev == null || differByOne(prev, a[i]))) {
+            used[i] = true;
+            findSequence(a, a[i], used, n+1);
+            used[i] = false;
+        }
+    }
+}
+
+boolean differByOne(String a, String b) {
+    int count = 0;
+    for (int i = 0; i < a.length(); i++) {
+        if (a.charAt(i) != b.charAt(i)) {
+            count++;
+        }
+    }
+    return count == 1;
+}
+
+------------
+boolean stringsRearrangement(String[] inputArray) {
+    int len = inputArray.length;
+    boolean[][] graph = new boolean[len][len];
+    for(int i = 0; i < len; i++){
+        for(int j = i; j < len; j++){
+            int count = 0;
+            for(int m = 0; m < inputArray[0].length(); m++){
+                if(inputArray[i].charAt(m) != inputArray[j].charAt(m)){
+                    count++;
+                }
+            }
+            if(count == 1){
+                graph[i][j] = true;
+                graph[j][i] = true;
+            }
+        }
+    }  
+    return check(graph, len);
+}  
+boolean dfs(int vertex, boolean graph[][], int visited[], int inStack_Count, int n){
+    if(inStack_Count == n){
+        return true;
+    }
+    for(int i = 0; i < n; i++)
+        if(graph[vertex][i] && visited[i] == 0){
+            visited[i] = 1;
+            if(dfs(i, graph, visited, inStack_Count + 1, n))
+                return true;
+            visited[i] = 0;
+        }
+    return false;
+}
+boolean check(boolean graph[][], int n){
+    int[] visited = new int[n];
+    for(int i = 0; i < n; i++)
+        visited[i] = 0;
+    for(int i = 0; i < n; i++){
+        visited[i] = 1;
+        if(dfs(i, graph, visited, 1, n))
+            return true;
+        visited[i] = 0;
+    }
+    return false;
+}
+--------------------------------------------------------------------------------
+CodeMaster has just returned from shopping. He scanned the check of the items he bought and gave the resulting string to Ratiorg to figure out the total number of purchased items. Since Ratiorg is a bot he is definitely going to automate it, so he needs a program that sums up all the numbers which appear in the given input.
+Help Ratiorg by writing a function that returns the sum of numbers that appear in the given inputString.
+
+Example For inputString = "2 apples, 12 oranges", the output should be solution(inputString) = 14
+int sumUpNumbers(String inputString) {
+    try {
+        return Arrays
+               .stream(inputString
+                       .replaceAll("\\D+", " ")
+                       .trim()
+                       .split(" ")
+                      )
+               .flatMapToInt(n-> IntStream.of(Integer.parseInt(n)))
+               .sum();
+    }
+    catch (NumberFormatException e){
+        return 0;
+    }
+}
+---------------------
+{
+    return Arrays.stream(inputString.split("\\D+")).
+        filter(s -> !s.isEmpty()).
+        mapToInt(Integer::new).sum();
+}
+-------------------------------------------
+int solution(String inputString) {
+    Matcher m = Pattern.compile("\\d+").matcher(inputString);
+    int sum = 0;
+    while( m.find() ){
+        sum += Integer.parseInt(m.group(0));
+    }
+    return sum;
+}
+---------------------------------------------------
+Check if the given string is a correct time representation of the 24-hour clock.
+
+Example  For time = "13:58", the output should be solution(time) = true; For time = "25:51", the output should be solution(time) = false;
+boolean validTime(String time) {
+    int hour = Integer.valueOf(time.substring(0, 2)); 
+    int min = Integer.valueOf(time.substring(3, 5)) ;
+    return hour >= 0 && hour < 24 && min >= 0 && min < 60;
+}
+---------------
+ return s.matches("([01]\\d|2[0-3]):[0-5]\\d");
+------------
+---------------------------
+Correct variable names consist only of English letters, digits and underscores and they can't start with a digit.
+
+Check if the given string is a correct variable name.
+
+Example
+
+For name = "var_1__Int", the output should be solution(name) = true;
+For name = "qq-q", the output should be solution(name) = false;
+For name = "2w2", the output should be solution(name) = false.
+----
+boolean solution(String name) {
+    return name.matches("[a-zA-Z_][a-zA-Z0-9_]*");
+}
+---
+boolean variableName(String name) {
+    char temp = name.charAt(0);
+    if (Character.isDigit(temp)){
+        return false;
+    }
+    for (int i = 0; i < name.length(); i++){
+        if (!Character.isLetterOrDigit(name.charAt(i)) && name.charAt(i) != '_'){
+            return false;
+        }
+    }
+    return true;
+}
+---------------------------------------------------java core /hard-------------
+int addTwoDigits(int n) {
+    return Character.getNumericValue(String.valueOf(n).charAt(0)) + 
+           Character.getNumericValue(String.valueOf(n).charAt(1));
+}
+----------------------------------------------
+int candies(int n, int m) {
+    return m - (m%n);
+}--------------------------------------------------
+int circleOfNumbers(int n, int firstNumber) {
+    return (firstNumber + n/2) % n;
+}
+-----------------------------------------
+int knapsackLight(int value1, int weight1, int value2, int weight2, int maxW) {
+    if (weight1 > maxW && weight2 > maxW) return 0;
+    if (weight1 + weight2 <= maxW) return value1 + value2;
+    if (weight1 <= maxW && weight2 <= maxW) return Math.max(value1,value2);
+    if (weight1 > maxW) return value2;
+    return value1;
+    
+}
+--------------------------------------------
+int largestNumber(int n) {
+    return (int) Math.pow(10,n) - 1;
+}
+------------------------------
+int lateRide(int n) {
+    return (n/60)%10 + (n/60/10) % 10 + (n%60)%10 + ((n%60)/10)%10;
+}
+-------------------------------
+int maxMultiple(int divisor, int bound) {
+    int max = 0;
+    for (int i = 1; i<=bound; i++){
+        if (i%divisor == 0 && i > max){
+            max = i;
+        }
+    }
+    return max;
+}
+----------------------------------
+int phoneCall(int min1, int min2_10, int min11, int s) {
+    if (s < min1) return 0;
+    if (s == min1) return 1;
+    int minutes = 1;
+    s -= min1;
+    while (s >= min2_10 && minutes < 10){
+        s -= min2_10;
+        minutes++;
+    }
+    while (s >= min11 && minutes > 9){
+        s -= min11;
+        minutes++;
+    }
+    return minutes;
+}
+------------------------------------
+boolean reachNextLevel(int experience, int threshold, int reward) {
+    return (experience + reward) >= threshold;
+}
+------------------------------------
+int seatsInTheater(int nCols, int nRows, int col, int row) {
+    return (nRows - row) * (nCols - col + 1);
+}
+----------------------------
+email domain . 
+An email address such as "John.Smith@example.com" is made up of a local part ("John.Smith"), an "@" symbol, then a domain part ("example.com").
+
+The domain name part of an email address may only consist of letters, digits, hyphens and dots. The local part, however, also allows a lot of different special characters. Here you can look at several examples of correct and incorrect email addresses.
+
+Given a valid email address, find its domain part.
+
+Example For address = "prettyandsimple@example.com", the output should be solution(address) = "example.com";
+------------------------------------
+String solution(String address) {
+    int ind = address.lastIndexOf("@");
+    return address.substring(ind+1);
+}
+-------------------------------------
+   return address.substring(address.lastIndexOf("@") + 1);
+   return address.replaceAll(".*@", "");
+---------------------------------------
+ String solution(String address) {
+     String dma =   address.substring(address.indexOf('@') +1);
+     String str = new String(dma);
+     if (dma.matches("[a-zA-Z_][a-zA-Z0-9_]*"))  
+     return dma;
+     else
+          str =   dma.substring(dma.indexOf('@') +1);
+      return str;
+     }
+--------------------------------------
+Sudoku is a number-placement puzzle. The objective is to fill a 9 × 9 grid with digits so that each column, each row, and each of the nine 3 × 3 sub-grids that compose the grid contains all of the digits from 1 to 9.
+
+This algorithm should check if the given grid of numbers represents a correct solution to Sudoku.
+
+boolean solution(int[][] grid) {
+    int[] rowsSumary = new int[9];
+    int[] colsSumary = new int[9];
+    int[] sectSumary = new int[9];
+    for(int row = 0; row < 9; row++){
+        for(int col = 0; col < 9; col++){
+            rowsSumary[row] += grid[row][col];
+            colsSumary[col] += grid[row][col];
+            sectSumary[(col / 3) + ((row / 3) * 3)] += grid[row][col];
+        }
+    }
+    return Arrays.stream(grid[0]).distinct().count() == 9 &&  
+           Arrays.stream(rowsSumary).allMatch(x -> x == 45) && 
+           Arrays.stream(colsSumary).allMatch(x -> x == 45) &&
+           Arrays.stream(sectSumary).allMatch(x -> x == 45);
+}
+-------------------------------------------------
+boolean solution(int[][] grid) {
+    for (int i=0; i<3; i++) {
+        for (int j=0; j<3; j++) {
+            int[][] counts = new int[3][9];
+            for (int x=0; x<3; x++) {
+                for (int y=0; y<3; y++) {
+                    counts[0][grid[i*3+x][j*3+y]-1] = 1;
+                    counts[1][grid[i*3+j][x*3+y]-1] = 1;
+                    counts[2][grid[x*3+y][i*3+j]-1] = 1;
+                }
+            }
+            for (int k=0; k<9; k++) {
+                if (counts[0][k] == 0 || counts[1][k] == 0 || counts[2][k] == 0) {
+                    return false;
+                }
+            }
+        }
+    }
+    return true;
+}
+-----------------------------------
+//Given an integer product, find the smallest positive (i.e. greater than 0) integer the product of whose digits
+// is equal to product. If there is no such integer, return -1 instead.
+//For product = 12, the output should be //solution(product) = 26;
+//For product = 19, the output should be //solution(product) = -1.
+public class atestrun { 
+ static int digitsprdoduct (int product) {
+      if (product == 0)  return  10;
+      if (product < 10 ) return  product;
+      String r = "";
+      for (int d = 9; d>1 ; d--)
+          for (; product %d == 0; product /= d)
+              r = d + r;
+              return  product == 1 ? new Integer(r) : -1;
+
+
+  }
+
+    public static void main(String[] args) {
+        int test =  12;
+        System.out.println(digitsprdoduct(test));
+    }
+}
+

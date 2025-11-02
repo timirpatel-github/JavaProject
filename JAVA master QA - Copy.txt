@@ -1,0 +1,1266 @@
+Potential Java Questions:
+
+Name popular features introduced in JDK 1.8.
+	Permanent Generation.
+	Parallel Array Sorting.
+	Base64 encoding and decoding.
+	Date & Time API.
+	Functional Interfaces.
+	Lambda expressions.
+
+What is object immutability? Why is it preferred?
+	Immutable objects are thread-safe so you will not have any synchronization issues. 
+	Immutable objects are good Map keys and Set elements, since these typically do not change once created. 
+	Immutability makes it easier to parallelize your program as there are no conflicts among objects.
+	that will help in understanding why String is immutable in Java.
+
+String pool is possible only because String is immutable in Java. This way Java Runtime saves a lot of heap space because
+ 	different String variables can refer to the same String variable in the pool. If String would not have been immutable, 
+	then String interning would not have been possible because if any variable would have changed the value, it would have been
+ 	reflected in the other variables too.
+	If String is not immutable then it would cause a severe security threat to the application. For example, database username,
+ 	password are passed as String to get database connection and in socket programming host and port details passed as String.
+ 	Since String is immutable, its value can’t be changed otherwise any hacker could change the referenced value to cause
+ 	security issues in the application.
+	Since String is immutable, it is safe for multithreading. A single String instance can be shared across different threads.
+ 	This avoids the use of synchronization for thread safety. Strings are implicitly thread-safe.
+	Strings are used in java classloader and immutability provides security that correct class is getting loaded by Classloader.
+ 	For example, think of an instance where you are trying to load java.sql.Connection class but the referenced value is changed
+ 	to myhacked.Connection class that can do unwanted things to your database.
+	Since String is immutable, its hashcode is cached at the time of creation and it doesn’t need to be calculated again.
+	 This makes it a great candidate for the key in a Map and its processing is faster than other HashMap key objects. 
+	This is why String is the most widely used as HashMap keys.
+
+How do you make a class immutable?
+	Declare the class as final so it can't be extended.
+	Make all fields private so that direct access is not allowed.
+	Don't provide setter methods for variables.
+	Make all mutable fields final so that its value can be assigned only once.
+	Immutable objects are instances whose state doesn’t change after it has been initialized. For example, 
+	String is an immutable class and once instantiated its value never changes. 
+
+What Mocking frameworks have you used for unit testing? JUNIT
+	Mocking is a process used in unit testing when the unit being tested has external dependencies.
+ 	The purpose of mocking is to isolate and focus on the code being tested and not on the behavior or state of external dependencies.
+
+What is a Weak reference in Java?
+	Strong - is a kind of reference, which makes the referenced object not eligible for GC.
+	 builder classes. eg - StringBuilder.
+	 Weak - is a reference which is eligible for GC. Soft - is a kind of reference whose object is eligible for 
+	GC until memory is avaiable.
+
+What is the right data type to represent a price in Java?
+	Java has Currency class that represents the ISO 4217 currency codes.
+	 BigDecimal is the best type for representing currency decimal values.Oct 29, 2019
+
+What is the use of batch processing in JDBC?
+	Batch Processing allows you to group related SQL statements into a batch and submit them 
+	with one call to the database. When you send several SQL statements to the database at once, 
+	you reduce the amount of communication overhead, thereby improving performance. 
+	JDBC drivers are not required to support this feature.
+	jDBC provides two classes, Statement and PreparedStatement to execute queries on the database. 
+	Both classes have their own implementation of the addBatch() and executeBatch() methods which provide us with 
+	the batch processing functionality.
+
+What caching frameworks have you used? GUAVA
+	The caching framework can handle multiple caches with different configurations. A single cache consists of any number of cache entries. 
+	A single cache entry is defined by these parts: identifier. A string as unique identifier within this cache.
+	The JCS goes beyond simply caching objects in memory. It provides numerous additional features:
+
+	Memory management
+	Disk overflow (and defragmentation)
+	Thread pool controls
+	Element grouping
+	Minimal dependencies
+	Quick nested categorical removal
+	Data expiration (idle time and max life)
+	Extensible framework
+	Fully configurable runtime parameters
+	Region data separation and configuration
+	Fine grained element configuration options
+	Remote synchronization
+	Remote store recovery
+	Non-blocking "zombie" (balking facade) pattern
+	Lateral distribution of elements via HTTP, TCP, or UDP
+	UDP Discovery of other caches
+	Element event handling
+	Remote server chaining (or clustering) and failover
+	Custom event logging hooks
+	Custom event queue injection
+	Custom object serializer injection
+	Key pattern matching retrieval
+	Network efficient multi-key retrieval
+	Guava
+
+How is Java thread dump useful?
+	Athread dump reveals information about an application's thread activity that can help you diagnose problems and better optimize application 
+	and JVM performance; for example, 
+	thread dumps automatically show the occurrence of a deadlock. Deadlocks bring some or all of an application to a complete halt.
+
+How do you restrict a method or block of code to allow access to only one thread at a time?
+	Use an ExecutorService and specify the pool to be 5. Put all the files in something like a BlockingQueue or another thread-safe collection
+	 and all the
+ 	executing ones can just poll() it at will. +1
+	Use a semaphore with three permits: Semaphores are often used to restrict the number of threads that can access some (physical or logical)
+	 resource
+	You can change the object you synchronize on. There is no need to synchronize on this, unless you need to. If you have two blocks that need
+	 to be synchronized but that can both be executed at the same time (each by one thread only), you can do something like
+
+Is ArrayList an ordered list? YES, ArrayList is an ordered collection. It maintains the insertion order of the elements. IT CAN HAVE DUPLICATES.
+
+	What is the difference between DOM and SAX parser in Java?'
+	SAX (Simple API for XML), is the most widely adopted API for XML in Java and is considered the de-facto standard. Although it started as a 
+	library exclusive for Java
+	DOM stands for Document Object Model. The DOM API provides the classes to read and write an XML file
+	DOM reads an entire document. It is useful when reading small to medium size XML files. 
+	It is a tree-based parser and a little slow when compared to SAX and occupies more space when loaded into memory.
+	DOM Parser is faster than SAX Parser.
+
+Is it possible for two unequal objects to have the same hashcode?
+	1) If two objects are equal (i.e. the equals() method returns true), they must have the same hashcode. 
+	2) If the hashCode() method is called multiple times on the same object, it must return the same result every time. 
+	3) Two different /UNEQUAL objects can have the same hash code.
+
+What is the main difference between JPA and Hibernate?
+ 	The major difference between Hibernate and JPA is that Hibernate is a framework while JPA is API specifications. 
+ 	Hibernate is the implementation of all the JPA guidelines.
+	Hibernate is a JPA provider and ORM that maps Java objects to relational database tables. Spring Data JPA is an abstraction that makes working 
+	with the JPA provider 
+	less verbose. Using Spring Data JPA you can eliminate a lot of the boilerplate code involved in managing a JPA provider like Hibernate.
+	Spring Data JPA builds ON TOP of Hibernate/JPA. If you don't know Hibernate, you WILL get lost sooner or later with Spring Data,
+ 	even if it makes things easier at the beginning 
+
+What is the difference between Hibernate and JDBC?
+	The short answer on the fundamental difference between JDBC and Hibernate is that Hibernate performs 
+	an object-relational mapping framework, while JDBC is simply a database connectivity API. 
+	The long answer requires a history lesson on database access with Java
+
+Q) Why Java is not 100% Object-oriented?
+       	Because of Primitive data types namely:
+	boolean, byte, char, int, float, double, long, short
+	we have wrapper classes which actually “wrap” the primitive data type into an object of that class. 
+
+Q) Why pointers are not used in Java?
+	Because : 
+ 	1) They are unsafe.
+ 	2) Increases the complexity of the program and since Java is known for its  simplicity of code, adding the concept of pointers will be 
+	   contradicting.
+ 	3) Since JVM is responsible for implicit memory allocation, thus in order to  avoid direct access to memory by the user,  
+ 	  pointers are discouraged in Java
+
+Q)  What is JIT compiler in Java?
+	java source code , jdk compiler (javac.exe) creates byte code which makes machine independnent goes to JRE (intepreter- increase time + decrease efficiency )
+	converting byte code need two things interpreter and JIT compiler . Interpreter do line by line code and convert to machine 
+	JIT - optimize the code by compiling not by interpretor
+
+Q) Why String is immutable in java? For performance & thread-safety.
+	1) String pool requires string to be immutable otherwise shared reference can be changed from anywhere.
+	2) security because string is shared on different area like file system, networking connection, database connection , 
+	having immutable string allows you to be secure and safe because no one can change reference of string once it gets created.
+
+Q) What is a marker interface?
+	A Marker interface can be defined as the interface having no data member and member functions. In simpler terms, an empty interface 
+	is called the Marker interface. ex.. Serializable, Cloneable. Publice interface Cloeable {}//ctrl+shift.
+	why.. this marker tells compiler to do something about cloneable or serizlize. 
+
+Q) Can you override a private or static method in Java?
+	As I have told you in previous videos : method overriding is a good topic to ask trick questions in Java.
+	1) you can not override a private or static method in Java.
+	2) you cannot override a private method in sub class because it's not accessible there, what you do is create another private method 
+	with the same name in the child class.
+	3) For static methods if you create a similar method with same return type and same method arguments in child class then it 
+	will hide the superclass method, this is known as method hiding.
+	Hence, you can always static method with class name , but you can create object/instance and use static method but you should'nt do.
+
+Q) Does “finally” always execute in Java?
+	Not in following cases
+	“System.exit()” function
+	system crash
+
+Q) What Methods Does the Object Class Have?
+	Java.lang.Object class, parent of all has following methods of Java: 
+	protected Object clone() throws CloneNotSupportedException // 	Creates and returns a copy of this object.
+	public boolean equals(Object obj) //  Indicates whether some other object is “equal to” this one.
+	protected void finalize() throws Throwable //  Called by the garbage collector on an object when garbagecollection   
+			determines that there are no more references to the object.
+	public final Class getClass() : Returns the runtime class of an object.
+	public int hashCode(): Returns a hash code value for the object.
+	public String toString(): Returns a string representation of the object.
+	THREAD
+	public final void notify()
+	public final void notifyAll()
+	public final void wait()
+	public final void wait(long timeout)
+	public final void wait(long timeout, int nanos)
+
+Q) How Can You Make a Class Immutable?
+	Declare the class as final so it can't be extended -todo for class
+	Make all fields private so that direct access is not allowed. -- todo with fields
+	Make all mutable fields final so that it's value can be assigned only once -- todo with fields
+	Initialize all the fields via a constructor perfomrnig a deep copy. - todo with fields
+	Don't provide setter methods for variable -- todo with METHOD
+	Perform cloning of objects in the getter methods to return a copy rather than returning the actual object reference.
+
+Q) What is singleton class in Java and how can we make a class singleton?
+	 Singleton class is class that can be allowed to one instance created giventime , in on JVM.
+	public class Animal {
+	 private static Animal Single_instance = null;
+	 private Animal()
+	 public static Animal .getInstance()
+	{ if 	(single_instance == null )
+		single_instance = new Animal();
+	  return single_instance;
+	}}
+
+Q. Why is a char array i.e char[] preferred over String to store a password?
+A. String is immutable in Java and stored in the String pool. Once it is created it stays in the pool until garbage collected. This has greater 
+	risk of 1) someone producing a memory dump to find the password 2) the application inadvertently logging password as a readable string.
+	If you use a char[] instead, you can override it with some dummy values once done with it, and also logging the char[] like 
+	“[C@5829428e” is not as bad as logging it as String “password123”.
+
+Q5. In Java, what purpose does the key words final, finally, and finalize fulfill?
+A5. ‘final‘ makes a variable reference not changeable, makes a method not overridable, and makes a class not inheritable.
+	‘finally‘ is used in a try/catch statement to almost always execute the code. Even when an exception is thrown, the finally block is executed. 
+	This is used to close non-memory resources like file handles, sockets, database connections, etc till Java 7. This is is no longer true in Java 7.
+	Java 7 has introduced the AutoCloseable interface to avoid the unsightly try/catch/finally(within finally try/catch) blocks to close a resource.
+	 It also prevents potential resource leaks due to not properly closing a resource.
+	Java 7 – try can have AutoCloseble types. InputStream and OutputStream classes now implements the Autocloseable interface.
+	In Java 7: When a resource (i.e. dbConnect) is defined outside the try-with-resource block you need to close it explicitly in the finally block. You can’t define an object reference in your try-with-resource block, which was a bug.
+	Java 9 fixed it:
+	finalize‘ is called when an object is garbage collected. You rarely need to override it. It should not be used to release non-memory resources
+	 like file handles, sockets, database connections, etc because systems have only a finite number of these resources and you do not know
+	 when the Garbage Collection (i.e. GC) is going to kick in to release these non-memory resources through the finalize( ) method.
+	So, final and finally are used very frequently in your Java code, but the key word finalize is hardly or never used.
+
+Q6 How to fix the concurrency issue?
+	Solution 1: Synchronized i.e. a lock on the performCount() method,
+	This will put a lock on “counter” object so that when one thread is performing the other threads have to wait for the lock.
+	Solution 2: AtomicInteger so that the increment operation is atomic
+	The “incrementAndGet()” on AtomicInteger happens atomically so that two or more threads cannot read the same value and 
+	increment them to the same result.
+    	//instance variable
+    			Integer count = 0; replace with following line
+ 	AtomicInteger count = new AtomicInteger();
+Q7. When using Generics in Java, when will you use a wild card, and when will you mot use a wild card?
+A7. 	It depends on what you are trying to do with a collection.
+	1. Use the ? extends wildcard if you need to retrieve object from a data structure. That is read only. You can’t add elements to the collection.
+	2. Use the ? super wildcard if you need to add objects to a data structure.
+	3. If you need to do both things (i.e. read and add objects), don’t use any wildcard
+
+Q8. Can you describe “method overloading” versus “method overriding”? Does it happen at compile time or runtime?
+A8. 	Overloading deals with multiple methods in the same class with the same name but different method signatures. 
+	Both the below methods have the same method names but different method signatures, which mean the methods are overloaded.
+	This happens at compile-time. This is also called compile-time polymorphism because the compiler must decide which method to run based on the 
+	data types of the arguments
+	public class {
+ 	 public static void evaluate(String param1);    // overloaded method #1
+ 	 public static void evaluate(int param1);       // overloaded method #2
+	}
+	 
+ 
+
+Q1. What is the difference between “==” and “equals(…)” in comparing Java String objects?
+A1. When you use “==” (i.e. shallow comparison), you are actually comparing the two object references to see if they point to the same object. When you use “equals(…)”, which is a “deep comparison” that compares 
+	the actual string values. For example:
+
+	public class StringEquals {
+ 	public static void main(String[ ] args) {
+  	 String s1 = "Hello";
+  	 String s2 = new String(s1);
+   	String s3 = "Hello";
+   	System.out.println(s1 + " equals " + s2 + "--> " +  s1.equals(s2)); //true
+   	System.out.println(s1 + " == " + s2 + " --> " + (s1 == s2)); //false
+   	System.out.println(s1 + " == " + s3 + " -->" + (s1 == s3)); //true
+ 	}}
+ 
+	The variable s1 refers to the String instance created by “Hello”. The object referred to by s2 is created with s1 as an initializer, thus the contents of the two String objects are identical, 
+	but they are 2 distinct objects having 2 distinct references s1 and s2. This means that s1 and s2 do not refer to the same object and are, therefore, not ==, but equals( ) as 
+	they have the same value “Hello”. The s1 == s3 is true, as they both point to the same object due to internal caching. The references s1 and s3 are interned and points to the same object in the string pool.
+
+	String Pool Caches and you create a String object as a literal without the “new” keyword for caching
+	In Java 6 — all interned strings were stored in the PermGen – the fixed size part of heap mainly used for storing loaded classes and string pool.
+	In Java 7 – the string pool was relocated to the heap. So, you are not restricted by the limited size.
+
+Q2. Can you explain how Strings are interned in Java?
+A2. 	String class is designed with the Flyweight design pattern in mind. Flyweight is all about re-usability without having to create too many objects in memory.
+
+	A pool of Strings is maintained by the String class. When the intern( ) method is invoked, equals(..) method is invoked to determine if the String already exist in the pool. If it does then the String from 
+	the pool is returned instead of creating a new object. If not already in the string pool, a new String object is added to the pool and a reference to this object is returned. For any two given 
+	strings s1 & s2, s1.intern( ) == s2.intern( ) only if s1.equals(s2) is true.
+	T	wo String objects are created by the code shown below. Hence s1 == s2 returns false.
+
+	//Two new objects are created. Not interned and not recommended.
+	String s1 = new String("A");
+	String s2 = new String("A");
+	
+	s1.intern() == s2.intern() returns true, but you have to remember to make sure that you actually do intern() all of the strings that you’re going to compare. It’s easy to forget to intern() all strings 
+	and then you can get confusingly incorrect results. Also, why unnecessarily create more objects?
+	Instead use string literals as shown below to intern automatically:
+
+	String s1 = "A";
+	String s2 = "A";
+ 	s1 and s2 point to the same String object in the pool. Hence s1 == s2 returns true.
+	Since interning is automatic for String literals String s1 = “A”, the intern( ) method is to be used on Strings constructed with new String(“A”).
+
+Q3. Can you describe what the following code does and what parts of memory the local variables, objects, and references to the objects occupy in Java?
+
+	public class Person {
+    
+    //instance variables
+    private String name;
+    private int age;
+    
+    //constructor
+    public Person(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+    public static void main(String[] args) {
+        Person p1 = new Person("John", 25); // "p1" is object refrence in stack pointing to the object in the heap
+        String greeting = "Hello";         // "greeting" is a reference in stack pointing to an Object in Heap String pool
+        p1.addOneAndPrint(greeting);
+    }
+    
+    public void addOneAndPrint(String param) {
+        int valToAdd = 1;                        // local primitive variable in stack
+        this.age  = this.age + valToAdd;         // instance variable in heap is mutated to 26 via "param" reference in stack
+        System.out.println(param + "! " + this); // calls toString() method
+    }
+    @Override
+    public String toString() {
+        return name + " you are now " + age;
+    }}
+	A3. The above code outputs “Hello! John you are now 26”. The following diagram depicts how the different variable references & actual objects get stored.
+
+	
+
+	Stack: is where local variables both primitives like int, float, etc & references to objects in the heap and method parameters are stored as shown in the above diagram.
+	Heap: is where objects are stored. For example, an instance of “Person” with name=”John” and age=25. Strings will be stored in String Pool within the heap.
+
+Q4. Why String class has been made immutable in Java?
+A4. 	For performance & thread-safety.
+
+	1. Performance: Immutable objects are ideal for representing values of abstract data (i.e. value objects) types like numbers, enumerated types, etc. If you need a different value, create a different object. In Java, Integer, Long, Float, Character, BigInteger and BigDecimal are all immutable objects. Optimisation strategies like caching of hashcode, caching of objects, object pooling, etc can be easily applied to improve performance. If Strings were made mutable, string pooling would not be possible as changing the string with one reference will lead to the wrong value for the other references.
+	2. Thread safety as immutable objects are inherently thread safe as they cannot be modified once created. They can only be used as read only objects. They can easily be shared among multiple threads for better scalability.
+
+Q. Why is a char array i.e char[] preferred over String to store a password?
+A. String is immutable in Java and stored in the String pool. Once it is created it stays in the pool until garbage collected. This has greater risk of 1) someone producing a memory dump to find the password 2) the application inadvertently logging password as a readable string.
+
+	If you use a char[] instead, you can override it with some dummy values once done with it, and also logging the char[] like “[C@5829428e” is not as bad as logging it as String “password123”.
+
+Q5. In Java, what purpose does the key words final, finally, and finalize fulfill?
+A5. ‘final‘ makes a variable reference not changeable, makes a method not overridable, and makes a class not inheritable.
+	‘finally‘ is used in a try/catch statement to almost always execute the code. Even when an exception is thrown, the finally block is executed. This is used to close non-memory resources like file handles, sockets, database connections, etc till Java 7. This is is no longer true in Java 7.
+
+	Java 7 has introduced the AutoCloseable interface to avoid the unsightly try/catch/finally(within finally try/catch) blocks to close a resource. 
+	It also prevents potential resource leaks due to not properly closing a resource.
+
+//Pre Java 7
+
+ BufferedReader br = null;
+ try {
+   File f = new File("c://temp/simple.txt");
+   InputStream is = new FileInputStream(f);
+   InputStreamReader isr = new InputStreamReader(is);
+   br = new BufferedReader(isr);
+   String read;
+   while ((read = br.readLine()) != null) {
+      System.out.println(read);
+   }
+ } catch (IOException ioe) {
+   ioe.printStackTrace();
+ } finally {
+   //Hmmm another try catch. unsightly
+   try {
+     if (br != null) {
+        br.close();
+	 }
+   } catch (IOException ex) {
+     ex.printStackTrace();
+  }
+}
+
+ BufferedReader br = null;
+ try {
+   File f = new File("c://temp/simple.txt");
+   InputStream is = new FileInputStream(f);
+   InputStreamReader isr = new InputStreamReader(is);
+   br = new BufferedReader(isr);
+ 
+   String read;
+ 
+   while ((read = br.readLine()) != null) {
+      System.out.println(read);
+   }
+ } catch (IOException ioe) {
+   ioe.printStackTrace();
+ } finally {
+   //Hmmm another try catch. unsightly
+   try {
+     if (br != null) {
+        br.close();
+     }
+   } catch (IOException ex) {
+     ex.printStackTrace();
+  }
+}
+ 
+Java 7 – try can have AutoCloseble types. InputStream and OutputStream classes now implements the Autocloseable interface.
+
+try (InputStream is = new FileInputStream(new File("c://temp/simple.txt"));
+ InputStreamReader isr = new InputStreamReader(is);
+ BufferedReader br2 = new BufferedReader(isr);) {
+   String read;
+   while ((read = br2.readLine()) != null) {
+      System.out.println(read);
+   }
+ }
+ catch (IOException ioe) {
+   ioe.printStackTrace();
+ }
+
+try (InputStream is = new FileInputStream(new File("c://temp/simple.txt"));
+ InputStreamReader isr = new InputStreamReader(is);
+ BufferedReader br2 = new BufferedReader(isr);) {
+   String read;
+ 
+   while ((read = br2.readLine()) != null) {
+      System.out.println(read);
+   }
+ }
+ 
+ catch (IOException ioe) {
+   ioe.printStackTrace();
+ }
+ 
+	try can now have multiple statements in the parenthesis and each statement should create an object which implements the new java.lang.AutoClosable interface. 
+	The AutoClosable interface consists of just one method. void close() throws Exception {}. Each AutoClosable resource created in the try statement will be automatically closed 
+	without requiring a finally block. If an exception is thrown in the try block and another Exception is thrown while closing the resource, the first Exception is the one eventually 
+	thrown to the caller. Think of the close( ) method as implicitly being called as the last line in the try block. If using Java 7 or later editions, use AutoCloseable statements within
+	 the try block for more concise & readable code.
+
+In Java 7: When a resource (i.e. dbConnect) is defined outside the try-with-resource block you need to close it explicitly in the finally block. You can’t define an object reference in your try-with-resource block, which was a bug.
+
+Connection dbConnect = DriverManager.getConnection("db-url", "db-user", "db-password");
+try (ResultSet rs = dbConnect.createStatement().executeQuery("select * from mytable")) {
+    while (rs.next()) {
+       //read results from rs
+    }
+} catch (SQLException e) {
+    e.printStackTrace();
+} finally {
+    if (null != dbConnect)
+        dbConnect.close();
+    }
+}
+
+Java 9 fixed it:
+
+Connection dbConnect = DriverManager.getConnection("db-url", "db-user", "db-password");
+try (dbConnect; ResultSet rs = dbConnect.createStatement().executeQuery("select * from mytable")) {
+    while (rs.next()) {
+       //read results from rs
+    }
+} catch (SQLException e) {
+     e.printStackTrace();
+}
+ 
+	‘finalize‘ is called when an object is garbage collected. You rarely need to override it. It should not be used to release non-memory resources like file handles, sockets, database connections, etc because systems have only a finite number of these resources and you do not know when the Garbage Collection (i.e. GC) is going to kick in to release these non-memory resources through the finalize( ) method.
+	So, final and finally are used very frequently in your Java code, but the key word finalize is hardly or never used.
+
+Q6. What is wrong with the following Java code?
+
+import java.util.concurrent.TimeUnit;
+class Counter extends Thread {
+    //instance variable
+    Integer count = 0;
+    // method where the thread execution will start
+    public void run() {
+        int fixed = 6;  //local variable
+        
+        for (int i = 0; i < 3; i++) {
+            System.out.println(Thread.currentThread().getName() + ": result=" 
+                                  + performCount(fixed)); 
+            try {
+                TimeUnit.SECONDS.sleep(1);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }  
+    }
+    // let’s see how to start the threads
+    public static void main(String[] args) {
+        System.out.println(Thread.currentThread().getName() + " is executing..." );
+        Counter counter = new Counter();
+        
+        //5 threads
+        for (int i = 0; i < 5; i++) {
+            Thread t = new Thread(counter);
+            t.start();
+        }
+        
+    }
+    
+    //multiple threads can access me concurrently
+    private int performCount(int fixed) {
+        return (fixed + ++count);
+    }
+}
+
+	A6. Above code is NOT thread-safe. This is explained in detail at
+	Solution 1: Synchronized i.e. a lock on the performCount() method,
+	This will put a lock on “counter” object so that when one thread is performing the other threads have to wait for the lock.
+	Solution 2: AtomicInteger so that the increment operation is atomic
+	The “incrementAndGet()” on AtomicInteger happens atomically so that two or more threads cannot read the same value and 
+	increment them to the same result.
+    	//instance variable
+    			Integer count = 0; replace with following line
+ 	AtomicInteger count = new AtomicInteger();
+ 
+Q7. When using Generics in Java, when will you use a wild card, and when will you mot use a wild card?
+A7. It depends on what you are trying to do with a collection.
+
+	When working with Collection & Generics, you need to ask 4 important questions.
+
+	1) Can the RHS be assigned to the LHS?
+	2) What types of objects can I add to the collection?
+	3) Is it a read only or read & write collection?
+	4) When to use which wild card (“? extends”, “? super”) ?
+
+	If you do the wrong thing, you will get “compile-time” errors. Also, note that you can’t use wildcards on the RHS when assigning and Java 8 supports empty “<>” on the RHS.
+	“?” is a wild card meaning anything. “? extends Pet” means “anything that extends a Pet”. Two key points to remember when using the wild card character “?” are:
+
+	In summary:
+
+	1. Use the ? extends wildcard if you need to retrieve object from a data structure. That is read only. You can’t add elements to the collection.
+	2. Use the ? super wildcard if you need to add objects to a data structure.
+	3. If you need to do both things (i.e. read and add objects), don’t use any wildcard.
+
+Q8. Can you describe “method overloading” versus “method overriding”? Does it happen at compile time or runtime?
+A8. 	Overloading deals with multiple methods in the same class with the same name but different method signatures. Both the below methods have the 
+	same method names but different method signatures, which mean the methods are overloaded.
+
+	public class {
+ 	 public static void evaluate(String param1);    // overloaded method #1
+  	public static void evaluate(int param1);       // overloaded method #2
+	} This happens at compile-time. This is also called compile-time polymorphism because the compiler must decide which method to run based 
+	on the data types of the arguments.
+ 
+	Overriding deals with two methods, one in the parent class and the other one in the child class and has the same name and same signatures.
+	 Both the below methods have the same method names and the signatures but the method in the subclass “B” overrides the method in the 
+	superclass (aka the parent class) “A”.
+
+	public int evaluate(A reference, int arg2) {//method
+  	int result = reference.compute(arg2);}
+
+	public class A { //PARENT CLASS
+	public int compute(int input) { //method #3
+   	return 3 * input;}}
+
+	public class B extends A { //CHILD
+ 	@Override
+ 	public int compute(int input) { //method #4
+   	return 4 * input; }}
+	A obj1 = new B( );
+	A obj2 = new A( );
+
+ 	The compiler would not know whether the input argument ‘reference‘ is of type “A” or type “B”. This must be determined during runtime
+	 whether to call method #3 or method #4 depending on what type of object (i.e. instance of Class A or instance of Class B) is assigned 
+	to the input variable “reference”.
+	evaluate(obj1, 5); // 4 * 5 = 20. method #4 is invoked as stored object is of type B
+	evaluate(obj2, 5); // 3 * 5 = 15. method #3 is invoked as stored object is of type A
+	Overriding lets you define the same operation in different ways for different object types. 
+	It is determined by the “stored” object type, and NOT by the “referenced” object type.
+
+Q9. What do you know about class loading? Explain Java class loaders? If you have a class in a package, what do you need to do to run it? 
+	Explain dynamic class loading?
+A9. 	Class loaders are hierarchical. Classes are introduced into the JVM as they are referenced by name in a class that is already running in the JVM.
+	 So, how is the very first class loaded? The very first class is specially loaded with the help of static main( ) method declared in your class. 
+	All the subsequently loaded classes are loaded by the classes, which are already loaded and running. 
+	A class loader creates a namespace. 
+	All JVMs include at least one class loader that is embedded within the JVM called the primordial (or bootstrap) class loader. 
+	The JVM has hooks in it to allow user defined class loaders to be used in place of primordial class loader. 
+	Let us look at the class loaders created by the JVM.
+	Class loaders are hierarchical and use a delegation model when loading a class. Class loaders request their parent to load the class first 
+	before attempting to load it themselves. When a class loader loads a class, the child class loaders in the hierarchy will never reload 
+	the class again. Hence uniqueness is maintained
+
+Q10. Explain static vs. dynamic class loading?
+A10. 	Classes are statically loaded with Java’s “new” operator.
+	class MyClass {
+ 	public static void main(String args[]) {
+   	Car c = new Car( );
+ 	}} OR
+	//static method which returns a Class
+	Class clazz = Class.forName ("com.Car");  // The value "com.Car" can be evaluated at runtime & passed in via a variable
+ 
+ 	Dynamic loading is a technique for programmatically invoking the functions of a classloader at runtime. Let us look at how to load classes
+	 dynamically.
+ 	ClassLoader classLoader = MyClass.class.getClassLoader();
+	Class clazz = classLoader.loadClass(("com.Car"); //Non-static method that returns a Class
+
+	Static class loading throws NoClassDefFoundError if the class is NOT FOUND whereas the 
+	dynamic class loading throws ClassNotFoundException if the class is NOT FOUND.
+
+25) What do you understand by fail-fast?
+	The Iterator in java which immediately throws ConcurrentmodificationException, if any structural modification occurs in, is called as a Fail-fast iterator. 
+	Fail-fats iterator does not require any extra space in memory.
+
+Q Difference between fail-fast and fail-safe Iterators. 
+	Fail-fast iterators throws ConcurrentModificationException when one Thread is iterationg over collection object and other thread 
+	structurally modify collection either by adding removing or modifying objects on underying collection. They are called failfast because
+	they try to immediately throw Exception when they encounter failure. 
+	Fail-safe iterator doesn't throw any exception if collection is modified structurally while one thread is iterating over it because they 
+	work on clone of collection instead of original collection and that's why they are called as fails-safe iterator. 
+
+Q Main differnce between HashMap and the Hashtable.
+	No.	HashMap	Hashtable
+	1)	HashMap is not synchronized.	Hashtable is synchronized.
+	2)	HashMap can contain one null key and multiple null values.	Hashtable cannot contain any null key or null value.
+	3)	HashMap is not ?thread-safe,? so it is useful for non-threaded applications.	Hashtable is thread-safe, and it can be shared between various threads.
+	4)	HashMap inherits the AbstractMap class	Hashtable inherits the Dictionary class.
+
+14) What is the difference between Collection and Collections?
+Q what is BlockingQueue. Public interface BlockingQueue<E> extends Queue <E>  
+	BlockingQueue is an interface which extends the Queue interface. It provides concurrency in the operations like retrieval, insertion, deletion. 
+	While retrieval of any element, it waits for the queue to be non-empty. While storing the elements, it waits for the available space. 
+	BlockingQueue cannot contain null elements, and implementation of BlockingQueue is thread-safe.
+	Java BlockingQueue , Java.util.concurrent.BlockingQueue, represents a queue which is thread safe to put elements into, and take 
+	elements out of from. In other words, multiple threads can be inserting and pulling elements concurrently from queue without any
+	concurrency issue. 
+	It is capable of blocking the threads that try to insert or pull elements from the queue. for example, if a thread tries to take an
+	element and there nare none left in the queue, the thread can be blocked until there is an element to take or pull. 
+
+Q Difference between synchoronized collection and concurrent collection?
+	Both collections classes are thread safe. 
+	Main difference is that in performance and scalability and how they achieve thrad-safety. 
+	Synchronized collection like HashMap are much slower than their concurrent counterparts. 
+	In synchronized, like Exclusive lock, when it try to write to collection it blocks other thread to access other elements. 
+	In concurrent, is like readcommitted only block the elements which tries to manipulate , others are free to be modified by other threads. 
+	it is also called lock stripping . 
+
+Q. how is HashMap works. 
+	It works on hashing principle when we try put metho to Put("John", 1) put ("Alex",2), put ("Steve",3) .. then compiler will call the hashcode() 
+	(normally it is % modulo of 1 to 16) and based on it will return index position of bucket. Normally it is 0to16 , where we store the value object.
+	when twe different key returns same index then collision occures , in this case linkded list is formed at that bucket location and new
+	entry is stored as next node.
+	elements then collison occures and generates the chaining . 
+	now put method will just append the object nodes in the linked list. 
+	But in case of get if we have a linked list at the index then we need an extra check to search correct value, this is done by equals() method. 
+	it checks every key of every node and if equals() return true then map return that corresponding value from the Linked list. 
+
+22) What is hash-collision in Hashtable and how it is handled in Java?
+	Two different keys with the same hash value are known as hash-collision. 
+	Two separate entries will be kept in a single hash bucket to avoid the collision. There are two ways to avoid hash-collision.
+	Separate Chaining, Open Addressing 
+
+ 
+Java- Exception Handling Interview Questions
+	
+1) What is an exception?
+	Exception is an abnormal condition which occurs during the execution of a program and disrupts normal flow of the program. This exception must be handled properly.
+	 If it is not handled, program will be terminated abruptly.
+
+2) How the exceptions are handled in java? OR Explain exception handling mechanism in java?
+
+	Exceptions in java are handled using try, catch and finally blocks.
+	try block : The code or set of statements which are to be monitored for exception are kept in this block.
+	catch block : This block catches the exceptions occurred in the try block.
+	finally block : This block is always executed whether exception is occurred in the try block or not and occurred exception is caught in the catch block or not.
+
+3) What is the difference between error and exception in java?
+	Errors are mainly caused by the environment in which an application is running. For example, OutOfMemoryError happens when JVM runs out of memory. 
+	Where as exceptions are mainly caused by the application itself. For example, NullPointerException occurs when an application tries to access null object.
+
+4) Can we keep other statements in between try, catch and finally blocks?
+	No. We shouldn’t write any other statements in between try, catch and finally blocks. They form a one unit.
+
+5) Can we write only try block without catch and finally blocks?
+	No, It shows compilation error. The try block must be followed by either catch or finally block. You can remove either catch block or finally block but not both.
+
+6) There are three statements in a try block – statement1, statement2 and statement3. After that there is a catch block to catch the exceptions occurred in the try block. 
+	Assume that exception has occurred in statement2. Does statement3 get executed or not?
+	No. Once a try block throws an exception, remaining statements will not be executed. control comes directly to catch block.
+
+7) What is unreachable catch block error?
+	When you are keeping multiple catch blocks, the order of catch blocks must be from most specific to most general ones. i.e sub classes of Exception must 
+	come first and super classes later. If you keep super classes first and sub classes later, compiler will show unreachable catch block error.
+
+public class ExceptionHandling
+{
+    public static void main(String[] args)
+    {
+        try
+        {
+            int i = Integer.parseInt("abc");   //This statement throws NumberFormatException
+        }
+
+        catch(Exception ex)
+        {
+            System.out.println("This block handles all exception types");
+        }
+
+        catch(NumberFormatException ex)
+        {
+            //Compile time error
+            //This block becomes unreachable as
+            //exception is already caught by above catch block
+        }
+    }
+}
+
+9) What are run time exceptions in java. Give example?
+	The exceptions which occur at run time are called as run time exceptions. These exceptions are unknown to compiler. All sub classes of java.lang.RunTimeException 
+	and java.lang.Error are run time exceptions. These exceptions are unchecked type of exceptions. For example, 
+	NumberFormatException, NullPointerException, ClassCastException, ArrayIndexOutOfBoundException, StackOverflowError etc.
+
+10) What is OutOfMemoryError in java?
+	OutOfMemoryError is the sub class of java.lang.Error which occurs when JVM runs out of memory.
+
+11) what are checked and unchecked exceptions in java?
+	Checked exceptions are the exceptions which are known to compiler. These exceptions are checked at compile time only. Hence the name checked exceptions. 
+	These exceptions are also called compile time exceptions. Because, these exceptions will be known during compile time.
+
+	Unchecked exceptions are those exceptions which are not at all known to compiler. These exceptions occur only at run time. These exceptions are also called as 
+	run time exceptions. All sub classes of java.lang.RunTimeException and java.lang.Error are unchecked exceptions.
+
+13) Can we keep the statements after finally block If the control is returning from the finally block itself?
+	No, it gives unreachable code error. Because, control is returning from the finally block itself. Compiler will not see the statements after it. 
+	That’s why it shows unreachable code error.
+
+ 
+14) Does finally block get executed If either try or catch blocks are returning the control?
+	Yes, finally block will be always executed no matter whether try or catch blocks are returning the control or not.
+
+15) Can we throw an exception manually? If yes, how?
+	Yes, we can throw an exception manually using throw keyword. Syntax for throwing an exception manually is
+	throw InstanceOfThrowableType;
+	try
+	{
+    	NumberFormatException ex = new NumberFormatException();    //Creating an object to NumberFormatException explicitly
+	    throw ex;        //throwing NumberFormatException object explicitly using throw keyword
+	}
+	catch(NumberFormatException ex)
+	{
+   	 System.out.println("explicitly thrown NumberFormatException object will be caught here");
+	}
+
+16) What is Re-throwing an exception in java?
+	Exceptions raised in the try block are handled in the catch block. If it is unable to handle that exception, it can re-throw that exception using throw keyword. 
+	It is called re-throwing an exception.
+
+	try{
+	    String s = null;
+    	System.out.println(s.length());   //This statement throws NullPointerException
+	}
+	catch(NullPointerException ex)
+	{
+   	 System.out.println("NullPointerException is caught here");
+	    throw ex;     //Re-throwing NullPointerException
+	}
+
+18) Why it is always recommended that clean up operations like closing the DB resources to keep inside a finally block?
+	Because finally block is always executed whether exceptions are raised in the try block or not and raised exceptions are caught in the catch block or not.
+	 By keeping the clean up operations in finally block, you will ensure that those operations will be always executed irrespective of whether exception is 
+	occurred or not.
+ 
+21) What is ClassCastException in java?
+	ClassCastException is a RunTimeException which occurs when JVM unable to cast an object of one type to another type.
+
+23) What is StackOverflowError in java?
+	StackOverflowError is an error which is thrown by the JVM when stack overflows.
+
+24) Can we override a super class method which is throwing an unchecked exception with checked exception in the sub class?
+	No. If a super class method is throwing an unchecked exception, then it can be overridden in the sub class with same exception or any other unchecked exceptions 
+	but can not be overridden with checked exceptions.
+
+26) Which class is the super class for all types of errors and exceptions in java?
+	java.lang.Throwable is the super class for all types of errors and exceptions in java.
+
+28) What is the use of printStackTrace() method?
+	printStackTrace() method is used to print the detailed information about the exception occurred.
+
+29) Give some examples to checked exceptions?
+	ClassNotFoundException, SQLException, IOException
+
+30) Give some examples to unchecked exceptions?
+	NullPointerException, ArrayIndexOutOfBoundsException, NumberFormatException
+
+DevOps is a set of practices that combines software development and IT operations. It aims to shorten the systems development life cycle and provide continuous 
+delivery with high software quality.
+I / O streams?
+
+1. What are the types of I / O streams?
+	There are two types of I / O streams: byte and character.
+
+2. What are the main ancestors of I / O streams?
+	Byte: java.io.InputStream, java.io.OutputStream; Symbolic: java.io.Reader, java.io.Writer;
+
+3. What is common and how do the following streams differ: InputStream, OutputStream, Reader, Writer?
+	The base class InputStream represents classes that receive data from various sources:
+	– an array of bytes
+	– a string (String)
+	– a file
+	- a pipe (pipe): data is placed from one end and extracted from the other
+	– a sequence of different streams that can be combined into one stream
+	– other sources (eg internet connection)
+
+	The class OutputStream is an abstract class that defines stream byte output. In this category are classes that determine where your data goes: 
+	to an array of bytes (but not directly to String; it is assumed that you can create them from an array of bytes), to a file or channel.
+	Character streams have two main abstract classes, Reader and Writer , which control the flow of Unicode characters. The Reader class is an abstract class 
+	that defines character streaming input. The Writer class is an abstract class that defines character stream output. 
+	In case of errors, all class methods throw an IOException .
+
+4. What do you know about RandomAccessFile?
+	The RandomAccessFile class inherits directly from Object and is not inherited from the above basic input / output classes. Designed to work with files, 
+	supporting random access to their contents.
+	Working with the RandomAccessFile class resembles the use of DataInputStream and  DataOutputStream combined in one class 
+	(they implement the same DataInput and DataOutput interfaces ). In addition, the seek () method allows you to move to a specific position and change
+	 the value stored there.
+	When using RandomAccessFile you need to know the file structure. The RandomAccessFile class contains methods for reading and writing primitives and UTF-8 strings.
+
+5. What are the file access modes?
+	RandomAccessFile can open in read (r) or read / write (rw) mode. There is also a “rws” mode, when a file is opened for read-write operations and each change 
+	of file data is immediately recorded on a physical device.
+
+6. What packages are stream classes in?
+	Classes of input / output streams are in java.io; With JDK 7, a more modern way of working with threads has been added – 
+	Java NIO. Classes are in java.nio. To work with archives, classes from the java.util package are used.
+
+7. What do you know about add-on classes?
+	Add-on classes endow the existing thread with additional properties. Examples of classes: BufferedOutputStream , BufferedInputStream ,  BufferedWriter 
+	– buffers the stream and improves performance.
+
+8. Which superstructure class allows reading data from an input byte stream in the format of primitive data types?
+	To read byte data (not strings), the DataInputStream class is used . In this case, you must use the classes from the InputStream group  .
+	To convert a string to a byte array suitable for placement into a ByteArrayInputStream stream , the getBytes () method is provided in the Stringclass .
+	 The resulting ByteArrayInputStream is an InputStream stream suitable for passing a  DataInputStream .
+	When reading characters byte from the DataInputStream formatted stream using the readByte () method, any resulting value will be considered valid, 
+	so the return value is not applicable to identify the end of the stream. Instead, you can use the available () method , 
+	which tells you how many characters are left.
+
+	The DataInputStream class allows you to read elementary data from a stream through the DataInput interface , which defines methods that convert elementary
+	 values ​​into a sequence of bytes. Such streams make it easy to save binary data to a file.
+
+	Constructor: DataInputStream (InputStream stream) // Methods: readDouble (), readBoolean (), readInt ()
+
+9. What class add-on allows you to speed up reading / writing by using a buffer?
+	To do this, use classes that allow you to buffer stream:
+	java.io.BufferedInputStream (InputStream in) || BufferedInputStream (InputStream in, int size),
+	java.io.BufferedOutputStream (OutputStream out) || BufferedOutputStream (OutputStream out, int size),
+	java.io.BufferedReader (Reader r) || BufferedReader (Reader in, int sz),
+	java.io.BufferedWriter (Writer out) || BufferedWriter (Writer out, int sz)
+
+10. What classes allow you to convert byte streams to character and back?
+	OutputStreamWriter – the bridge between the OutputStream class and the Writer class. Characters written to the stream are converted to bytes.
+	OutputStream outputStream    = new FileOutputStream(“c:\\data\\output.txt”);
+	Writer    outputStreamWriter = new OutputStreamWriter(outputStream, “UTF-8”);
+	outputStreamWriter.write(“Hello World”);
+	outputStreamWriter.close();
+	
+	InputStreamReader – analogue for reading. Using the methods of the Reader class, the bytes from the InputStream stream are read and then converted to characters.
+	InputStream inputStream    = new FileInputStream(“c:\\data\\input.txt”);
+	Reader      inputStreamReader = new InputStreamReader(inputStream, “UTF-8”);
+	int data = inputStreamReader.read();
+	while(data != -1){
+	   char theChar = (char) data;
+	   data = inputStreamReader.read();
+	inputStreamReader.close();
+
+11. What class is designed to work with the elements of the file system (EFS)?
+	Unlike most I / O classes, the File class does not work with streams, but directly with files. This class allows you to get information about the file: 
+	access rights, time and date of creation, directory path. And also navigate through the subdirectory hierarchies.
+	The java.io.File class can represent the name of a specific file, as well as the names of a group of files located in a directory. 
+	If a class represents a directory, then its list ()method returns an array of strings with the names of all files.
+	To create objects of the File class, you can use one of the following constructors:
+	File (File dir, String name) – specify an object of the File class (directory) and file name
+	File (String path) – specify the path to the file without specifying the File name
+	(String dirPath, Sring name) – specifies the file path and file name
+	File (uri uri) – specifies the URI object that describes the file
+
+12. Which symbol is a separator when indicating the path to the EFS?
+	For different systems, the delimiter character is different. You can pull it out using file.separator, as well as in the static field File.separator. 
+	For Windows, this is ‘\’.
+	* On stackoverflow met a statement with a link to the documentation that it is safe to use a slash ‘/’ for all systems. In a comment the reader confirmed this.
+
+13. How to select all EFS of a specific catalog by criterion (for example, with a certain extension)?
+	The File.listFiles () method returns an array of File objects contained in the directory. A method can take as an argument an object of a class that 
+	implements FileFilter. This allows you to include a list of only those elements for which the accept method returns true
+	 (the criterion can be the length of the file name or its extension).
+
+	public class FileDemo {
+ 	 public static void main(String[] args) {
+	     File f = null;
+	     File[] paths;
+     try{        
+     f = new File(“c:/test”); // create new file
+	paths = f.listFiles(); // returns pathnames for files and directory
+     // for each pathname in pathname array
+     for(File path:paths)     {
+        System.out.println(path);   // prints file and directory paths
+     }
+     }catch(Exception e){// if any error occurs
+     e.printStackTrace();     }  }}
+
+14. What do you know about the FilenameFilter interface?
+	The FilenameFilter interface is used to check whether a File object is subject to a condition. This interface contains the only 
+	method boolean accept (File pathName) . This method must be overridden and implemented. For example:
+
+	public boolean accept(File file) {
+ 	  if (file.isDirectory()) {
+	     return true;
+
+   	} else {
+	     String path = file.getAbsolutePath().toLowerCase();
+	     for (int i = 0, n = extensions.length; i < n; i++) {
+	       String extension = extensions[i];
+	       if ((path.endsWith(extension) && (path.charAt(path.length()
+                 – extension.length() – 1)) == ‘.’)) {
+         return true;
+       }     }   }   return false;}
+
+//OR	String yourPath = “insert here your path..”;
+	File directory = new File(yourPath);
+	String[] myFiles = directory.list(new FilenameFilter() {
+	   public boolean accept(File directory, String fileName) {
+	       return fileName.endsWith(“.txt”);   }});
+
+15. What is serialization?
+	Serialization is the process of maintaining the state of an object in a sequence of bytes; deserialization is the process of restoring an object from these bytes. 
+	The Java Serialization API provides a standard mechanism for creating serializable objects.
+
+16. What are the conditions for “successful” serialization of an object?
+	To be serializable, the class must implement the Serializable interface tag. Also, all attributes and subtypes of the class being serialized must be serializable.
+	If the ancestor class was non-realizable, then this superclass must contain an accessible (public, protected) constructor without parameters to initialize the fields.
+
+17. What classes allow you to archive objects?
+	DeflaterOutputStream, InflaterInputStream, ZipInputStream, ZipOutputStream, GZIPInputStream, GZIPOutputStream.
+
+
+package com.Codingcompiler;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipOutputStream;
+public class ZipOutputStreamTest {
+   public static void main(String… args) throws IOException {
+       String source=”D:/page/file.txt”;
+       File sfile= new File(source);
+       String dest=”D:/page/file.zip”;
+       File dfile= new File(dest);
+       FileInputStream fis= new FileInputStream(sfile);
+       FileOutputStream fos= new FileOutputStream(dfile);
+       ZipOutputStream zos= new ZipOutputStream(fos);
+       ZipEntry ze= new ZipEntry(source);
+       //begins writing a new zip file and sets the position to the start of data
+       zos.putNextEntry(ze);
+       byte[] buf = new byte[1024];
+       int len;
+       while((len=fis.read(buf))>0){
+          zos.write(buf, 0, len);
+       }
+       System.out.println(“File created:”+dest);
+       fis.close();
+       zos.close();
+   }
+
+
+Java Collections Interview Questions
+
+1) What is the Collection framework in Java?
+	Collection Framework is a combination of classes and interface, which is used to store and manipulate the data in the form of objects. 
+	It provides various classes such as ArrayList, Vector, Stack, and HashSet, etc. and interfaces such as List, Queue, Set, etc. for this purpose.
+
+2) What are the main differences between array and collection?
+	Array and Collection are somewhat similar regarding storing the references of objects and manipulating the data, but they differ in many ways. 
+	The main differences between the array and Collection are defined below:
+
+	Arrays are always of fixed size, i.e., a user can not increase or decrease the length of the array according to their requirement or at runtime, 
+	but In Collection, size can be changed dynamically as per need.
+	Arrays can only store homogeneous or similar type objects, but in Collection, heterogeneous objects can be stored.
+	Arrays cannot provide the ?ready-made? methods for user requirements as sorting, searching, etc. but Collection includes readymade methods to use.
+
+3) Explain various interfaces used in Collection framework?
+	Collection framework implements various interfaces, Collection interface and Map interface (java.util.Map) are the mainly used interfaces of Java Collection Framework.
+	 List of interfaces of Collection Framework is given below:
+
+	1. Collection interface: Collection (java.util.Collection) is the primary interface, and every collection must implement this interface.
+	Syntax:public interface Collection<E>extends Iterable ,Where <E> represents that this interface is of Generic type
+
+	2. List interface: List interface extends the Collection interface, and it is an ordered collection of objects. It contains duplicate elements. It also allows random 
+	access of elements.
+	Syntax:public interface List<E> extends Collection<E>  
+
+	3. Set interface: Set (java.util.Set) interface is a collection which cannot contain duplicate elements. It can only include inherited methods of Collection
+	 interface
+	Syntax:public interface Set<E> extends Collection<E>  
+	Queue interface: Queue (java.util.Queue) interface defines queue data structure, which stores the elements in the form FIFO (first in first out).
+	Syntax:public interface Queue<E> extends Collection<E>  
+	4. Dequeue interface: it is a double-ended-queue. It allows the insertion and removal of elements from both ends. It implants the properties of both 
+	Stack and queue so it can perform LIFO (Last in first out) stack and FIFO (first in first out) queue, operations.
+	Syntax:public interface Dequeue<E> extends Queue<E>  
+	5. Map interface: A Map (java.util.Map) represents a key, value pair storage of elements. Map interface does not implement the Collection interface. 
+	It can only contain a unique key but can have duplicate elements. 
+	There are two interfaces which implement Map in java that are Map interface and Sorted Map.
+
+26) What is the difference between Array and ArrayList?
+	SN	Array	ArrayList
+	1	The Array is of fixed size, means we cannot resize the array as per need. ArrayList is not of the fixed size we can change the size dynamically.
+	2	Arrays are of the static type.	ArrayList is of dynamic size.
+	3	Arrays can store primitive data types as well as objects. ArrayList cannot store the primitive data types it can only store the objects.
+
+27) What is the difference between the length of an Array and size of ArrayList?
+	The length of an array can be obtained using the property of length whereas ArrayList does not support length property,
+	 but we can use size() method to get the number of objects in the list.
+	Finding the length of the array
+	Int [] array = new int[4];  System.out.println("The size of the array is " + array.length);  
+        Finding the size of the ArrayList
+	ArrayList<String> list=new ArrayList<String>();    System.out.println(list.size());    
+	list.add("ankit");    
+
+4) What is the difference between ArrayList and Vector?
+	No.	ArrayList	Vector
+	1)	ArrayList is not synchronized.	Vector is synchronized.
+	2)	ArrayList is not a legacy class.	Vector is a legacy class.
+	3)	ArrayList increases its size by 50% of the array size.	Vector increases its size by doubling the array size.
+	4)	ArrayList is not ?thread-safe? as it is not synchronized.	Vector list is ?thread-safe? as it?s every method is synchronized.
+5) What is the difference between ArrayList and LinkedList?
+	No.	ArrayList	LinkedList
+	1)	ArrayList uses a dynamic array.	LinkedList uses a doubly linked list.
+	2)	ArrayList is not efficient for manipulation because too much is required.	LinkedList is efficient for manipulation.
+	3)	ArrayList is better to store and fetch data.	LinkedList is better to manipulate data.
+	4)	ArrayList provides random access.	LinkedList does not provide random access.
+	5)	ArrayList takes less memory overhead as it stores only object	LinkedList takes more memory overhead, as it stores the object as well as the address of that object.
+
+6) What is the difference between Iterator and ListIterator?
+	Iterator traverses the elements in the forward direction only whereas ListIterator traverses the elements into forward and backward direction.
+	No.	Iterator	ListIterator
+	1)	The Iterator traverses the elements in the forward direction only.	ListIterator traverses the elements in backward and forward directions both.
+	2)	The Iterator can be used in List, Set, and Queue.	ListIterator can be used in List only.
+	3)	The Iterator can only perform remove operation while traversing the collection.	ListIterator can perform ?add,? ?remove,? and ?set? operation while traversing the collection.
+
+7) What is the difference between Iterator and Enumeration?
+	No.	Iterator	Enumeration
+	1)	The Iterator can traverse legacy and non-legacy elements.	Enumeration can traverse only legacy elements.
+	2)	The Iterator is fail-fast.	Enumeration is not fail-fast.
+	3)	The Iterator is slower than Enumeration.	Enumeration is faster than Iterator.
+	4)	The Iterator can perform remove operation while traversing the collection.	The Enumeration can perform only traverse operation on the collection.
+
+8) What is the difference between List and Set?
+	The List and Set both extend the collection interface. However, there are some differences between the both which are listed below.
+	The List can contain duplicate elements whereas Set includes unique items.
+	The List is an ordered collection which maintains the insertion order whereas Set is an unordered collection which does not preserve the insertion order.
+	The List interface contains a single legacy class which is Vector class whereas Set interface does not have any legacy class.
+	The List interface can allow n number of null values whereas Set interface only allows a single null value
+
+9) What is the difference between HashSet and TreeSet?
+	HashSet maintains no order whereas TreeSet maintains ascending order.
+	HashSet impended by hash table whereas TreeSet implemented by a Tree structure.
+	HashSet performs faster than TreeSet.
+	HashSet is backed by HashMap whereas TreeSet is backed by TreeMap.
+
+10) What is the difference between Set and Map?
+	Set contains values only whereas Map contains key and values both.
+	Set contains unique values whereas Map can contain unique Keys with duplicate values.
+	Set holds a single number of null value whereas Map can include a single null key with n number of null values.
+
+11) What is the difference between HashSet and HashMap?
+	HashSet contains only values whereas HashMap includes the entry (key, value). HashSet can be iterated, but HashMap needs to convert into Set to be iterated.
+	HashSet implements Set interface whereas HashMap implements the Map interface
+	HashSet cannot have any duplicate value whereas HashMap can contain duplicate values with unique keys.
+	HashSet contains the only single number of null value whereas HashMap can hold a single null key with n number of null values.
+
+12) What is the difference between HashMap and TreeMap?
+	HashMap maintains no order, but TreeMap maintains ascending order.
+	HashMap is implemented by hash table whereas TreeMap is implemented by a Tree structure.
+	HashMap can be sorted by Key or value whereas TreeMap can be sorted by Key.
+	HashMap may contain a null key with multiple null values whereas TreeMap cannot hold a null key but can have multiple null values.
+
+14) What is the difference between Collection and Collections?
+	The Collection is an interface whereas Collections is a class.
+	The Collection interface provides the standard functionality of data structure to List, Set, and Queue. 
+	However, Collections class is to sort and synchronize the collection elements.
+	The Collection interface provides the methods that can be used for data structure whereas Collections class provides the static methods 
+	which can be used for various operation on a collection.
+
+15) What is the difference between Comparable and Comparator?
+	No.	Comparable	Comparator
+	1)	Comparable provides only one sort of sequence.	The Comparator provides multiple sorts of sequences.
+	2)	It provides one method named compareTo().	It provides one method named compare().
+	3)	It is found in java.lang package.	It is located in java.util package.
+	4)	If we implement the Comparable interface, The actual class is modified.	The actual class is not changed.
+
+17) What is the advantage of Properties file?
+	If you change the value in the properties file, you don't need to recompile the java class. So, it makes the application easy to manage.
+	 It is used to store information which is to be changed frequently. Consider the following example.
+
+	import java.util.*;  
+	import java.io.*;  
+	public class Test {  
+	public static void main(String[] args)throws Exception{  
+    		FileReader reader=new FileReader("db.properties");  
+     		 Properties p=new Properties();  
+   		 p.load(reader);  
+  	   System.out.println(p.getProperty("user"));  
+   	   System.out.println(p.getProperty("password"));  
+	}} //Output ,system oracle
+
+18) What does the hashCode() method?
+	The hashCode() method returns a hash code value (an integer number).
+	The hashCode() method returns the same integer number if two keys (by calling equals() method) are identical.
+	However, it is possible that two hash code numbers can have different or the same keys.
+	If two objects do not produce an equal result by using the equals() method, then the hashcode() method will provide 
+	the different integer result for both the objects.
+
+19) Why we override equals() method?
+	The equals method is used to check whether two objects are the same or not. It needs to be overridden if we want to check the objects based on the property.
+	For example, Employee is a class that has 3 data members: id, name, and salary. 
+	However, we want to check the equality of employee object by the salary. Then, we need to override the equals() method.
+
+20) How to synchronize List, Set and Map elements?
+	Yes, Collections class provides methods to make List, Set or Map elements as synchronized:
+	public static List synchronizedList(List l){}
+	public static Set synchronizedSet(Set s){}
+	public static SortedSet synchronizedSortedSet(SortedSet s){}
+	public static Map synchronizedMap(Map m){}
+	public static SortedMap synchronizedSortedMap(SortedMap m){}
+
+21) What is the advantage of the generic collection?
+	There are three main advantages of using the generic collection.
+	If we use the generic class, we don't need typecasting.
+	It is type-safe and checked at compile time.
+	Generic confirms the stability of the code by making it bug detectable at compile time.
+
+23) What is the Dictionary class? The Dictionary class provides the capability to store key-value pairs.
+
+24) What is the default size of load factor in hashing based collection?
+	The default size of load factor is 0.75. The default capacity is computed as initial capacity * load factor. 
+	For example, 16 * 0.75 = 12. So, 12 is the default capacity of Map.
+
+28) How to convert ArrayList to Array and Array to ArrayList?
+	We can convert an Array to ArrayList by using the asList() method of Arrays class. asList() method is the static method of Arrays class and accepts the List object. 
+	Arrays.asList(item)  
+	We can convert an ArrayList to Array using toArray() method of the ArrayList class. Consider the following syntax to convert the ArrayList to the List object.
+	List_object.toArray(new String[List_object.size()]) 
+ 
+29) How to make Java ArrayList Read-Only?
+	We can obtain java ArrayList Read-only by calling the Collections.unmodifiableCollection() method. When we define an ArrayList as Read-only
+	 then we cannot perform any modification in the collection through  add(), remove() or set() method.
+
+30) How to remove duplicates from ArrayList?
+	There are two ways to remove duplicates from the ArrayList.
+	Using HashSet: By using HashSet we can remove the duplicate element from the ArrayList, but it will not then preserve the insertion order.
+	Using LinkedHashSet: We can also maintain the insertion order by using LinkedHashSet instead of HashSet.
+	
+	The Process to remove duplicate elements from ArrayList using the LinkedHashSet:
+	Copy all the elements of ArrayList to LinkedHashSet.
+	Empty the ArrayList using clear() method, which will remove all the elements from the list.
+	Now copy all the elements of LinkedHashset to ArrayList.
+
+33) How to synchronize ArrayList? We can synchronize ArrayList in two ways.
+	Using Collections.synchronizedList() method
+	Using CopyOnWriteArrayList<T>
+
+34) When to use ArrayList and LinkedList?
+	LinkedLists are better to use for the update operations whereas ArrayLists are better to use for the search operations.
+
+31) How to reverse ArrayList?
+	To reverse an ArrayList, we can use reverse() method of Collections class. Consider the following example.
+
+	import java.util.ArrayList;  
+	import java.util.Collection;  
+	import java.util.Collections;  
+	import java.util.Iterator;  
+	import java.util.List;  
+	public class ReverseArrayList {  
+	public static void main(String[] args) {  
+  	   List list = new ArrayList<>();  
+    		list.add(10);  
+     		list.add(50);  
+     		list.add(30);  
+     	Iterator i = list.iterator();  
+     	System.out.println("printing the list....");  
+     	while(i.hasNext())  
+    	 {  	        System.out.println(i.next());       }  
+     	Iterator i2 = list.iterator();  
+     	Collections.reverse(list);  
+     	System.out.println("printing list in reverse order....");  
+     	while(i2.hasNext())  
+     {         System.out.println(i2.next());       }  
+    }  }  
+	Output
+
+	printing the list....
+	10
+	50
+	30
+	printing list in reverse order....
+	30
+	50
+	10
+
+32) How to sort ArrayList in descending order?
+	To sort the ArrayList in descending order, we can use the reverseOrder method of Collections class. 
+	Consider the following example.
+
+	import java.util.ArrayList;  
+	import java.util.Collection;  
+	import java.util.Collections;  
+	import java.util.Comparator;  
+	import java.util.Iterator;  
+	import java.util.List;  
+  
+	public class ReverseArrayList {  
+	public static void main(String[] args) {  
+  	   List list = new ArrayList<>();  
+    	 	list.add(10);  
+     		list.add(50);  
+     		list.add(30);  
+     		list.add(60);  
+     		list.add(20);  
+     		list.add(90);  
+       
+     Iterator i = list.iterator();  
+     System.out.println("printing the list....");  
+     while(i.hasNext())  
+     {           System.out.println(i.next());       }  
+      
+    Comparator cmp = Collections.reverseOrder();  
+    Collections.sort(list,cmp);  
+     System.out.println("printing list in descending order....");  
+     Iterator i2 = list.iterator();  
+     while(i2.hasNext())  
+     {           System.out.println(i2.next());       }  
+       }}  
+	//Output
+	printing the list....
+	10
+	50
+	30
+	60
+	20
+	90
+	printing list in descending order....
+	90
+	60
+	50
+	30
+	20
+	10
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

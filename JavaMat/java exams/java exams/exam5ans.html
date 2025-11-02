@@ -1,0 +1,888 @@
+<html xmlns:textBook="http://www.danchisholm.net/textBook">
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Answers: Certified Java Programmer Mock Exam</title>
+<meta content="noindex" name="robots">
+<style>
+<!--
+#question {font-size: 125%;}
+pre  {font: Arial}
+#strong1 {font-weight: bold}
+#bold {font-weight: bold}
+#codeFragment {font-family: "Courier"}
+#keyWord {font-family: "Courier"}
+#identifier {font-family: "Courier"}
+#type {font-family: "Courier"}
+#literal {font-family: "Courier"}
+#reservedWord {font-family: "Courier"}
+#keyTerm {font-style: italic}
+#codeFragmentBlock {font-family: "Courier"}
+#commandLine {font-family: "Courier"}
+#codeBlock {font-family: "Courier"}
+#statement {font-family: "Courier"}
+#expression {font-family: "Courier"}
+#superScript {font-size: 65%}
+#subScript {font-size: 65%}
+#output {font-size: 65%}
+-->
+</style>
+</head>
+<body>
+<table width="100%" border="0" cellpadding="2" cellspacing="0">
+<tbody align="left">
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td title="Get your questions answered here"><b>Ask a Question</b></td>
+</tr>
+<tr>
+<td><a href="mailto:scjpexam2000@yahoo.com">Send an email to me.</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td title="Get your questions answered here"><b>Java Question and Answer Forums</b></td>
+</tr>
+<tr>
+<td align="left"><a title="Get your questions answered here" target="_blank" href="http://saloon.javaranch.com/">JavaRanch Big Moose Saloon</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Get your questions answered here" target="_blank" href="http://www.jchq.net/discus/">Marcus Green's Discussion Forum</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Get your questions answered here" target="_blank" href="http://developer.java.sun.com/developer/community/">java.sun.com Forums, Chat and User Groups</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td title="Useful reference material."><b>Other Resources</b></td>
+</tr>
+<tr>
+<td align="left"><a title="Look up the answer yourself here" target="_blank" href="http://java.sun.com/docs/books/jls/second_edition/html/j.title.doc.html">Java Language Specification</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Look up the answer yourself here" target="_blank" href="http://java.sun.com/docs/books/vmspec/2nd-edition/html/VMSpecTOC.doc.html">Java Virtual Machine Specification</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Look up JavaDocs here" target="_blank" href="http://java.sun.com/j2se/1.4/docs/api/">Java 2 Platform, Standard Edition, v 1.4.0 API Specification</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td><b>Tutorials</b></td>
+</tr>
+<tr>
+<td align="left"><a title="Sun's Java Language Tutorial" target="_blank" href="http://java.sun.com/docs/books/tutorial/java/index.html">Learning the Java Language</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Sun's Java Language Tutorial with an Operator Precedence Chart" target="_blank" href="http://java.sun.com/docs/books/tutorial/java/nutsandbolts/expressions.html">Operator Precedence Chart, Expressions, Statements, Blocks</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Assertions Tutorial" target="_blank" href="http://java.sun.com/j2se/1.4/docs/guide/lang/assert.html">Programming with Assertions</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+</tbody>
+</table>
+<table border="1" width="100%">
+<caption>Answers: Certified Java Programmer Mock Exam</caption>
+<thead>
+<tr>
+<th>No.</th><th colspan="2">Answer</th><th>Remark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">1</td><td align="center">d&nbsp;
+e&nbsp;
+f&nbsp;
+</td><td><span id="answertext">An attempt to run <span id="identifier">GRC7</span> from the command line results in an error at run-time.&nbsp;
+</span><span id="answertext">An attempt to run <span id="identifier">GRC8</span> from the command line results in an error at run-time.&nbsp;
+</span><span id="answertext">An attempt to run <span id="identifier">GRC9</span> from the command line results in an error at run-time.&nbsp;
+</span></td><td><span id="remark">
+Section 12.1.4 of the JLS requires the 
+<span id="identifier">main</span>
+method to be
+declared <span id="keyWord">static</span>. 
+In this example, each of
+the three 
+<span id="identifier">main</span>
+methods are not declared <span id="keyWord">static</span>.
+The result is an error at run-time.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">2</td><td align="center">b&nbsp;
+</td><td><span id="answertext">2&nbsp;
+</span></td><td><span id="remark">
+The escape sequences are as follows: 
+'\b' (backspace),
+'\f' (formfeed),
+'\n' (newline),
+'\r' (carriage return),
+'\t' (horizontal tab),
+'\\' (backslash),
+'\"' (double quote),
+'\'' (single quote).
+Yes, you must memorize the escape sequences!
+Just remember
+"<span id="bold">b</span>ig
+<span id="bold">f</span>arms
+<span id="bold">n</span>eed
+<span id="bold">r</span>ed
+<span id="bold">t</span>ractors".
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">3</td><td align="center">d&nbsp;
+e&nbsp;
+</td><td><span id="answertext">Compile-time error at 3.&nbsp;
+</span><span id="answertext">Compile-time error at 4.&nbsp;
+</span></td><td><span id="remark">
+Class 
+<span id="type">A</span>
+and 
+<span id="type">C</span>
+are not declared in the same package; therefore, class 
+<span id="type">C</span>
+does not have access to package access method,
+<span id="identifier">m4</span>.
+Since class 
+<span id="type">C</span>
+extends class 
+<span id="type">A</span>,
+class 
+<span id="type">C</span> 
+does have access
+to the 
+<span id="keyWord">protected</span>
+method,
+<span id="identifier">m2</span>,
+of class 
+<span id="type">A</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">4</td><td align="center">a&nbsp;
+f&nbsp;
+</td><td><span id="answertext">abstract&nbsp;
+</span><span id="answertext">public&nbsp;
+</span></td><td><span id="remark">
+All interfaces are implicitly 
+<span id="keyWord">abstract</span>.  
+The explicit application of the 
+<span id="keyWord">abstract</span>
+modifier to an interface declaration is redundant and is strongly discouraged.
+The declaration of an interface within the body of an enclosing
+class or interface is called a
+<span id="keyTerm">member type declaration</span>.
+Every member type declaration appearing within the body of a
+directly enclosing interface is implicitly
+<span id="keyWord">static</span>
+and
+<span id="keyWord">public</span>.
+Use of the access modifiers,
+<span id="keyWord">private</span> 
+or
+<span id="keyWord">protected</span>,
+is contradictory and results in a 
+compile-time error.
+In contrast, the modifiers,
+<span id="keyWord">private</span> 
+and
+<span id="keyWord">protected</span>,
+are applicable to a member type declaration appearing within the
+body of a directly enclosing class.
+The modifier,
+<span id="keyWord">final</span>,
+is never applicable to an interface.
+The keyword,
+<span id="keyWord">implements</span>,
+is not a modifier. 
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">5</td><td align="center">a&nbsp;
+</td><td><span id="answertext">Prints: 1111111,177,127,7f&nbsp;
+</span></td><td><span id="remark">
+A 
+byte
+is an 8 bit signed value. The left most bit is the
+sign bit.  The sign bit is set to zero for positive numbers 
+and is set to one for negative numbers.  The most positive
+byte value is represented as a sign bit that is set to zero
+and all of the other bits set to one.  The
+<textBook:name>Integer.toBinaryString</textBook:name> 
+method does not
+print leading zeros; so only seven bits are printed.
+An eight bit binary value is represented as three octal
+digits.  The first of the three digits represents the
+left most two bits of the binary value.
+In this case, the left most two bits are zero and one.
+The second
+octal digit represents the next three bits of the binary
+value.  The last of the octal digits represents the 
+right most three bits of binary value. Note that
+the 
+<textBook:name>Integer.toOctalString</textBook:name>
+method does not print a leading
+zero as is required for an octal literal value.
+An eight
+bit binary value is represented as two hexadecimal
+digits.  The left hex digit represents the left most 
+four bits of the binary value.  The right hex digit represents
+the right most four bits of the binary value.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">6</td><td align="center">d&nbsp;
+</td><td><span id="answertext">Prints: false,true,true&nbsp;
+</span></td><td><span id="remark">
+The right hand operand of the conditional 
+<span id="keyTerm">or</span>
+operator is evaluated only if the left hand operand is 
+<span id="literal">false</span>.
+The right hand operand of the conditional 
+<span id="keyTerm">and</span>
+operator is only evaluated if the left hand operand is 
+<span id="literal">true</span>.  
+In this case, 
+the left hand operand of the conditional
+<span id="keyTerm">or</span>
+operator is 
+<span id="literal">false</span>,
+so the right hand operand must also be evaluated.
+The left hand operand of the conditional 
+<span id="keyTerm">and</span>
+operator is the result of the conditional
+<span id="keyTerm">or</span>
+expression, 
+<span id="literal">true</span>,
+so the right hand operand is evaluated.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">7</td><td align="center">a&nbsp;
+d&nbsp;
+e&nbsp;
+</td><td><span id="answertext">1&nbsp;
+</span><span id="answertext">4&nbsp;
+</span><span id="answertext">5&nbsp;
+</span></td><td><span id="remark">
+The minimum value of type
+<span id="type">byte</span>
+is 
+<span id="literal">-128</span>.
+The maximum value of type
+<span id="type">short</span>
+is 
+<span id="literal">32767</span>.
+The minimum value of type
+<span id="type">char</span>
+is 
+<span id="literal">0</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">8</td><td align="center">b&nbsp;
+</td><td><span id="answertext">Prints: 2,3&nbsp;
+</span></td><td><span id="remark">
+Variables of primitive type are passed to methods by value:
+Only a copy of the value of the variable
+is passed to the method.  While the method works with a
+local copy of the variable, the original 
+variable remains unchanged by any actions performed 
+on the method parameter.
+For that reason, method 
+<span id="identifier">m1</span>
+does not change the value of the variable
+<span id="identifier">y</span>
+in the 
+<span id="identifier">main</span>
+method. However, method 
+<span id="identifier">m1</span>
+does have direct access to the class variable 
+<span id="identifier">x</span> 
+and the content of the class variable is modified by method 
+<span id="identifier">m1</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">9</td><td align="center">e&nbsp;
+</td><td><span id="answertext">None of the above&nbsp;
+</span></td><td><span id="remark">
+If a class
+<span id="type">A</span>
+has a method that returns a reference to an
+internal, mutable object; then
+external code can use the reference to
+modify the internal state of class 
+<span id="type">A</span>.  
+Therefore, class 
+<span id="type">A</span>
+can not be considered tightly encapsulated.
+However, the methods of a tightly encapsulated class 
+may return a reference to an immutable object or
+a reference to a copy or clone of an internal object.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">10</td><td align="center">d&nbsp;
+h&nbsp;
+i&nbsp;
+</td><td><span id="answertext"><span id="identifier">resume</span>&nbsp;
+</span><span id="answertext"><span id="identifier">stop</span>&nbsp;
+</span><span id="answertext"><span id="identifier">suspend</span>&nbsp;
+</span></td><td><span id="remark">
+For the purposes of the exam, you don't need to memorize the
+deprecated methods of the 
+<span id="type">Thread</span>
+class. Even though a question such as this will not be
+on the exam, every Java programmer should know that
+the deprecated methods should not be used in
+new programs.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">11</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Prints: 0&nbsp;
+</span></td><td><span id="remark">
+If 
+<span id="literal">NaN</span> 
+is the argument passed to
+<textBook:name>Math.round</textBook:name>,
+then the return value is zero.
+If the argument type is 
+<span id="type">float</span>,
+then the return type is 
+<span id="type">int</span>.
+If the argument type is 
+<span id="type">double</span>,
+then the return type is 
+<span id="type">long</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">12</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Compile-time error&nbsp;
+</span></td><td><span id="remark">
+A 
+compile-time error 
+is generated, because the 
+<span id="type">Byte</span>
+class does not have a
+<span id="identifier">charValue</span>
+method.
+The 
+<span id="type">Byte</span> 
+class extends the
+<span id="type">Number</span>
+class and implements all six of the methods declared in
+<span id="type">Number</span>. 
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">13</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Compile-time error&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="type">Integer</span>
+class has only two constructors: one accepts a primitive
+<span id="type">int</span>,
+and the other accepts a 
+<span id="type">String</span>. 
+There is no constructor that accepts an argument
+that is an instance of type 
+<span id="type">Integer</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">14</td><td align="center">d&nbsp;
+</td><td><span id="answertext">Compile-time error&nbsp;
+</span></td><td><span id="remark">
+<span id="type">Long</span> 
+is a subclass of the abstract class
+<span id="type">Number</span>,
+and
+<span id="type">Long</span>
+implements all of the methods of 
+<span id="type">Number</span>: 
+<span id="identifier">byteValue</span>, 
+<span id="identifier">shortValue</span>, 
+<span id="identifier">intValue</span>, 
+<span id="identifier">longValue</span>, 
+<span id="identifier">floatValue</span>
+and
+<span id="identifier">doubleValue</span>. 
+The attempt to invoke the
+<span id="identifier">charValue</span>
+method on an instance of 
+<span id="type">Long</span>
+generates a
+compile-time error,
+because there is no
+<span id="identifier">charValue</span>
+method.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">15</td><td align="center">d&nbsp;
+</td><td><span id="answertext">Prints: -1,-1,true&nbsp;
+</span></td><td><span id="remark">
+<span id="type">Double</span>
+is a subclass of the abstract class 
+<span id="type">Number</span>,
+and implements all of the methods of 
+<span id="type">Number</span>
+such as 
+<span id="identifier">byteValue</span>, 
+<span id="identifier">shortValue</span>,
+<span id="identifier">floatValue</span>,
+etc.  
+In this case, the
+<span id="type">Double</span>
+instance contains the value
+<span id="literal">0xFFFF</span>.  
+When that value is converted to type 
+<span id="type">byte</span>
+the result is 
+<span id="literal">0xFF</span>
+which is also the two's complement representation of the 
+<span id="type">byte</span>
+value -1.  Similarly,
+<span id="literal">0xFFFF</span>
+is the two's complement representation of the 
+<span id="type">short</span>
+value -1. 
+Please note there is no 
+<textBook:name>Double.charValue</textBook:name>
+method.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">16</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Prints: 0null&nbsp;
+</span></td><td><span id="remark">
+The numeric sum of variables 
+<span id="identifier">a</span>,
+<span id="identifier">b</span>,
+<span id="identifier">c</span>,
+<span id="identifier">d</span>
+and
+<span id="identifier">e</span>
+is zero.
+The zero is converted to a 
+<span id="type">String</span>
+and concatenated with
+<span id="identifier">s</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">17</td><td align="center">d&nbsp;
+</td><td><span id="answertext">4&nbsp;
+</span></td><td><span id="remark">
+
+The assignment expression,
+<span id="codeFragment">a = c + a</span>,
+requires an explicit cast to type
+<span id="type">int</span>.
+
+
+If one of the two operands of a numeric expression is of type 
+<span id="type">long</span> 
+and if the other operand is of type
+<span id="type">int</span>,
+<span id="type">short</span>,
+<span id="type">char</span>
+or
+<span id="type">byte</span>;
+then it will be promoted to type
+<span id="type">long</span>,
+and the result of the expression will be of type 
+<span id="type">long</span>.
+(Note: The rule does not apply to the shift operator.)
+The type 
+<span id="type">long</span>
+result can not be assigned to a variable
+of type
+<span id="type">int</span>
+without an explicit cast.
+
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">18</td><td align="center">e&nbsp;
+</td><td><span id="answertext">None of the above&nbsp;
+</span></td><td><span id="remark">
+Although the reference named 
+<span id="identifier">base</span>
+is of type 
+<span id="type">Base</span>,
+the instance that it refers to is of type 
+<span id="type">Sub</span>, 
+and the reference can be cast to type 
+<span id="type">Sub</span>.
+Since instances of type 
+<span id="type">Sub</span> 
+implement both interfaces,
+<span id="type">I1</span>
+and
+<span id="type">I2</span>,
+the
+<span id="type">Sub</span>
+type instances can be assigned to
+references of type
+<span id="type">I1</span>
+and 
+<span id="type">I2</span>
+without an explicit cast.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">19</td><td align="center">g&nbsp;
+</td><td><span id="answertext">None of the above&nbsp;
+</span></td><td><span id="remark">
+All array types implement the 
+<span id="type">Serializable</span>
+interface and may be
+assigned to a reference of type 
+<span id="type">Serializable</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">20</td><td align="center">e&nbsp;
+</td><td><span id="answertext">Compile-time error&nbsp;
+</span></td><td><span id="remark">
+
+The method invocation expression,
+<span id="codeFragment">m(b1)</span>,
+contains an argument of type
+<span id="type">double</span>.
+A method invocation conversion will not implicitly narrow the 
+argument to match the parameter type of the method, 
+<span id="codeFragment">m(float i)</span>.
+
+
+The method invocation expression,
+<span id="codeFragment">m(a1)</span>,
+contains an argument of type
+<span id="type">long</span>.
+A method invocation conversion will widen the 
+argument to match the parameter type of the the method, 
+<span id="codeFragment">m(float i)</span>.
+
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">21</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Prints: F.printS1 E.printS2&nbsp;
+</span></td><td><span id="remark">
+
+A static method is selected based on the
+compile-time type of the reference--not the run-time type of the object.
+A non-static method is selected based on the
+run-time type of the object--not the compile-time type of the reference.
+
+
+Both method invocation expressions,
+<span id="codeFragment">x.printS1()</span>
+and
+<span id="codeFragment">x.printS2()</span>,
+use a reference of the superclass type,
+<span id="type">E</span>,
+but the object is of the subclass type,
+<span id="type">F</span>.
+The first of the two expressions invokes an instance method
+on an object of the subclass type;
+so the overriding subclass method is selected.
+The second invokes a static method using a reference of the
+superclass type; so the superclass method is selected.
+
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">22</td><td align="center">a&nbsp;
+b&nbsp;
+c&nbsp;
+e&nbsp;
+</td><td><span id="answertext">s1&nbsp;
+</span><span id="answertext">s2&nbsp;
+</span><span id="answertext">s3&nbsp;
+</span><span id="answertext">s5&nbsp;
+</span></td><td><span id="remark">
+Class Z is a local class defined within the code block of
+method m1 of class C. 
+All of the fields and methods of class C (static, non-static, and private) 
+are available to Class Z.
+Additionally, the parameters of
+method m1 that are declared final are available to
+class Z.
+If a final local variable declaration appears before the declaration of
+class Z, then it is also available to class Z.
+Parameter s6 and variable s4 are not final and are therefore not
+available to class Z.
+There are at least two reasons why non-final variables are not
+available to a local inner class.  The first reason is
+because the life cycle of a local variable might be shorter than that
+of a local class.
+A local variable 
+lives on the stack and disappears as soon as the method
+is exited.  A local class, however, might continue to 
+exist even after the method has been exited.
+
+The second reason is due to multithreading issues.
+Suppose a local class extends the
+Thread 
+class or implements the
+Runnable
+interface, and it is used to spawn a new 
+Thread
+from within the method 
+m1.
+If the local variables of method
+m1 
+were available to the local class, then a mechanism for
+synchronizing access to the variables would be required.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">23</td><td align="center">b&nbsp;
+</td><td><span id="answertext">Prints: ABC&nbsp;
+</span></td><td><span id="remark">
+Three methods overload the method name 
+<span id="identifier">m1</span>.
+Each has a single parameter of type
+<span id="type">A</span>
+or
+<span id="type">B</span>
+or
+<span id="type">C</span>.
+For any method invocation expression of the form
+<span id="expression">m1(referenceArgument)</span>,
+the method is selected based on the
+declared type of the variable 
+<span id="identifier">referenceArgument</span>--not
+the run-time type of the referenced object.
+
+The method invocation expression
+<span id="expression">c4.m1(c1)</span>
+uses reference
+<span id="identifier">c4</span>
+of type
+<span id="type">C</span>
+to invoke method 
+<span id="identifier">m1</span>
+on an instance of type
+<span id="type">C</span>.
+The argument,
+<span id="identifier">c1</span>,
+is a reference of type 
+<span id="type">A</span>
+and the run-time type of the referenced object is
+<span id="type">C</span>.
+
+The argument type is determined by the declared type
+of the reference variable 
+<span id="identifier">c1</span>--not
+the run-time type of the object referenced by
+<span id="identifier">c1</span>.
+The declared type of 
+<span id="identifier">c1</span>
+is type
+<span id="type">A</span>;
+so the method
+<span id="expression">A.m1(A a)</span>
+is selected.
+
+The declared type of 
+<span id="identifier">c2</span>
+is type
+<span id="type">B</span>;
+so the method invocation expression
+<span id="expression">c4.m1(c2)</span>
+invokes method
+<span id="codeFragment">B.m1(B b)</span>.
+
+The declared type of 
+<span id="identifier">c3</span>
+is type
+<span id="type">C</span>;
+so the method invocation expression
+<span id="expression">c4.m1(c3)</span>
+invokes method
+<span id="codeFragment">C.m1(C c)</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">24</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Compile-time error&nbsp;
+</span></td><td><span id="remark">
+A compile-time error is generated due to the attempt
+to access the length method of the 
+<span id="type">String</span>
+class as though it were a variable.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">25</td><td align="center">a&nbsp;
+</td><td><span id="answertext">Prints: false,false&nbsp;
+</span></td><td><span id="remark">
+<textBook:name>StringBuffer.equals</textBook:name> 
+does not override 
+<textBook:name>Object.equals</textBook:name>.
+The 
+<textBook:name>StringBuffer.equals</textBook:name>
+method compares the reference values--not the contents of the 
+<span id="type">StringBuffer</span> 
+instances. The expressions
+<span id="expression">sb1==sb2</span>
+and
+<span id="expression">sb1.equals(sb2)</span>
+produce the same results.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">26</td><td align="center">d&nbsp;
+</td><td><span id="answertext">import, break, double, exception, throws&nbsp;
+</span></td><td><span id="remark">
+The word 
+<span id="keyWord">exception</span>
+is not a Java keyword.
+The words
+<span id="keyWord">import</span>,
+<span id="keyWord">break</span>,
+<span id="keyWord">double</span>
+and
+<span id="keyWord">throws</span>
+are Java keywords.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">27</td><td align="center">j&nbsp;
+</td><td><span id="answertext">Compile-time error.&nbsp;
+</span></td><td><span id="remark">
+
+The precedence of the cast operator is higher than 
+the precedence of the addition operator,
+so the cast applies only to variable
+<span id="identifier">a</span>
+and not to the result of the addition.
+
+
+Binary numeric promotion causes the
+<span id="type">byte</span>
+variables
+<span id="identifier">a</span>
+and 
+<span id="identifier">b</span>
+to be promoted to type
+<span id="type">int</span>
+before the addition operation, and
+the result of the addition is also
+of type
+<span id="type">int</span>.
+The attempt to assign the 
+<span id="type">int</span>
+result to the 
+<span id="type">byte</span>
+variable
+<span id="identifier">e</span>
+generates a possible loss of precision error.
+
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">28</td><td align="center">b&nbsp;
+</td><td><span id="answertext">Prints: 1,3&nbsp;
+</span></td><td><span id="remark">
+
+Although the reference parameters
+<span id="identifier">i1</span> 
+and
+<span id="identifier">i2</span>
+are reassigned inside of
+<span id="identifier">m1</span>,
+the change has no impact outside of
+<span id="identifier">m1</span>.
+
+
+Array references are passed by value:
+the invoked method gets a copy of the array reference.
+
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">29</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Prints: -2, 3, 0, 2, 2, 5&nbsp;
+</span></td><td><span id="remark">
+
+The expression can be simplified as follows:
+<span id="codeFragment">-2+3+0+2+2=5</span>.
+
+
+The original expression is as follows:
+<span id="codeFragment">m(m(~1) + m(1|2) + m(1&amp;2) + m(1^3) + m(1&lt;&lt;1))</span>.
+Expr 1:
+<span id="codeFragment">~1 = -1 - 1 = -2</span>.
+Expr 2:
+<span id="codeFragment">1|2 = 0001 | 0010 = 0011 = 3</span>.
+Expr 3:
+<span id="codeFragment">1&amp;2 = 0001 &amp; 0010 = 0000</span>.
+Expr 4:
+<span id="codeFragment">1^3 = 0001 ^ 0011 = 0010 = 2</span>.
+Expr 5:
+<span id="codeFragment">1&lt;&lt;1 = 0001 &lt;&lt; 1 = 0010 = 2</span>.
+Note: The bitwise expressions were demonstrated using only four bits of the
+32 bit 
+<span id="type">int</span>
+type values.
+
+&nbsp;
+</span></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<center>
+<font size="-1"><em>
+    Copyright &copy; 2002-2003, Dan Chisholm<br>
+    All rights reserved.
+  </em></font>
+</center>
+</body>
+</html>
+<!-- text below generated by server. PLEASE REMOVE --><!-- Counter/Statistics data collection code --><script language="JavaScript" src="http://hostingprod.com/js_source/geov2.js"></script><script language="javascript">geovisit();</script><noscript><img src="http://visit.webhosting.yahoo.com/visit.gif?us1085419830" alt="setstats" border="0" width="1" height="1"></noscript>
+<IMG SRC="http://geo.yahoo.com/serv?s=76001404&t=1085419830" ALT=1 WIDTH=1 HEIGHT=1>

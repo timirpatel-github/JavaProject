@@ -1,0 +1,397 @@
+JPA.. SPRING BOOT. by youtube Spring Data JPA Tutorial | Full In-depth Course
+//docs.spring.io/spring-data/jpa/docs/2.5.1/reference/html/#jpa.query-methods
+https://github.com/shabbirdwd53/Spring-Data-JPA-Tutorial/blob/main/src/main/java/com/dailycodebuffer/spring/data/jpa/tutorial/SpringDataJpaTutorialApplication.java
+
+GOto start.spring.io
+group -> com.dailycodebuffer
+artifact -> spring-data-jpa-tutorial
+name -> spring-data-jpa-tutorial
+packagename -> com.dailycodebuffer.spring.data.jpa.tutorial.
+
+add dependency 
+spring Data JpA,lomBok,mysql driver,spring web.
+ //for rest api call click generate. open project spring data tutoiral
+dependencies in pom.xml file
+create schema. schooldb in mysql,to connect db. 
+define username pw driver etc in src/main/resources/application.properties file
+spring.jpa.hibernate.ddl-auto=update
+spring.datasource.url=jdbc:mysql://localhost:3306/schooldb
+spring.datasource.username=root
+spring.datasource.password=admin
+spring.datasource.driver-class-name =com.mysql.jdbc.Driver
+spring.jpa.show-sql: true
+create entity folder in java project com.dailycodebuffer.spring and create class called student
+
+ @Entity // to present this classs as orm
+ @Data  // to create getter and setter from Lombok.data;
+ @AllArgsConstructore,  @NoArgsConstructor
+ @Builder // pattern for create object
+ public class Student {
+ @Id // define pk
+ private string long studentId;
+private string first ;private string last;
+private string emailId
+private Guardian guardian;   //define guardian relationship
+}
+ run main it will create table in Mysql.
+if column define is different in sql table then assingn this way. 
+@Table (name = "tblstudent")// will create new table in db with tblstudent. 
+@Column (name = "email_address" , nullable = false) // will create email_address field in table.
+private String emailId; //mention before the field in class
+
+if you want define sequence in id column 
+@SequenceGenerator( name = "stduent_sq", sequenceName = "student_sq", allocationSize =1)
+@GenerateValue (strategy = GenerationType.SEQUENCE, generator = "student_sq")
+
+define constraint.in @Table annoation 
+@Table( name = "tblstudent"
+, uniequeConstraints = @UniqueConstraint( name = "emaidunique", columnNames = "email_address")
+
+------------create repository and clone from JpaRepository Interface
+new package repository
+@Repository
+public interface StudentRepository extends JpaRepository<Student,Long>{
+//custom methods. 
+public List<Student> findBYFirstName(String firstName);
+public List<Student> findBYFirstNameContaining(String firstName);}
+
+@SpringBootTest// test class implementation
+class StudentRepositoryTest {
+@Autowired-private StudentRepository studentRepository;
+public void saveStudent() {
+ Student student = Student.builder().firstname("Tx").lastname("Ty").build();}
+@Test - List<Student> students = studentRepository.findByFirstName("ss");
+}
+
+jpql --jpa query based on class and its attirbutes rather sql table and their fields. 
+@Query ("select s from student s where s.emailId = ?1")//?1 means first parameter. 
+Student getstudentbyEmail (string emailId);
+// native query 
+Student getresultbyNativeQuery (string emailid)
+@Query(value="select * from tblstudent s where s.emailid = ?1"), nativeQuery=true)
+// native param query 
+@Query(value="select * from tblstudent s where s.emailid= :emailId"),nativeQuery=true)
+Student getresultbyNativeQueryparam (@param("emaildId") string emailid) );
+
+----------------update using Modifying attribute
+@Modifying
+@Transactional
+@Query(value = "update tblstudent set firstname = ?1 where emailid =?2", nativeQuery = true)
+int updatestudentnamebyemailid (string firstname, string emailid);
+
+---define 1to 1 relationship. course and Cmaterial 
+@Entity, @Data, @Builder , @AllArgsConstructor
+public class Course{
+@Id - private Long courseId; private STring title;  private credit;}
+public class cMaterial{
+@Id - private Long MaterialId;private string url;
+@oneToOne (cascade = CascadeType.ALL)
+@JoinColumn(name = "course_Id" , referencedColumnName = "courseId")
+private Course course;}
+------------create repository and clone from JpaRepository new package repository
+@Repository
+public interface CourseRepository extends JpaRepository<Course,Long>{
+Page<Course> findByTitleContaining(String title,Pageable pageable); }
+------------create repository and clone from JpaRepository Interface  new package repository
+@Repository
+public interface CourseMaterialRepository  extends JpaRepository<Material,Long>{
+//custom methods. }
+
+Testclass
+@SpringBootTest -class CourseMaterialRepositoryTest{
+@Autowired -private CourseMaterialRepository  materialrepository;
+public void savecoursematerial(){
+Course course = Course.builder().tilte("DA").credit(6).build();
+CourseMaterial  material = CourseMaterial.builder().url("WWW..").course(course).build(); 
+ materialrepository.save(material);}
+@Test - public void printAllCourseMaterials() {
+ List<CourseMaterial> courseMaterials = material.findAll();
+ System.out.println("courseMaterials = " + courseMaterials); }
+
+This test will fail due to material obj is not availabe .. define cascade. 
+ @oneToOne (cascade = CascadeType.ALL) in class defination
+by doing this first base class initiate value first.. course will get created first
+ and then material object make reference to it.
+Two type of fetch types. (fetch = FetchType.Lazy) or (fetch = FetchType.Eager)
+
+------------uni or bidirectional to get just courses 
+Add @OneToOne (mappedBy = "course" ) //tag in Course class too 
+class CourseRepoTest{
+@Autowired
+private CourseRepository courserepository;
+public void  
+}
+
+---------------------------one to many one course can be taught by many teacher
+publi class Teacher {
+@Id
+private Long TeacherId; privat string firstname private string lastname; 
+@OneToMany( cacade = CascadeType.ALL)
+@JoinColumn( name = "teacher_id" , referencedColumnName = "teacherId")
+private List<Course> courses; //can teach many course
+}
+add teacherRepository 
+and create TEst
+@SpringBootTest
+class TeacherRepositoryTest{
+@Autowired
+private TeacherRepository teacherRepository;
+public void saveTeacher(){  // when this object is created it will create course but coursematerial is linked so make it optinal in coursematerial class
+                             @onetoone annotation block optional = false;
+Course coursejava = Course.builder().tilte("java").credit(6).build();//pasing course reference here 
+Course courseDBA = Course.builder().tilte("dDA").credit(7).build();//pasing course reference here 
+Teacher teacher = Teacher.builder().firstname("DA").lastname(6).courses(List.of(course)).build();// or for two objects .courses(List.of(coursejava,courseDBA))
+
+ materialrepository.save(material);
+}
+
+rather this way we should difine many course can taught by 1 teacher. many to one. so in course class
+@ManyToOne( cascade = CascadeType.ALL )
+@JoinColumn(name = "teacher___id" , referencedColumnName = "teacherId")
+
+
+---------------------paging and sorting data value. 
+in course repositorytest .create method
+public void findAllPagination(){
+Pageable firstPagewithThreeRecords = PageRequest.of(0,3);
+Pageable secondpagewithTwoRecords = PageRequest.of(1,2);
+List<Course> courses = courseRepository.findAll(firstPagewithThreeRecords).getContent();
+Long totalElements  = courseRepository.findAll(firstPagewithThreeRecords).getTotalElements(); //getTotalPages
+System.out.println("Courses = " + courses);
+}
+
+public void findAllSorting() {
+pageable sortbyTitle =  PageRequest.of(0,2,Sort.by("Title") );
+pageable sortbyCreditdesc =  PageRequest.of(0,2,Sort.by("Credit").descending() ); }
+
+List<Course> courses = courseRepository.findAll(sortbyTitle).getContent();
+
+------------------------many to many .. students and courses. 
+--need third table to represent mapping 
+in course class
+@ManyToMany ( cascade = CascadeType.ALL)
+@JoinTable( name = "Studen_course_mapping", 
+            joinColumns = @JoinColumn (name = "Course_id", refeencedColumnName = "CourseId"),
+            inversejoinColumns = @JoinColumn (name = "student_id", refeencedColumnName = "StudentId")
+          )
+before private List<Student> students //declaration 
+
+  public void addStudents(Student student){
+        if(students == null) students = new ArrayList<>();
+        students.add(student);
+    }
+
+
+
+ @Test
+    public void saveCourseWithStudentAndTeacher() {
+
+        Teacher teacher = Teacher.builder()
+                .firstName("Lizze")
+                .lastName("Morgan")
+                .build();
+
+        Student student = Student.builder()
+                .firstName("Abhishek")
+                .lastName("Singh")
+                .emailId("abhishek@gmail.com")
+                .build();
+
+        Course course = Course
+                .builder()
+                .title("AI")
+                .credit(12)
+                .teacher(teacher)
+                .build();
+
+        course.addStudents(student);
+
+        courseRepository.save(course);
+    }
+
+
+
+
+package com.dailycodebuffer.spring.data.jpa.tutorial.entity;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import javax.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
+@Entity ,@Data,@AllArgsConstructor,@NoArgsConstructor,@Builder
+public class Course {
+    @Id @SequenceGenerator(
+    name = "course_sequence",equenceName = "course_sequence", allocationSize=1)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE,
+            generator = "course_sequence" )
+    private Long courseId;    private String title;   private Integer credit;
+    @OneToOne( mappedBy = "course" )
+    private CourseMaterial courseMaterial;
+    @ManyToOne( cascade = CascadeType.ALL  )
+    @JoinColumn( name = "teacher_id", referencedColumnName = "teacherId" )
+    private Teacher teacher;
+    @ManyToMany( cascade = CascadeType.ALL )
+    @JoinTable(  name = "studen_course_map",
+    joinColumns = @JoinColumn(name = "course_id",referencedColumnName="courseId"
+	      ), inverseJoinColumns = @JoinColumn(   name = "student_id",
+                    referencedColumnName = "studentId"  ) )
+    private List<Student> students;
+    public void addStudents(Student student){
+        if(students == null) students = new ArrayList<>();
+        students.add(student);  }
+} @Repository
+public interface CourseRepository extends JpaRepository<Course,Long> {
+    Page<Course> findByTitleContaining( String title, Pageable pageable);
+}
+@SpringBootTest
+class CourseRepositoryTest {
+    @Autowired private CourseRepository courseRepository;
+    @Test public void printCourses() {
+        List<Course> courses =courseRepository.findAll();
+        System.out.println("courses = " + courses);    }
+
+    @Test public void saveCourseWithTeacher() {
+        Teacher teacher = Teacher.builder().firstName("Priyanka")
+                .lastName("Singh").build();
+    Course course = Course.builder().title("Python").credit(6).teacher(teacher)
+                .build(); courseRepository.save(course);   }
+
+    @Test   public void findAllPagination(){
+        Pageable firstPagewithThreeRecords =  PageRequest.of(0, 3);
+        Pageable secondPageWithTwoRecords  =  PageRequest.of(1,2);
+        List<Course> courses =courseRepository.findAll(secondPageWithTwoRecords)
+                        .getContent();
+        long totalElements =courseRepository.findAll(secondPageWithTwoRecords)
+                .getTotalElements();
+        long totalPages = courseRepository.findAll(secondPageWithTwoRecords)
+                .getTotalPages();
+        System.out.println("totalPages = " + totalPages);
+        System.out.println("totalElements = " + totalElements);
+        System.out.println("courses = " + courses);  }
+
+    @Test   public void findAllSorting() {
+      Pageable sortByTitle = PageRequest.of(0,2,Sort.by("title") );
+      Pageable sortByCreditDesc=PageRequest.of(0,2,Sort.by("credit").descending());
+      Pageable sortByTitleAndCreditDesc=PageRequest.of(0,2,Sort.by("title")
+                        .descending().and(Sort.by("credit")) );
+    List<Course> courses = courseRepository.findAll(sortByTitle).getContent();
+        System.out.println("courses = " + courses);  }
+
+    @Test  public void printfindByTitleContaining() {
+     Pageable firstPageTenRecords = PageRequest.of(0,10);
+    List<Course> courses =courseRepository.findByTitleContaining( "D",
+                        firstPageTenRecords).getContent();
+     System.out.println("courses = " + courses);   }
+
+    @Test public void saveCourseWithStudentAndTeacher() {
+        Teacher teacher = Teacher.builder()
+                .firstName("Lizze").lastName("Morgan").build();
+        Student student = Student.builder().firstName("Abhishek")
+                .lastName("Singh").emailId("abhishek@gmail.com").build();
+
+        Course course = Course.builder().title("AI").credit(12).teacher(teacher)
+                .build();
+        course.addStudents(student);
+        courseRepository.save(course);   }
+}
+
+
+
+package com.dailycodebuffer.spring.data.jpa.tutorial.entity;
+import lombok.*;
+import javax.persistence.*;
+
+@Entity @Data @AllArgsConstructor @NoArgsConstructor @Builder @ToString(exclude="course")
+public class CourseMaterial { @Id
+    @SequenceGenerator( name = "course_material_sequence",
+            sequenceName = "course_material_sequence", allocationSize = 1 )
+    @GeneratedValue( strategy = GenerationType.SEQUENCE,
+            generator = "course_material_sequence"  )
+    private Long courseMaterialId;
+    private String url;
+    @OneToOne(cascade = CascadeType.ALL,fetch = FetchType.LAZY,optional = false )
+    @JoinColumn( name = "course_id", referencedColumnName = "courseId" )
+    private Course course;}
+@Repository
+public interface CourseMaterialRepository extends JpaRepository<CourseMaterial,Long> {}
+@SpringBootTest class CourseMaterialRepositoryTest {
+    @Autowired  private CourseMaterialRepository repository;
+    @Test public void SaveCourseMaterial() {
+     Course course =Course.builder().title(".net").credit(6).build();
+     CourseMaterial courseMaterial =  CourseMaterial.builder()
+                .url("www.dailycodebuffer.com").course(course).build();
+        repository.save(courseMaterial); }
+    @Test  public void printAllCourseMaterials() {
+        List<CourseMaterial> courseMaterials = repository.findAll();
+        System.out.println("courseMaterials = " + courseMaterials); }
+}
+
+public class Student {
+    @Id private Long studentId;
+    private String firstName;    private String lastName;
+    @Column( name = "email_address", nullable = false )
+    private String emailId;
+    @Embedded  private Guardian guardian;}
+	
+@Repository
+public interface StudentRepository extends JpaRepository<Student,Long> {
+    List<Student> findByFirstName(String firstName);
+    List<Student> findByFirstNameContaining(String name);
+    List<Student> findByLastNameNotNull();
+    List<Student> findByGuardianName(String guardianName);
+    Student findByFirstNameAndLastName(String firstName, String lastName);
+    @Query("select s from Student s where s.emailId = ?1")  //JPQL
+    Student getStudentByEmailAddress(String emailId);
+    @Query("select s.firstName from Student s where s.emailId = ?1") //JPQL
+    String getStudentFirstNameByEmailAddress(String emailId);
+    @Query(   //Native
+            value = "SELECT * FROM tbl_student s where s.email_address = ?1",
+            nativeQuery = true )
+    Student getStudentByEmailAddressNative(String emailId);
+    @Query( //Native Named Param
+            value = "SELECT * FROM tbl_student s where s.email_address = :emailId",
+            nativeQuery = true )
+ Student getStudentByEmailAddressNativeNamedParam(@Param("emailId") String emailId);
+    @Modifying     @Transactional
+    @Query(value = "update tbl_student set first_name = ?1 where email_address = ?2",
+            nativeQuery = true )
+    int updateStudentNameByEmailId(String firstName, String emailId);}
+	
+@SpringBootTest class StudentRepositoryTest {
+    @Autowired  private StudentRepository studentRepository;
+    @Test public void saveStudent() {
+     Student student = Student.builder().emailId("shabbir@gmail.com")
+                .firstName("Shabbir").lastName("Dawoodi").build();
+     studentRepository.save(student);   }
+    @Test  public void printAllStudent() {
+    List<Student> studentList = studentRepository.findAll();
+      System.out.println("studentList = " + studentList); }
+    @Test  public void printStudentByFirstName() {
+    List<Student> students =  studentRepository.findByFirstName("shivam");
+      System.out.println("students = " + students);  }
+    @Test public void printStudentByFirstNameContaining() {
+      List<Student> students = studentRepository.findByFirstNameContaining("sh");
+      System.out.println("students = " + students);  }
+    @Test  public void updateStudentNameByEmailIdTest() {
+        studentRepository.updateStudentNameByEmailId( "sh daw","sh@gmail.com"); }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

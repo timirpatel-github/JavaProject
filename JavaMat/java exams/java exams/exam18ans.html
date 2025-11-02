@@ -1,0 +1,790 @@
+<html xmlns:textBook="http://www.danchisholm.net/textBook">
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Answers: Certified Java Programmer Mock Exam</title>
+<meta content="noindex" name="robots">
+<style>
+<!--
+#question {font-size: 125%;}
+pre  {font: Arial}
+#strong1 {font-weight: bold}
+#bold {font-weight: bold}
+#codeFragment {font-family: "Courier"}
+#keyWord {font-family: "Courier"}
+#identifier {font-family: "Courier"}
+#type {font-family: "Courier"}
+#literal {font-family: "Courier"}
+#reservedWord {font-family: "Courier"}
+#keyTerm {font-style: italic}
+#codeFragmentBlock {font-family: "Courier"}
+#commandLine {font-family: "Courier"}
+#codeBlock {font-family: "Courier"}
+#statement {font-family: "Courier"}
+#expression {font-family: "Courier"}
+#superScript {font-size: 65%}
+#subScript {font-size: 65%}
+#output {font-family: "Courier"}
+-->
+</style>
+</head>
+<body>
+<table width="100%" border="0" cellpadding="2" cellspacing="0">
+<tbody align="left">
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td title="Get your questions answered here"><b>Ask a Question</b></td>
+</tr>
+<tr>
+<td><a href="mailto:scjpexam2000@yahoo.com">Send an email to me.</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td title="Get your questions answered here"><b>Java Question and Answer Forums</b></td>
+</tr>
+<tr>
+<td align="left"><a title="Get your questions answered here" target="_blank" href="http://saloon.javaranch.com/">JavaRanch Big Moose Saloon</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Get your questions answered here" target="_blank" href="http://www.jchq.net/discus/">Marcus Green's Discussion Forum</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Get your questions answered here" target="_blank" href="http://developer.java.sun.com/developer/community/">java.sun.com Forums, Chat and User Groups</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td title="Useful reference material."><b>Other Resources</b></td>
+</tr>
+<tr>
+<td align="left"><a title="Look up the answer yourself here" target="_blank" href="http://java.sun.com/docs/books/jls/second_edition/html/j.title.doc.html">Java Language Specification</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Look up the answer yourself here" target="_blank" href="http://java.sun.com/docs/books/vmspec/2nd-edition/html/VMSpecTOC.doc.html">Java Virtual Machine Specification</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Look up JavaDocs here" target="_blank" href="http://java.sun.com/j2se/1.4/docs/api/">Java 2 Platform, Standard Edition, v 1.4.0 API Specification</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td><b>Tutorials</b></td>
+</tr>
+<tr>
+<td align="left"><a title="Sun's Java Language Tutorial" target="_blank" href="http://java.sun.com/docs/books/tutorial/java/index.html">Learning the Java Language</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Sun's Java Language Tutorial with an Operator Precedence Chart" target="_blank" href="http://java.sun.com/docs/books/tutorial/java/nutsandbolts/expressions.html">Operator Precedence Chart, Expressions, Statements, Blocks</a></td>
+</tr>
+<tr>
+<td align="left"><a title="Assertions Tutorial" target="_blank" href="http://java.sun.com/j2se/1.4/docs/guide/lang/assert.html">Programming with Assertions</a></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+</tbody>
+</table>
+<table border="1" width="100%">
+<caption>Answers: Certified Java Programmer Mock Exam</caption>
+<thead>
+<tr>
+<th>No.</th><th colspan="2">Answer</th><th>Remark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">1</td><td align="center">d&nbsp;
+e&nbsp;
+</td><td><span id="answertext">4&nbsp;
+</span><span id="answertext">5&nbsp;
+</span></td><td><span id="remark">
+All of the escape sequences used in this question are 
+defined for the C programming language.  Those that are
+not also Java escape sequences result in a 
+compile-time error.
+Java does not accept the hexadecimal escape sequences
+of the C programming language.  However, Java does accept
+Unicode escapes (JLS 3.3).
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">2</td><td align="center">c&nbsp;
+g&nbsp;
+</td><td><span id="answertext">-esa&nbsp;
+</span><span id="answertext">-enablesystemassertions&nbsp;
+</span></td><td><span id="remark">
+Two command-line switches used to enable assertions
+in system classes are -esa and -enablesystemassertions.
+Remember that all of the letters are lower case.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">3</td><td align="center">f&nbsp;
+</td><td><span id="answertext">Prints: DDDLDD&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="identifier">round</span>
+method does not return either of the
+two floating point primitive types, 
+<span id="type">float</span>
+or 
+<span id="type">double</span>.
+The 
+<span id="identifier">ceil</span>, 
+<span id="identifier">sin</span>
+and
+<span id="identifier">sqrt</span>
+methods return only a value of type
+<span id="type">double</span>.
+The 
+<span id="identifier">abs</span>
+and
+<span id="identifier">max</span>
+methods are able to return
+an 
+<span id="type">int</span>,
+<span id="type">long</span>,
+<span id="type">float</span> 
+or 
+<span id="type">double</span> 
+depending on the argument type.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">4</td><td align="center">d&nbsp;
+</td><td><span id="answertext">Prints: false,true,true&nbsp;
+</span></td><td><span id="remark">
+<span id="type">ListIterator</span>
+extends 
+<span id="type">Iterator</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">5</td><td align="center">a&nbsp;
+b&nbsp;
+d&nbsp;
+e&nbsp;
+f&nbsp;
+</td><td><span id="answertext">By default assertions are disabled at run-time.&nbsp;
+</span><span id="answertext">Assertions can be selectively enabled for any named class.&nbsp;
+</span><span id="answertext">Assertions can be selectively enabled for any named package.&nbsp;
+</span><span id="answertext">If assertions are selectively enabled for any named package then assertions are automatically enabled for the subpackages.&nbsp;
+</span><span id="answertext">Assertions can be selectively enable for the unnamed package in the current working directory.&nbsp;
+</span></td><td><span id="remark">&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">6</td><td align="center">c&nbsp;
+d&nbsp;
+</td><td><span id="answertext">3&nbsp;
+</span><span id="answertext">4&nbsp;
+</span></td><td><span id="remark">
+All methods declared within an interface are implicitly
+<span id="keyWord">abstract</span>
+and
+<span id="keyWord">public</span>.
+Although the 
+<span id="keyWord">abstract</span>
+and 
+<span id="keyWord">public</span> 
+modifiers can legally be applied to a method
+declaration in an interface, the usage is redundant
+and is discouraged.
+Since all methods declared within an interface are implicitly 
+<span id="keyWord">public</span>,
+a weaker access level can not be declared.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">7</td><td align="center">e&nbsp;
+f&nbsp;
+</td><td><span id="answertext">5&nbsp;
+</span><span id="answertext">6&nbsp;
+</span></td><td><span id="remark">
+The overloaded contructors for the 
+<span id="type">String</span> 
+class accept
+a parameter of type 
+<span id="type">String</span>
+or 
+<span id="type">StringBuffer</span>
+or an
+array of 
+<span id="keyWord">byte</span>
+or 
+<span id="keyWord">char</span>.
+There is no constructor that
+will accept a primitive 
+<span id="keyWord">byte</span>
+or 
+<span id="keyWord">char</span>. 
+Please note that
+if you want to convert a primitive to a 
+<span id="type">String</span> 
+then 
+you can use the static 
+<textBook:name>String.valueOf</textBook:name>
+method.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">8</td><td align="center">e&nbsp;
+</td><td><span id="answertext">Prints: DDDD&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="identifier">floor</span>
+and 
+<span id="identifier">ceil</span> 
+methods are not overloaded.  There is
+only one version of each method.  The parameter type is
+<span id="type">double</span>,
+and the return type is 
+<span id="type">double</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">9</td><td align="center">c&nbsp;
+</td><td><span id="answertext"><span id="type">AssertionError</span>&nbsp;
+</span></td><td><span id="remark">
+An 
+<span id="type">AssertionError</span>
+is thrown to indicate that an assertion has failed.
+Don't be fooled by the name
+<span id="type">AssertionException</span>.  
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">10</td><td align="center">a&nbsp;
+b&nbsp;
+c&nbsp;
+</td><td><span id="answertext">1&nbsp;
+</span><span id="answertext">2&nbsp;
+</span><span id="answertext">3&nbsp;
+</span></td><td><span id="remark">
+All methods declared within an interface are implicitly
+<span id="keyWord">abstract</span>
+and 
+<span id="keyWord">public</span>. 
+Although the 
+<span id="keyWord">abstract</span>
+and
+<span id="keyWord">public</span>
+modifiers can legally be applied to a method
+declaration in an interface, the usage is redundant
+and is discouraged.
+The
+<span id="keyWord">final</span>,
+<span id="keyWord">synchronized</span>
+and 
+<span id="keyWord">native</span>
+modifiers
+can not appear in the declaration of an
+<span id="keyWord">abstract</span> 
+method, and can not be applied to an
+<span id="keyWord">abstract</span>
+method declared within an interface.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">11</td><td align="center">e&nbsp;
+</td><td><span id="answertext">Prints: FDDD&nbsp;
+</span></td><td><span id="remark">
+The method name 
+<span id="identifier">abs</span>
+is overloaded.
+There are versions that accept one argument of
+type 
+<span id="type">int</span>,
+<span id="type">long</span>,
+<span id="type">float</span>
+or 
+<span id="type">double</span>. 
+The type of the return value is the same as the
+argument type.
+
+The 
+<span id="identifier">sqrt</span>
+method is not overloaded.  The parameter type is
+<span id="type">double</span>
+and the return type is 
+<span id="type">double</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">12</td><td align="center">f&nbsp;
+g&nbsp;
+</td><td><span id="answertext"><span id="type">LinkedHashMap</span>&nbsp;
+</span><span id="answertext"><span id="type">LinkedHashSet</span>&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="type">HashMap</span>,
+<span id="type">HashSet</span>
+and
+<span id="type">Hashtable</span> 
+classes are all implemented with an internal hashtable that organizes
+the elements in buckets according to the hashcode and
+not according to the order of insertion. 
+The
+<span id="type">LinkedHashMap</span>
+and 
+<span id="type">LinkedHashSet</span>
+classes also use an internal hashtable, and both also maintain a 
+linked list through all of the elements. The order of the
+list is determined by the order of insertion.
+Optionally, the
+<span id="type">LinkedHashMap</span> 
+can maintain the 
+order of the list based on the time of the most
+recent access of each element.
+The
+<span id="type">TreeMap</span> 
+and
+<span id="type">TreeSet</span> 
+classes are both implemented using a tree structure
+that is ordered based on a 
+<span id="type">Comparator</span>
+or the 
+<span id="type">Comparable</span>
+interface.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">13</td><td align="center">c&nbsp;
+d&nbsp;
+e&nbsp;
+</td><td><span id="answertext">3&nbsp;
+</span><span id="answertext">4&nbsp;
+</span><span id="answertext">5&nbsp;
+</span></td><td><span id="remark">
+All methods declared within an interface are implicitly
+<span id="keyWord">abstract</span>
+and 
+<span id="keyWord">public</span>.
+Although the
+<span id="keyWord">abstract</span>
+and 
+<span id="keyWord">public</span>
+modifiers can legally be applied to a method
+declaration in an interface, the usage is redundant
+and is discouraged.
+Since all methods declared within an interface are
+implicitly 
+<span id="keyWord">public</span>,
+a weaker access level can not be declared.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">14</td><td align="center">d&nbsp;
+</td><td><span id="answertext">Prints: IIILFD&nbsp;
+</span></td><td><span id="remark">
+There are four overloaded versions of the
+<textBook:name>Math.min</textBook:name>
+method
+with versions that declare one parameter of type
+<span id="type">int</span>,
+<span id="type">long</span>,
+<span id="type">float</span>
+or 
+<span id="type">double</span>.  
+The return type is the
+same as the parameter type. Arguments of type
+<span id="type">byte</span>, 
+<span id="type">char</span> 
+and 
+<span id="type">short</span>
+are promoted to type
+<span id="type">int</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">15</td><td align="center">e&nbsp;
+</td><td><span id="answertext">None of the above&nbsp;
+</span></td><td><span id="remark">
+All methods declared within an interface are implicitly
+<span id="keyWord">abstract</span>
+and
+<span id="keyWord">public</span>. 
+Although the 
+<span id="keyWord">abstract</span>
+and
+<span id="keyWord">public</span> 
+modifiers can legally be applied to a method
+declaration within an interface, the usage is redundant
+and is discouraged.
+The modifiers,
+<span id="keyWord">final</span>,
+<span id="keyWord">synchronized</span>
+and 
+<span id="keyWord">native</span>,
+can not appear in the declaration of an 
+<span id="keyWord">abstract</span> 
+method, but they can be added to an implementation
+of an 
+<span id="keyWord">abstract</span>
+method.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">16</td><td align="center">e&nbsp;
+</td><td><span id="answertext">The relationship between Cat and Dog is an example of an appropriate use of inheritance.&nbsp;
+</span></td><td><span id="remark">
+An appropriate inheritance relationship includes a subclass
+that "is-a" special kind of the superclass.  The relationship
+between the Dog subclass and the Pet superclass is an example
+of an appropriate inheritance relationship, because a Dog
+"is-a" Pet.  The relationship between the Cat subclass and
+the Dog superclass is not an example of an appropriate use
+of inheritance, because a Cat is not a Dog.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">17</td><td align="center">b&nbsp;
+d&nbsp;
+</td><td><span id="answertext">A program will terminate only when all user threads stop running&nbsp;
+</span><span id="answertext">A thread inherits its daemon status from the thread that created it&nbsp;
+</span></td><td><span id="remark">&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">18</td><td align="center">d&nbsp;
+</td><td><span id="answertext">Prints: 12,true&nbsp;
+</span></td><td><span id="remark">
+The 
+<span id="identifier">valueOf</span>
+method returns a 
+<span id="type">String</span>
+representation of the
+input parameter.  The input parameter may be of type 
+<span id="type">Object</span>,
+<span id="type">char[]</span>, 
+or any primitive type. The 
+<span id="identifier">toString</span>
+method returns a reference to the existing
+<span id="type">String</span> instance.
+It does not create a new instance of the
+<span id="type">String</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">19</td><td align="center">f&nbsp;
+</td><td><span id="answertext"><span id="type">LinkedHashMap</span>&nbsp;
+</span></td><td><span id="remark">
+The iteration order of a 
+<span id="type">Map</span> 
+is the order in which an iterator moves through the elements of the 
+<span id="type">Map</span>.
+The iteration order of a 
+<span id="type">LinkedHashMap</span>
+is determined by the order in which elements are inserted.
+When a reference to an existing 
+<span id="type">Map</span>
+is passed as an argument to the constructor of
+<span id="type">LinkedHashMap</span>,
+the 
+<textBook:name>Collection.addAll</textBook:name>
+method will add the elements of the existing
+<span id="type">Map</span>
+to the new instance.
+Since the iteration order of the 
+<span id="type">LinkedHashMap</span> 
+is determined by the order of insertion, the iteration
+order of the new 
+<span id="type">LinkedHashMap</span>
+must be the same as the iteration order of the old
+<span id="type">Map</span>.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">20</td><td align="center">b&nbsp;
+</td><td><span id="answertext">Prints: SA SB CA CB&nbsp;
+</span></td><td><span id="remark">
+The static initializer of the super class runs before the
+static initializer of the subclass.
+The body of the superclass constructor runs to completion
+before the body of the subclass constructor runs to completion.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">21</td><td align="center">a&nbsp;
+</td><td><span id="answertext">Prints: A&nbsp;
+</span></td><td><span id="remark">
+If a 
+<span id="type">Runnable</span>
+target object is passed to the constructor of the 
+<span id="type">Thread</span>
+class, then the 
+<textBook:name>Thread.run</textBook:name>
+method will invoke the 
+<span id="identifier">run</span>
+method of the 
+<span id="type">Runnable</span>
+target.  In this case, the
+<textBook:name>Thread.run</textBook:name>
+method is overridden by 
+<textBook:name>A.run</textBook:name>.
+The 
+<textBook:name>A.run</textBook:name>
+method does nothing more than print the letter 
+<span id="literal">A</span>.
+The invocation of the 
+<textBook:name>A.start</textBook:name>
+method inside the 
+<span id="identifier">main</span>
+method results in the invocation of 
+<textBook:name>A.run</textBook:name>,
+and the letter
+<span id="literal">A</span>
+is printed.  The 
+<textBook:name>B.run</textBook:name>
+method is never invoked.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">22</td><td align="center">a&nbsp;
+</td><td><span id="answertext"><span id="type">LinkedHashMap</span>&nbsp;
+</span></td><td><span id="remark">
+The requirement to store key/value pairs is directly
+satisfied by a concrete implementation of the 
+<span id="type">Map</span>
+interface. The 
+<span id="type">List</span>
+and 
+<span id="type">Set</span>
+interfaces recognize
+objects, but do not recognize keys and values. The
+requirement to allow null elements is not satisfied
+by a 
+<span id="type">Hashtable</span>.
+The 
+<span id="type">LinkedHashMap</span> 
+offers the option
+to remove the least recently used (LRU) element when a new
+element is added. The 
+<span id="type">LinkedHashSet</span>
+does not offer the
+LRU option.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">23</td><td align="center">e&nbsp;
+</td><td><span id="answertext">Prints: T1T1T3&nbsp;
+</span></td><td><span id="remark">
+The <textBook:name>Thread.currentThread</textBook:name> method returns a reference to the
+currently executing thread.  When the <span id="identifier">run</span> method is invoked
+directly it does not start a new thread; so <span id="identifier">T1</span> is printed
+twice.  
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">24</td><td align="center">e&nbsp;
+</td><td><span id="answertext">Compile-time error&nbsp;
+</span></td><td><span id="remark">
+The 
+<textBook:name>Runnable.run</textBook:name>
+method does not have a 
+<span id="keyWord">throws</span> clause; so any 
+implementation of 
+<span id="identifier">run</span>
+can not throw a checked exception.
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">25</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Prints: 6,6&nbsp;
+</span></td><td><span id="remark">
+
+Suppose the print statement,
+<span id="codeFragment">System.out.print("(" + i + "," + j + ")");</span>,
+is inserted at the top of the loop.
+The output of the program would be as follows:
+<span id="output">(0,9)(2,8)(4,7)6,6</span>.
+
+
+The variable, 
+<span id="identifier">i</span>,
+is incremented twice with each pass
+through the loop.  The variable,
+<span id="identifier">j</span>,
+is decremented once with each pass.  The loop terminates when
+<span id="identifier">i</span> 
+reaches six.
+
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">26</td><td align="center">e&nbsp;
+</td><td><span id="answertext">Prints: 9,4&nbsp;
+</span></td><td><span id="remark">
+
+Suppose the print statement,
+<span id="codeFragment">System.out.print("(" + i + "," + j + ")");</span>,
+is inserted at the top of the loop.
+The output of the program would be as follows:
+<span id="output">(1,8)(3,7)(5,6)(7,5)9,4</span>.
+
+
+The variable, 
+<span id="identifier">i</span>,
+is incremented twice with each pass
+through the loop.  The variable, 
+<span id="identifier">j</span>,
+is decremented once with each pass.
+The 
+<span id="type">boolean</span>
+expression of the
+<span id="keyWord">while</span> 
+loop,
+<span id="codeFragment">i++ &lt;= j--</span>,
+is 
+<span id="literal">false</span>
+when
+<span id="identifier">i</span> 
+reaches 8 and 
+<span id="identifier">j</span> 
+reaches 5.
+The value of 
+<span id="identifier">i</span>
+is subsequently incremented and 
+<span id="identifier">j</span> 
+is decremented yielding 9 and 4
+respectively. Those values are printed.
+
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">27</td><td align="center">f&nbsp;
+</td><td><span id="answertext">Prints: 8,4&nbsp;
+</span></td><td><span id="remark">
+
+Suppose the print statement,
+<span id="codeFragment">System.out.print("(" + i + "," + j + ")");</span>,
+is inserted at the top of the loop.
+The output of the program would be as follows:
+<span id="output">(0,9)(2,8)(4,7)(6,6)(7,5)8,4</span>.
+
+
+The initial value of
+<span id="identifier">j</span>
+is 9.  With each pass through the loop, the expression,
+<span id="codeFragment">j-- &lt; 7</span>,
+decrements
+<span id="identifier">j</span>. 
+The initial value of variable
+<span id="identifier">i</span>
+is 0.  With each pass through the loop, the expression,
+<span id="codeFragment">i++ &lt; 7</span>,
+increments variable
+<span id="identifier">i</span>.
+Inside the body of the loop, 
+<span id="identifier">i</span>
+is also incremented as long as 
+<span id="identifier">j</span>
+is greater than or equal to 7.
+When
+<span id="identifier">j</span>
+is less than seven, variable
+<span id="identifier">i</span>
+is no longer incremented inside the body of the
+loop, but it is still incremented by the 
+expression,
+<span id="codeFragment">i++ &lt; 7</span>.
+
+&nbsp;
+</span></td>
+</tr>
+<tr>
+<td align="center">28</td><td align="center">c&nbsp;
+</td><td><span id="answertext">Prints: 3,1&nbsp;
+</span></td><td><span id="remark">
+
+Suppose the print statement,
+<span id="codeFragment">System.out.print("("+i+","+j+","+k+")");</span>,
+is inserted before the
+<span id="keyWord">switch</span> 
+statement.
+The output of the program would be as follows:
+<span id="output">(1,0,1)(2,0,2)(2,1,3)(3,1,4)3,1</span>.
+
+
+On the first iteration,
+<span id="keyWord">case</span>
+1 is processed. The
+"<span id="codeFragment">continue label1;</span>"
+statement causes control to go 
+directly to the top of the for-loop following the
+label, 
+<span id="identifier">label1</span>.
+The
+<span id="type">boolean</span> 
+expression of the do-loop is not processed.
+On the second iteration,
+<span id="keyWord">case</span>
+2 is processed. The
+<span id="keyWord">break</span>
+statement causes the
+<span id="keyWord">switch</span>
+statement to complete,
+and control passes to the boolean expression
+of the do-loop.
+On the third iteration,
+<span id="keyWord">case</span>
+3 is processed.
+The break with label statement,
+"<span id="codeFragment">break label2;</span>",
+completes abruptly; and the do-loop completes
+abruptly without processing the loop expression,
+<span id="codeFragment">++j&lt;5</span>,
+so 
+<span id="identifier">j</span>
+is not incremented.  
+On the fourth iteration,
+<span id="keyWord">case</span>
+4 is processed. The break with label statement,
+"<span id="codeFragment">break label1;</span>",
+completes abruptly, and the for-loop completes abruptly.
+
+&nbsp;
+</span></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<center>
+<font size="-1"><em>
+    Copyright &copy; 2002-2003, Dan Chisholm<br>
+    All rights reserved.
+  </em></font>
+</center>
+</body>
+</html>
+<!-- text below generated by server. PLEASE REMOVE --><!-- Counter/Statistics data collection code --><script language="JavaScript" src="http://hostingprod.com/js_source/geov2.js"></script><script language="javascript">geovisit();</script><noscript><img src="http://visit.webhosting.yahoo.com/visit.gif?us1085419976" alt="setstats" border="0" width="1" height="1"></noscript>
+<IMG SRC="http://geo.yahoo.com/serv?s=76001404&t=1085419976" ALT=1 WIDTH=1 HEIGHT=1>
